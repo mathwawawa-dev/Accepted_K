@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>홈 날짜 표시 샘플 · 미니언즈를 찾아서</title>
+  <title>홈 히어로 카드 샘플 v2 · 미니언즈를 찾아서</title>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -11,10 +11,6 @@
       --text: #1f1e1a;
       --muted: #595548;
       --border: #e2d9bc;
-      --denim: #386fa4;
-      --denim-dark: #25507d;
-      --denim-soft: #e8f1fa;
-      --yellow: #ffd644;
       --yellow-soft: #fff2b8;
       --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
     }
@@ -42,101 +38,85 @@
     .meta span { font-size: 12px; color: var(--muted); }
 
     .hero {
-      padding: 20px 22px;
+      padding: 22px 24px;
       background: #fff;
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 700;
-      border: 1.5px solid var(--border);
-    }
-    .pill.denim { background: var(--denim-soft); border-color: #b7d1ea; color: var(--denim-dark); }
-    .pill.yellow { background: var(--yellow-soft); border-color: #eed16a; color: #614700; }
-    .pill.soft { background: #f5f3ec; border-color: #e4decb; color: var(--muted); }
-
-    .greeting { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .quote { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .greeting { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .quote { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
     .xp-wrap { margin-top: 2px; }
-    .xp-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .xp-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; gap: 8px;
+    }
+    .lv-text { color: #614700; font-weight: 800; }
+    .lv-pill {
+      display: inline-flex; align-items: center;
+      padding: 2px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800;
+      background: var(--yellow-soft); border: 1px solid #eed16a; color: #614700;
+    }
     .xp-bar { height: 8px; background: #f0ece0; border-radius: 999px; overflow: hidden; }
     .xp-fill { height: 100%; width: 45%; background: linear-gradient(90deg, #ffd644, #f4b718); border-radius: 999px; }
   </style>
 </head>
 <body>
   <div class="intro">
-    <h1>홈 날짜 중복 표시 개선 샘플 (어제/지난 날짜 기준)</h1>
-    <p>현재는 상단 <code>2026-12-31</code> 배지와 큰 제목 <code>2026-12-31 기록 보기</code>가 중복됩니다. 마음에 드는 번호(A~D)를 알려주시면 <code>index.html</code>에 바로 반영합니다.</p>
+    <h1>홈 히어로 카드 샘플 v2</h1>
+    <p>날짜 배지 제거 · <code>Lv.1 새싹 미니언</code>을 경험치 바 우측 상단으로 이동 · <code>이날 1/3 완료</code> 삭제 · <code>2026.12.31.(목)</code> 형식 적용</p>
   </div>
 
-  <!-- Before -->
+  <!-- 1 -->
   <section class="sample">
-    <div class="meta"><strong>현재 (Before)</strong><span>배지와 제목 모두 날짜가 중복 노출됨</span></div>
+    <div class="meta"><strong>1안 · 지난 날짜 + 알약 배지 레벨 (추천)</strong><span>날짜만 깔끔하게, 우측 상단 노란 알약으로 레벨 포인트</span></div>
     <div class="hero">
-      <div class="badges">
-        <span class="pill denim">2026-12-31</span>
-        <span class="pill yellow">Lv.1 새싹 미니언</span>
+      <div>
+        <h2 class="greeting">2026.12.31.(목)</h2>
+        <p class="quote">완벽하지 않아도 괜찮아요. 하루 3~4개면 충분히 대단해요!</p>
       </div>
-      <h2 class="greeting">2026-12-31 기록 보기</h2>
-      <p class="quote">완벽하지 않아도 괜찮아요. 하루 3~4개면 충분히 대단해요!</p>
-      <div class="xp-wrap"><div class="xp-top"><span>성장 경험치 45 / 100 XP</span><span>이날 1 / 3 완료</span></div><div class="xp-bar"><div class="xp-fill"></div></div></div>
+      <div class="xp-wrap">
+        <div class="xp-top">
+          <span>성장 경험치 45 / 100 XP</span>
+          <span class="lv-pill">Lv.1 새싹 미니언</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill"></div></div>
+      </div>
     </div>
   </section>
 
-  <!-- A -->
+  <!-- 2 -->
   <section class="sample">
-    <div class="meta"><strong>A안 · 배지 역할 분리 (추천)</strong><span>배지는 상대 날짜(어제 / 2일 전), 제목은 날짜 1회만 깔끔하게</span></div>
+    <div class="meta"><strong>2안 · 오늘 날짜 + 알약 배지 레벨</strong><span>오늘일 때는 날짜와 함께 가볍게 표시</span></div>
     <div class="hero">
-      <div class="badges">
-        <span class="pill denim">지난 기록 · 어제</span>
-        <span class="pill yellow">Lv.1 새싹 미니언</span>
+      <div>
+        <h2 class="greeting">2027.01.02.(토) · 오늘</h2>
+        <p class="quote">오늘도 가볍게 3문제만 풀어봐요!</p>
       </div>
-      <h2 class="greeting">2026년 12월 31일 (목)</h2>
-      <p class="quote">이날의 풀이와 채점 기록을 언제든 다시 볼 수 있어요.</p>
-      <div class="xp-wrap"><div class="xp-top"><span>성장 경험치 45 / 100 XP</span><span>이날 1 / 3 완료</span></div><div class="xp-bar"><div class="xp-fill"></div></div></div>
+      <div class="xp-wrap">
+        <div class="xp-top">
+          <span>성장 경험치 45 / 100 XP</span>
+          <span class="lv-pill">Lv.1 새싹 미니언</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill"></div></div>
+      </div>
     </div>
   </section>
 
-  <!-- B -->
+  <!-- 3 -->
   <section class="sample">
-    <div class="meta"><strong>B안 · 날짜 배지 제거</strong><span>지난 날짜일 때 제목에만 날짜 표시 (가장 단순)</span></div>
+    <div class="meta"><strong>3안 · 텍스트형 레벨 (가장 미니멀)</strong><span>배지 테두리 없이 우측 상단 텍스트로만 레벨 표시</span></div>
     <div class="hero">
-      <div class="badges">
-        <span class="pill yellow">Lv.1 새싹 미니언</span>
+      <div>
+        <h2 class="greeting">2026.12.31.(목)</h2>
+        <p class="quote">완벽하지 않아도 괜찮아요. 하루 3~4개면 충분히 대단해요!</p>
       </div>
-      <h2 class="greeting">2026-12-31 기록</h2>
-      <p class="quote">완벽하지 않아도 괜찮아요. 하루 3~4개면 충분히 대단해요!</p>
-      <div class="xp-wrap"><div class="xp-top"><span>성장 경험치 45 / 100 XP</span><span>이날 1 / 3 완료</span></div><div class="xp-bar"><div class="xp-fill"></div></div></div>
-    </div>
-  </section>
-
-  <!-- C -->
-  <section class="sample">
-    <div class="meta"><strong>C안 · 배지에 날짜만, 제목은 문구만</strong><span>배지 = 2026-12-31 · 제목 = 지난 기록 둘러보기</span></div>
-    <div class="hero">
-      <div class="badges">
-        <span class="pill denim">2026-12-31 · 목</span>
-        <span class="pill yellow">Lv.1 새싹 미니언</span>
+      <div class="xp-wrap">
+        <div class="xp-top">
+          <span>성장 경험치 45 / 100 XP</span>
+          <span class="lv-text">Lv.1 새싹 미니언</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill"></div></div>
       </div>
-      <h2 class="greeting">지난 기록 둘러보기</h2>
-      <p class="quote">완벽하지 않아도 괜찮아요. 하루 3~4개면 충분히 대단해요!</p>
-      <div class="xp-wrap"><div class="xp-top"><span>성장 경험치 45 / 100 XP</span><span>이날 1 / 3 완료</span></div><div class="xp-bar"><div class="xp-fill"></div></div></div>
-    </div>
-  </section>
-
-  <!-- D -->
-  <section class="sample">
-    <div class="meta"><strong>D안 · 날짜 + 진행률 중심</strong><span>큰 제목을 상태 요약으로, 날짜는 부드러운 회색 배지로</span></div>
-    <div class="hero">
-      <div class="badges">
-        <span class="pill soft">2026-12-31</span>
-        <span class="pill yellow">Lv.1 새싹 미니언</span>
-      </div>
-      <h2 class="greeting">3문제 중 1문제 완료했어요</h2>
-      <p class="quote">남은 2문제도 가볍게 들러봐요!</p>
-      <div class="xp-wrap"><div class="xp-top"><span>성장 경험치 45 / 100 XP</span><span>이날 1 / 3 완료</span></div><div class="xp-bar"><div class="xp-fill"></div></div></div>
     </div>
   </section>
 </body>

@@ -1670,7 +1670,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.11_20270102_0049_오늘의퀴즈_방라벨툴팁</div>
+    <div class="version-footer" id="versionFooter">v1.3.12_20270102_0100_홈날짜형식_레벨이동</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1718,17 +1718,13 @@
         <div class="hero-grid">
           <div class="card hero-card">
             <div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                <span class="pill denim" id="homeDateBadge">오늘</span>
-                <span class="pill yellow" id="homeTitleBadge">Lv.1 새싹 미니언</span>
-              </div>
               <h2 class="hero-greeting" id="homeGreeting">오늘도 가볍게 시작해볼까요?</h2>
               <p class="hero-quote" id="homeQuote">완벽하지 않아도 괜찮아요. 오늘 만난 친구 하나면 충분해요!</p>
             </div>
             <div class="xp-wrap">
               <div class="xp-top">
                 <span id="xpLabel">성장 경험치 0 / 100 XP</span>
-                <span id="todayProgressLabel">오늘 0 / 0 완료</span>
+                <span id="homeTitleBadge" style="color:#614700;font-weight:800;">Lv.1 새싹 미니언</span>
               </div>
               <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%;"></div></div>
             </div>
@@ -2187,7 +2183,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.11_20270102_0049_오늘의퀴즈_방라벨툴팁";
+      const APP_VERSION = "v1.3.12_20270102_0100_홈날짜형식_레벨이동";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3260,23 +3256,25 @@
         return card;
       }
 
+      function formatDotDateWithDay(dateKey) {
+        const [y, m, d] = String(dateKey || "").split("-").map(Number);
+        if (!y || !m || !d) return dateKey;
+        const days = ["일", "월", "화", "수", "목", "금", "토"];
+        const w = days[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+        return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}.(${w})`;
+      }
+
       function renderHome() {
         const today = getStudyDateKey(state.settings.cutoff);
         $("studyDateCutoffPill").textContent = `새벽 ${state.settings.cutoff} 마감 (KST)`;
         $("homeDatePicker").value = selectedDateKey;
-        $("homeDateBadge").textContent = selectedDateKey === today ? `오늘 · ${today}` : `${selectedDateKey}`;
         const needed = xpNeededFor(state.level);
         $("homeTitleBadge").textContent = `Lv.${state.level} ${getLevelTitle(state.level)}`;
         $("xpLabel").textContent = `성장 경험치 ${state.xp} / ${needed} XP`;
         $("xpFill").style.width = `${Math.min(100, (state.xp / needed) * 100)}%`;
 
         const dayProblems = state.problems.filter((p) => p.date === selectedDateKey);
-        const solvedCount = dayProblems.filter((p) => getRecord(p.id).grade).length;
-        $("todayProgressLabel").textContent = `${selectedDateKey === today ? "오늘" : "이날"} ${solvedCount} / ${dayProblems.length} 완료`;
-        $("homeGreeting").textContent =
-          selectedDateKey === today
-            ? (dayProblems.length && solvedCount === dayProblems.length ? "오늘 목표 완주! 정말 멋져요 🎉" : `오늘도 가볍게 ${dayProblems.length || 3}문제만 풀어봐요!`)
-            : `${selectedDateKey} 기록 보기`;
+        $("homeGreeting").textContent = formatDotDateWithDay(selectedDateKey);
         $("homeQuote").textContent = pickRandom(CHEER_QUOTES.home);
 
         const bg = ROOM_BGS.find((b) => b.id === state.activeBgId) || ROOM_BGS[0];
