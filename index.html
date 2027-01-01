@@ -1782,7 +1782,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.26_20270102_0228_즐겨찾기중앙_상태텍스트화</div>
+    <div class="version-footer" id="versionFooter">v1.3.27_20270102_0230_슬라이더확장_채점상시허용</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1929,7 +1929,7 @@
                     <path d="m5 11 9 9"/>
                   </svg>
                 </button>
-                <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:74px;" title="펜 굵기" />
+                <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:120px;" title="펜 굵기" />
                 <button class="tool-chip active" id="penOnlyBtn" title="켜면 애플펜슬만 그려져 손바닥이 닿아도 안 번집니다">펜 전용</button>
                 <div class="canvas-toolbar-right">
                   <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄있음/줄없음)">줄있음</button>
@@ -2304,7 +2304,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.26_20270102_0228_즐겨찾기중앙_상태텍스트화";
+      const APP_VERSION = "v1.3.27_20270102_0230_슬라이더확장_채점상시허용";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3726,7 +3726,7 @@
         // Grade buttons (bound to active attempt!)
         document.querySelectorAll("#gradeRow .grade-btn").forEach((btn) => {
           btn.classList.toggle("active", curAtt.grade === btn.dataset.grade);
-          btn.disabled = !rec.revealed;
+          btn.disabled = false;
         });
 
         // Prev / Next availability
@@ -3867,10 +3867,6 @@
         const prob = state.problems.find((p) => p.id === activeProblemId);
         if (!prob) return;
         const rec = getRecord(prob.id);
-        if (!rec.revealed) {
-          showToast("먼저 [정답 확인] 버튼을 눌러 채점하세요.");
-          return;
-        }
         const alreadyRewarded = rec.rewarded;
         const attempts = ensureAttempts(rec);
         const curAtt = getCurrentAttempt(rec, activeAttemptTab);
