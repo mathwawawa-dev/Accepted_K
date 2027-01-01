@@ -11,6 +11,7 @@
 - `ARCHITECTURE.md`: 상태 구조·데이터 모델·동기화 아키텍처
 - `DECISIONS.md`: 설계 결정 로그
 - `CHANGELOG.md`: 버전별 변경 이력
+- `PROJECT_CONTEXT.md`: 기획 의도, 사용자 원칙, Google Drive·GAS·Vercel 운영 설정 요약 (새 대화 시 필독)
 
 ## 네이밍 컨벤션
 - DOM `id`: camelCase (`studyFavBtn`, `handwritingCanvas`)
