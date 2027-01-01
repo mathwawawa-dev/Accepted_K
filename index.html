@@ -1752,7 +1752,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.23_20270102_0211_툴바우측정렬_연회색</div>
+    <div class="version-footer" id="versionFooter">v1.3.24_20270102_0221_줄있음줄없음</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1902,7 +1902,7 @@
                 <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:74px;" title="펜 굵기" />
                 <button class="tool-chip active" id="penOnlyBtn" title="켜면 애플펜슬만 그려져 손바닥이 닿아도 안 번집니다">펜 전용</button>
                 <div class="canvas-toolbar-right">
-                  <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄노트/백지)">줄노트</button>
+                  <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄있음/줄없음)">줄있음</button>
                   <button class="tool-chip icon-only" id="undoStrokeBtn" title="되돌리기" aria-label="되돌리기" disabled>
                     <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.63 17.16A9 9 0 1 0 12 3a9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -2274,7 +2274,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.23_20270102_0211_툴바우측정렬_연회색";
+      const APP_VERSION = "v1.3.24_20270102_0221_줄있음줄없음";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3428,7 +3428,7 @@
       let drawingStroke = null;
       let canvasEditable = true;
       const PAPER_CLASSES = ["paper-ruled", "paper-blank"];
-      const PAPER_LABELS = ["줄노트", "백지"];
+      const PAPER_LABELS = ["줄있음", "줄없음"];
 
       function isDrawingLocked() {
         const rec = getRecord(activeProblemId);
