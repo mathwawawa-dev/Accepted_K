@@ -53,10 +53,7 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(255, 226, 110, 0.34), transparent 34%),
-        radial-gradient(circle at 88% 4%, rgba(56, 111, 164, 0.12), transparent 30%),
-        var(--bg);
+      background: #ffffff;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 15.5px;
@@ -64,6 +61,49 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
+    }
+
+    body[data-bg-theme="warm"] {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 226, 110, 0.34), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(56, 111, 164, 0.12), transparent 30%),
+        var(--bg);
+    }
+    body[data-bg-theme="ivory"] { background: #faf8f2; }
+    body[data-bg-theme="sky"] { background: #f4f8fc; }
+    body[data-bg-theme="mint"] { background: #f3faf6; }
+    body[data-bg-theme="gray"] { background: #f4f5f7; }
+
+    .bg-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .bg-preset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-muted);
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+    }
+    .bg-preset-btn.active {
+      border-color: var(--denim);
+      background: var(--denim-soft);
+      color: var(--denim-dark);
+    }
+    .bg-preset-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 30, 26, 0.18);
+      flex-shrink: 0;
     }
 
     button, input, textarea, select {
@@ -1670,7 +1710,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.13_20270102_0108_홈응원문구확장</div>
+    <div class="version-footer" id="versionFooter">v1.3.14_20270102_0119_배경흰색기본_테마프리셋</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2065,6 +2105,10 @@
                 <button class="btn btn-soft btn-sm" id="clearPinBtn">해제</button>
               </div>
             </div>
+            <div class="field">
+              <label>배경색 프리셋</label>
+              <div class="bg-preset-row" id="bgThemePicker"></div>
+            </div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0 12px;">
               <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
                 <input type="checkbox" id="settingSound" checked /> 효과음 켜기
@@ -2183,7 +2227,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.13_20270102_0108_홈응원문구확장";
+      const APP_VERSION = "v1.3.14_20270102_0119_배경흰색기본_테마프리셋";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -2664,7 +2708,8 @@
             latePolicy: "none",
             sound: true,
             autoShieldOffer: false,
-            pinHash: ""
+            pinHash: "",
+            bgTheme: "white"
           },
           firebase: {
             config: null,
@@ -4130,6 +4175,41 @@
       /* ===========================================================
          16. Admin / Backup / Character Import
          =========================================================== */
+      const BG_THEME_PRESETS = [
+        { id: "white", label: "흰색 (기본)", swatch: "#ffffff" },
+        { id: "warm", label: "기존 바나나·데님", swatch: "linear-gradient(135deg,#ffe99a 0%,#fffdf4 55%,#dceaf7 100%)" },
+        { id: "ivory", label: "아이보리", swatch: "#faf8f2" },
+        { id: "sky", label: "소프트 스카이", swatch: "#f4f8fc" },
+        { id: "mint", label: "소프트 민트", swatch: "#f3faf6" },
+        { id: "gray", label: "라이트 그레이", swatch: "#f4f5f7" }
+      ];
+
+      function applyBgTheme(themeId) {
+        const id = BG_THEME_PRESETS.some((p) => p.id === themeId) ? themeId : "white";
+        document.body.dataset.bgTheme = id;
+      }
+
+      function renderBgThemePicker() {
+        const wrap = $("bgThemePicker");
+        if (!wrap) return;
+        const cur = state.settings.bgTheme || "white";
+        wrap.innerHTML = "";
+        BG_THEME_PRESETS.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `bg-preset-btn ${cur === p.id ? "active" : ""}`;
+          btn.innerHTML = `<span class="bg-preset-dot" style="background:${p.swatch};"></span><span>${escapeHtml(p.label)}</span>`;
+          btn.addEventListener("click", async () => {
+            state.settings.bgTheme = p.id;
+            applyBgTheme(p.id);
+            renderBgThemePicker();
+            await saveState();
+            showToast(`배경색을 [${p.label}]으로 변경했어요.`);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
       function renderAdmin() {
         $("formProbDate").value = getStudyDateKey(state.settings.cutoff);
         $("settingDDay").value = state.settings.dDay || "";
@@ -4137,6 +4217,7 @@
         $("settingLatePolicy").value = state.settings.latePolicy || "none";
         $("settingSound").checked = !!state.settings.sound;
         $("settingAutoShield").checked = !!state.settings.autoShieldOffer;
+        renderBgThemePicker();
         $("lastBackupInfo").textContent = state.lastBackupAt
           ? `마지막 백업: ${state.lastBackupAt} · 문제 ${state.problems.length}개 보관 중`
           : `아직 백업 기록이 없습니다. 현재 문제 ${state.problems.length}개 보관 중.`;
@@ -5045,6 +5126,7 @@
           console.error("IndexedDB load fallback:", err);
         }
         await syncStaticCharactersManifest();
+        applyBgTheme(state.settings.bgTheme);
         selectedDateKey = getStudyDateKey(state.settings.cutoff);
         renderEntryScreen();
       }
