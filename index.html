@@ -1088,7 +1088,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 10px;
-      background: var(--card-soft);
+      background: #ffffff;
       border: 1.5px solid var(--border);
       border-bottom: none;
       border-radius: 16px 16px 0 0;
@@ -1744,7 +1744,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.21_20270102_0201_버튼연한배경_검정글자</div>
+    <div class="version-footer" id="versionFooter">v1.3.22_20270102_0206_툴바흰배경_과목배지통일</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2264,7 +2264,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.21_20270102_0201_버튼연한배경_검정글자";
+      const APP_VERSION = "v1.3.22_20270102_0206_툴바흰배경_과목배지통일";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3341,7 +3341,7 @@
         card.innerHTML = `
           <div class="prob-card-top">
             <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-              <span class="pill denim" style="font-size:11.5px;padding:3px 9px;">${escapeHtml(prob.subject)}</span>
+              <span class="pill" style="font-size:11.5px;padding:3px 9px;">${escapeHtml(prob.subject)}</span>
               <span class="pill" style="font-size:11px;padding:3px 8px;">${escapeHtml(prob.type)}</span>
               ${isPast && !rec.submitted ? `<span class="pill amber" style="font-size:11px;padding:3px 8px;">지난 문제</span>` : ""}
             </div>
@@ -3492,7 +3492,7 @@
 
         // Meta
         $("studyMeta").innerHTML = `
-          <span class="pill denim">${escapeHtml(prob.subject)}</span>
+          <span class="pill">${escapeHtml(prob.subject)}</span>
           <span class="pill">${escapeHtml(prob.type)}</span>
           <span class="pill">${escapeHtml(prob.date)}</span>
           ${isLateNow ? `<span class="pill amber">지난 문제</span>` : ""}
