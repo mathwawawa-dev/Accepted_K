@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1343,7 +1344,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.0.1_20270101_2049_브랜드명완화</div>
+    <div class="version-footer" id="versionFooter">v1.1.1_20270101_2139_GAS웹앱URL기본연결</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1714,6 +1715,40 @@
             <button class="btn btn-primary" id="saveSettingsBtn">설정 저장</button>
           </div>
 
+          <!-- Google Drive (GAS) Sync Card -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">📁 Google Drive 자동 연동 (GAS + PIN)</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
+              <code>gas/Code.gs</code>를 웹 앱으로 배포한 URL과 PIN을 입력하면, 새로고침 시 <code>Problem</code> 폴더의 새 JSON을 자동으로 받아오고 <code>Records</code>·<code>Strokes</code> 폴더에 백업합니다.
+            </p>
+            <div class="field">
+              <label>Apps Script 웹 앱 URL (<code>.../exec</code>)</label>
+              <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:10px;">
+              <div class="field" style="margin-bottom:0;">
+                <label>접속 PIN (Apps Script의 APP_PIN)</label>
+                <input type="password" inputmode="numeric" id="gasPinInput" placeholder="PIN 입력" />
+              </div>
+              <button class="btn btn-denim btn-sm" id="gasConnectBtn" style="height:40px;">인증 &amp; 연결</button>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0 12px;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="gasAutoSyncCheck" checked /> 열 때/새로고침 시 자동 문제 수신
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="gasAutoBackupCheck" /> 저장 시 Drive 자동 백업
+              </label>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-primary btn-sm" id="gasSyncProblemsBtn">지금 문제 가져오기</button>
+              <button class="btn btn-soft btn-sm" id="gasBackupAllBtn">기록·필기 Drive 백업</button>
+              <button class="btn btn-soft btn-sm" id="gasRestoreBtn">Drive에서 기록 복원</button>
+              <button class="btn btn-soft btn-sm" id="gasDisconnectBtn">연동 해제</button>
+            </div>
+            <div id="gasStatusText" style="font-size:12px;color:var(--text-muted);margin-top:8px;">상태: 미연동 (로컬 저장 모드)</div>
+          </div>
+
           <!-- Optional Firebase Sync -->
           <div class="card">
             <h3 class="section-title" style="margin-bottom:10px;">🔥 Firebase Firestore 선택 연동</h3>
@@ -1784,7 +1819,8 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.0.1_20270101_2049_브랜드명완화";
+      const APP_VERSION = "v1.1.1_20270101_2139_GAS웹앱URL기본연결";
+      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
       const STORE_STATE = "appState";
@@ -2240,6 +2276,16 @@
           firebase: {
             config: null,
             email: ""
+          },
+          gas: {
+            url: DEFAULT_GAS_URL,
+            token: "",
+            expiresAt: 0,
+            autoSync: true,
+            autoBackup: false,
+            knownFiles: {},
+            lastSyncAt: "",
+            lastBackupAt: ""
           }
         };
       }
@@ -2281,6 +2327,9 @@
         if (fbClient && fbClient.user) {
           scheduleFirebasePush();
         }
+        if (state.gas && state.gas.autoBackup && isGasReady()) {
+          scheduleGasRecordsBackup();
+        }
       }
 
       async function saveStrokesFor(problemId, attemptKey, strokes) {
@@ -2288,6 +2337,9 @@
         await idbSet(STORE_STROKES, `${problemId}::${attemptKey}`, encoded);
         if (fbClient && fbClient.user) {
           pushStrokeToFirebase(problemId, attemptKey, encoded).catch(() => {});
+        }
+        if (state.gas && state.gas.autoBackup && isGasReady()) {
+          postToGas("save_stroke", { key: `${problemId}__${attemptKey}`, data: encoded }).catch(() => {});
         }
       }
 
@@ -2513,6 +2565,9 @@
 
       function renderCharVisual(charObj) {
         if (!charObj) return makeMascotSvg("study");
+        if (charObj.imageUrl) {
+          return `<img src="${escapeHtml(charObj.imageUrl)}" alt="${escapeHtml(charObj.name)}" loading="lazy" />`;
+        }
         if (charObj.imageDataUrl) {
           return `<img src="${charObj.imageDataUrl}" alt="${escapeHtml(charObj.name)}" />`;
         }
@@ -2644,6 +2699,9 @@
         $("appShell").classList.remove("hidden");
         maybeGrantWeeklyShield();
         switchView("home");
+        if (state.gas && state.gas.autoSync && isGasReady()) {
+          syncProblemsFromGas(true);
+        }
       }
 
       /* ===========================================================
@@ -3511,6 +3569,15 @@
         $("fbStatusText").textContent = fbClient && fbClient.user
           ? `상태: Firebase 연결됨 (${fbClient.user.email})`
           : "상태: 로컬 모드 (IndexedDB + JSON 백업)";
+        // GAS Drive Sync UI
+        state.gas = Object.assign(createInitialState().gas, state.gas || {});
+        if (!state.gas.url) state.gas.url = DEFAULT_GAS_URL;
+        $("gasUrlInput").value = state.gas.url || "";
+        $("gasAutoSyncCheck").checked = state.gas.autoSync !== false;
+        $("gasAutoBackupCheck").checked = !!state.gas.autoBackup;
+        $("gasStatusText").textContent = isGasReady()
+          ? `상태: Google Drive 연결됨 · 마지막 문제 수신: ${state.gas.lastSyncAt || "없음"}${state.gas.lastBackupAt ? " · 백업: " + state.gas.lastBackupAt : ""}`
+          : "상태: 미연동 (URL과 PIN으로 연결하세요)";
       }
 
       function mergeProblems(arr) {
@@ -3582,6 +3649,178 @@
         await saveState();
         renderAdmin();
         showToast("💾 JSON 백업 파일을 내려받았어요! 구글 드라이브에 올려두세요.");
+      }
+
+      /* ===========================================================
+         16-B. Google Drive (GAS) Gateway & Static Characters Sync
+         =========================================================== */
+      let gasBackupTimer = null;
+
+      function isGasReady() {
+        return !!(state.gas && state.gas.url && state.gas.token && (!state.gas.expiresAt || state.gas.expiresAt > Date.now()));
+      }
+
+      async function postToGas(action, payload = {}, customUrl = "") {
+        const url = (customUrl || (state.gas && state.gas.url) || "").trim();
+        if (!url) throw new Error("Apps Script 웹 앱 URL이 비어 있습니다.");
+        const body = Object.assign({ action }, payload);
+        if (action !== "auth" && state.gas && state.gas.token) {
+          body.token = state.gas.token;
+        }
+        // Use text/plain to prevent CORS preflight against Google Apps Script
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(body),
+          cache: "no-store"
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          if (data.error === "UNAUTHORIZED" && state.gas) {
+            state.gas.token = "";
+            state.gas.expiresAt = 0;
+            await idbSet(STORE_STATE, "main", state);
+          }
+          throw new Error(data.message || data.error || "GAS 요청 실패");
+        }
+        return data;
+      }
+
+      function normalizeProblemFileContent(content, fallbackFileName = "") {
+        let defaultDate = "";
+        let list = [];
+        if (Array.isArray(content)) {
+          list = content;
+        } else if (content && typeof content === "object" && Array.isArray(content.problems)) {
+          defaultDate = content.date || "";
+          list = content.problems;
+        } else if (content && typeof content === "object" && content.title && content.body) {
+          list = [content];
+        }
+        const fileDateMatch = String(fallbackFileName).match(/(\d{4}-\d{2}-\d{2})/);
+        if (!defaultDate && fileDateMatch) defaultDate = fileDateMatch[1];
+
+        return list.map((p, idx) => Object.assign({}, p, {
+          id: p.id || `${fallbackFileName.replace(/\.json$/i, "") || "drv"}-${idx + 1}`,
+          date: p.date || defaultDate || getStudyDateKey(state.settings.cutoff)
+        }));
+      }
+
+      async function syncProblemsFromGas(silent = false) {
+        if (!isGasReady()) {
+          if (!silent) showToast("먼저 [인증 & 연결]로 Google Drive에 연결하세요.");
+          return;
+        }
+        try {
+          if (!silent) $("gasStatusText").textContent = "상태: Problem 폴더 확인 중...";
+          const data = await postToGas("sync_problems", { knownFiles: state.gas.knownFiles || {} });
+          let addedCount = 0;
+          const nextKnown = Object.assign({}, state.gas.knownFiles || {});
+          for (const f of (data.updatedFiles || [])) {
+            if (f.error) {
+              console.warn("Drive JSON error:", f.fileName, f.error);
+              continue;
+            }
+            const normalized = normalizeProblemFileContent(f.content, f.fileName);
+            addedCount += mergeProblems(normalized);
+            nextKnown[f.fileId] = f.modified;
+          }
+          state.gas.knownFiles = nextKnown;
+          state.gas.lastSyncAt = getKstTimestamp();
+          await idbSet(STORE_STATE, "main", state);
+          if (currentView === "home") renderHome();
+          else if (currentView === "review") renderReview();
+          if (currentView === "admin") renderAdmin();
+          if (addedCount > 0) {
+            showToast(`📥 새 문제 ${addedCount}개를 Google Drive에서 받아왔어요!`);
+          } else if (!silent) {
+            showToast(`최신 상태입니다. (Drive 파일 ${data.totalCount || 0}개 확인)`);
+          }
+        } catch (err) {
+          if (!silent) {
+            $("gasStatusText").textContent = "상태: 동기화 실패 (" + err.message + ")";
+            showToast("Drive 문제 수신 실패: " + err.message);
+          }
+        }
+      }
+
+      function scheduleGasRecordsBackup() {
+        clearTimeout(gasBackupTimer);
+        gasBackupTimer = setTimeout(() => {
+          backupRecordsToGas(true).catch(() => {});
+        }, 2500);
+      }
+
+      async function backupRecordsToGas(silent = false) {
+        if (!isGasReady()) {
+          if (!silent) showToast("먼저 Google Drive에 연결하세요.");
+          return;
+        }
+        const monthKey = getStudyDateKey(state.settings.cutoff).slice(0, 7);
+        const { firebase, gas, ...cleanState } = state;
+        // Strip inline base64 images if static files are used to keep Drive records light
+        const backupPayload = Object.assign({}, cleanState, {
+          exportedAt: getKstTimestamp(),
+          app: "acceptedk-minions"
+        });
+        await postToGas("save_records", { data: backupPayload, monthKey });
+        if (!silent) {
+          const allStrokes = await idbGetAllEntries(STORE_STROKES);
+          const entries = Object.entries(allStrokes);
+          for (const [k, v] of entries) {
+            await postToGas("save_stroke", { key: k.replace("::", "__"), data: v });
+          }
+        }
+        state.gas.lastBackupAt = getKstTimestamp();
+        await idbSet(STORE_STATE, "main", state);
+        if (currentView === "admin") renderAdmin();
+        if (!silent) showToast("☁️ 기록과 필기를 Google Drive에 백업했어요!");
+      }
+
+      async function restoreRecordsFromGas() {
+        if (!isGasReady()) { showToast("먼저 Google Drive에 연결하세요."); return; }
+        const res = await postToGas("load_records");
+        if (!res.found || !res.data) {
+          showToast("Records 폴더에 저장된 records_latest.json이 아직 없어요.");
+          return;
+        }
+        if (!confirm("Google Drive의 최신 기록으로 현재 기기를 덮어쓸까요?")) return;
+        const keepGas = state.gas;
+        const keepFb = state.firebase;
+        state = Object.assign(createInitialState(), res.data, { gas: keepGas, firebase: keepFb });
+        await idbSet(STORE_STATE, "main", state);
+        renderTopbar();
+        renderAdmin();
+        showToast("✅ Drive에서 기록을 복원했어요!");
+      }
+
+      async function syncStaticCharactersManifest() {
+        try {
+          if (location.protocol === "file:") return;
+          const res = await fetch(`./characters/manifest.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!Array.isArray(data.characters) || !data.characters.length) return;
+          let added = 0;
+          for (const ch of data.characters) {
+            if (!ch || !ch.id || !ch.url) continue;
+            const existing = state.characters.find((x) => x.id === ch.id);
+            if (existing) {
+              existing.imageUrl = ch.url;
+              existing.name = ch.name || existing.name;
+            } else {
+              state.characters.push({
+                id: ch.id,
+                name: ch.name || ch.id,
+                rarity: ch.rarity || "일반",
+                quote: ch.quote || "오늘도 같이 가볍게 찾아볼까?",
+                imageUrl: ch.url
+              });
+              added++;
+            }
+          }
+          if (added > 0) await idbSet(STORE_STATE, "main", state);
+        } catch (_) {}
       }
 
       /* ===========================================================
@@ -4049,6 +4288,68 @@
           showToast("⚙️ 설정을 저장했어요!");
         });
 
+        $("gasConnectBtn").addEventListener("click", async () => {
+          const url = $("gasUrlInput").value.trim();
+          const pin = $("gasPinInput").value.trim();
+          if (!url || !pin) { showToast("웹 앱 URL과 PIN을 모두 입력해주세요."); return; }
+          try {
+            $("gasStatusText").textContent = "상태: PIN 인증 중...";
+            const data = await postToGas("auth", { pin }, url);
+            state.gas = Object.assign(createInitialState().gas, state.gas || {}, {
+              url,
+              token: data.token,
+              expiresAt: data.expiresAt || (Date.now() + 30 * 86400000),
+              autoSync: $("gasAutoSyncCheck").checked,
+              autoBackup: $("gasAutoBackupCheck").checked
+            });
+            $("gasPinInput").value = "";
+            await idbSet(STORE_STATE, "main", state);
+            showToast("🔐 Google Drive 연결 성공!");
+            await syncProblemsFromGas(false);
+            renderAdmin();
+          } catch (err) {
+            $("gasStatusText").textContent = "상태: 연결 실패 (" + err.message + ")";
+            alert("Google Drive 연결 실패: " + err.message);
+          }
+        });
+
+        $("gasAutoSyncCheck").addEventListener("change", async (e) => {
+          state.gas.autoSync = e.target.checked;
+          await idbSet(STORE_STATE, "main", state);
+        });
+
+        $("gasAutoBackupCheck").addEventListener("change", async (e) => {
+          state.gas.autoBackup = e.target.checked;
+          await idbSet(STORE_STATE, "main", state);
+        });
+
+        $("gasSyncProblemsBtn").addEventListener("click", () => syncProblemsFromGas(false));
+
+        $("gasBackupAllBtn").addEventListener("click", async () => {
+          try {
+            $("gasStatusText").textContent = "상태: Drive 백업 업로드 중...";
+            await backupRecordsToGas(false);
+          } catch (err) {
+            $("gasStatusText").textContent = "상태: 백업 실패 (" + err.message + ")";
+            showToast("백업 실패: " + err.message);
+          }
+        });
+
+        $("gasRestoreBtn").addEventListener("click", async () => {
+          try {
+            await restoreRecordsFromGas();
+          } catch (err) {
+            showToast("복원 실패: " + err.message);
+          }
+        });
+
+        $("gasDisconnectBtn").addEventListener("click", async () => {
+          state.gas = createInitialState().gas;
+          await idbSet(STORE_STATE, "main", state);
+          renderAdmin();
+          showToast("Google Drive 연동을 해제했어요.");
+        });
+
         $("fbConnectBtn").addEventListener("click", async () => {
           try {
             const cfg = JSON.parse($("firebaseConfigInput").value);
@@ -4101,12 +4402,15 @@
           if (saved && saved.settings) {
             state = Object.assign(createInitialState(), saved);
             state.settings = Object.assign(createInitialState().settings, saved.settings);
+            state.gas = Object.assign(createInitialState().gas, saved.gas || {});
+            if (!state.gas.url) state.gas.url = DEFAULT_GAS_URL;
           } else {
             await idbSet(STORE_STATE, "main", state);
           }
         } catch (err) {
           console.error("IndexedDB load fallback:", err);
         }
+        await syncStaticCharactersManifest();
         selectedDateKey = getStudyDateKey(state.settings.cutoff);
         renderEntryScreen();
       }

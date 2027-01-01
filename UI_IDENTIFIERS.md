@@ -56,6 +56,16 @@
 | exportFullBackupBtn | 전체 JSON 백업 다운로드 버튼 | 버튼 | index.html |
 | exportSummaryBtn | 텍스트 요약 JSON 다운로드 버튼 | 버튼 | index.html |
 | importBackupFile | JSON 백업 복원 파일 입력 | 입력창 | index.html |
+| gasUrlInput | Google Apps Script 웹 앱 URL 입력창 | 입력창 | index.html |
+| gasPinInput | GAS 연동용 접속 PIN 입력창 | 입력창 | index.html |
+| gasConnectBtn | GAS PIN 인증 및 Drive 연결 버튼 | 버튼 | index.html |
+| gasAutoSyncCheck | 앱 실행 시 자동 문제 수신 체크박스 | 체크박스 | index.html |
+| gasAutoBackupCheck | 저장 시 Google Drive 자동 백업 체크박스 | 체크박스 | index.html |
+| gasSyncProblemsBtn | Drive Problem 폴더 수동 동기화 버튼 | 버튼 | index.html |
+| gasBackupAllBtn | 기록·필기 Drive 전체 백업 버튼 | 버튼 | index.html |
+| gasRestoreBtn | Drive Records 폴더에서 기록 복원 버튼 | 버튼 | index.html |
+| gasDisconnectBtn | Google Drive 연동 해제 버튼 | 버튼 | index.html |
+| gasStatusText | GAS 연동 상태 및 마지막 동기화 시각 표시 | 텍스트 | index.html |
 | firebaseConfigInput | 선택 연동용 Firebase 설정 JSON 입력창 | 텍스트박스 | index.html |
 | rouletteModal | ○ 정답 보너스 룰렛 모달 | 모달 | index.html |
 | rouletteCanvas | 보너스 룰렛 원판 캔버스 | 캔버스 | index.html |
