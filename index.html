@@ -288,19 +288,25 @@
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #ffe061, #f5be1c);
-      color: #3a2a00;
-      box-shadow: 0 3px 0 #d59e09, var(--shadow-sm);
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
+      color: #1f1e1a;
     }
 
     .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.03);
+      background: var(--yellow-soft);
+      border-color: #1f1e1a;
     }
 
     .btn-denim {
-      background: var(--denim);
-      color: #fff;
-      box-shadow: 0 3px 0 var(--denim-dark);
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
+      color: #183a5d;
+    }
+
+    .btn-denim:hover:not(:disabled) {
+      background: #e8f1fa;
+      border-color: #1f1e1a;
     }
 
     .btn-soft {
@@ -315,21 +321,33 @@
     }
 
     .btn-mint {
-      background: var(--mint);
-      color: #fff;
-      box-shadow: 0 3px 0 #1f744d;
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
+      color: #165f3e;
+    }
+
+    .btn-mint:hover:not(:disabled) {
+      background: var(--mint-soft);
     }
 
     .btn-amber {
-      background: var(--amber);
-      color: #fff;
-      box-shadow: 0 3px 0 #a85b04;
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
+      color: #8c4d03;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--amber-soft);
     }
 
     .btn-rose {
-      background: var(--rose);
-      color: #fff;
-      box-shadow: 0 3px 0 #a93245;
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
+      color: var(--rose);
+    }
+
+    .btn-rose:hover:not(:disabled) {
+      background: var(--rose-soft);
     }
 
     .btn-lg {
@@ -1342,10 +1360,10 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 10px 16px;
-      border-radius: 13px;
+      padding: 11px 18px;
+      border-radius: 14px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--rose);
       background: #ffffff;
       border: 1.5px solid #1f1e1a;
@@ -1722,7 +1740,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.19_20270102_0154_미드스카이E8F1FA</div>
+    <div class="version-footer" id="versionFooter">v1.3.20_20270102_0156_버튼플랫통일</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2242,7 +2260,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.19_20270102_0154_미드스카이E8F1FA";
+      const APP_VERSION = "v1.3.20_20270102_0156_버튼플랫통일";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
