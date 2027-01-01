@@ -1670,7 +1670,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.10_20270102_0042_복습탭목록변경</div>
+    <div class="version-footer" id="versionFooter">v1.3.11_20270102_0049_오늘의퀴즈_방라벨툴팁</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1734,14 +1734,13 @@
             </div>
           </div>
 
-          <div class="mini-room-preview room-bg-sunny" id="homeRoomPreview" title="미니언즈 꾸미기 방으로 이동">
+          <div class="mini-room-preview room-bg-sunny" id="homeRoomPreview" title="미니언즈 방 꾸미기">
             <div id="homeRoomPartner" style="width:130px;height:130px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.18));"></div>
-            <span class="room-label" id="homeRoomLabel">내 미니언즈 방 꾸미기 →</span>
           </div>
         </div>
 
         <div class="section-head">
-          <h3 class="section-title">📚 문제 목록 <span class="pill soft" id="studyDateCutoffPill" style="font-size:11.5px;color:var(--text-muted);">새벽 04:00 마감</span></h3>
+          <h3 class="section-title">📚 오늘의 퀴즈 <span class="pill soft" id="studyDateCutoffPill" style="font-size:11.5px;color:var(--text-muted);">새벽 04:00 마감</span></h3>
           <div class="date-strip">
             <button class="btn btn-soft btn-sm" id="datePrevBtn">← 이전 날</button>
             <input type="date" id="homeDatePicker" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:700;" />
@@ -2188,7 +2187,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.10_20270102_0042_복습탭목록변경";
+      const APP_VERSION = "v1.3.11_20270102_0049_오늘의퀴즈_방라벨툴팁";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3284,7 +3283,7 @@
         $("homeRoomPreview").className = `mini-room-preview ${bg.cls}`;
         const partner = getCharacterById(state.activeCharId);
         $("homeRoomPartner").innerHTML = renderCharVisual(partner);
-        $("homeRoomLabel").textContent = `${partner.name}의 방 꾸미기 →`;
+        $("homeRoomPreview").title = `${partner.name}의 방 꾸미기`;
 
         const grid = $("homeProblemGrid");
         grid.innerHTML = "";
