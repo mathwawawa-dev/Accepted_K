@@ -1034,24 +1034,34 @@
 
     .seg-group {
       display: inline-flex;
-      background: var(--bg-warm);
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 0;
+      border-radius: 10px;
+      border: 1.5px solid #1f1e1a;
+      overflow: hidden;
     }
 
     .seg-btn {
-      padding: 6px 12px;
+      padding: 7px 13px;
       font-size: 12.5px;
       font-weight: 700;
-      border-radius: 9px;
+      border-radius: 0;
       color: var(--text-muted);
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid #1f1e1a;
+    }
+
+    .seg-btn:hover {
+      background: rgba(44, 91, 138, 0.14);
+      color: #122d4a;
     }
 
     .seg-btn.active {
-      background: #fff;
-      color: var(--denim-dark);
-      box-shadow: var(--shadow-sm);
+      background: rgba(44, 91, 138, 0.34);
+      color: #122d4a;
     }
 
     .canvas-toolbar {
@@ -1256,32 +1266,38 @@
 
     .attempt-bar {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      align-items: stretch;
+      gap: 0;
       flex-wrap: wrap;
       margin-bottom: 10px;
-      padding: 5px;
-      background: var(--bg-warm);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+      padding: 0;
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
+      border-radius: 10px;
+      overflow: hidden;
     }
 
     .attempt-tab {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
-      border-radius: 10px;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 0;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-muted);
-      transition: all 0.15s;
+      border-right: 1px solid #1f1e1a;
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    .attempt-tab:hover {
+      background: rgba(44, 91, 138, 0.14);
+      color: #122d4a;
     }
 
     .attempt-tab.active {
-      background: #fff;
-      color: var(--denim-dark);
-      box-shadow: var(--shadow-sm);
+      background: rgba(44, 91, 138, 0.34);
+      color: #122d4a;
     }
 
     .attempt-tab .badge-sym {
@@ -1292,8 +1308,8 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      background: #f0ece0;
-      color: var(--text-muted);
+      background: rgba(31, 30, 26, 0.08);
+      color: var(--text);
     }
 
     .attempt-tab .badge-sym.O { background: var(--mint-soft); color: #196441; }
@@ -1307,17 +1323,19 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 11px;
-      border-radius: 10px;
-      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 0;
+      font-size: 12.5px;
       font-weight: 800;
-      color: var(--denim-dark);
-      background: var(--denim-soft);
-      border: 1.5px dashed #9ec0e2;
+      color: #122d4a;
+      background: #ffffff;
+      border-left: 1.5px solid #1f1e1a;
       margin-left: auto;
+      transition: background 0.1s ease;
     }
 
-    .add-attempt-btn:hover:not(:disabled) { background: #dcebfa; }
+    .add-attempt-btn:hover:not(:disabled) { background: rgba(44, 91, 138, 0.14); }
+    .add-attempt-btn:active:not(:disabled) { background: rgba(44, 91, 138, 0.34); }
 
     .delete-attempt-btn {
       display: inline-flex;
@@ -1329,51 +1347,45 @@
       font-size: 14px;
       font-weight: 800;
       color: var(--rose);
-      background: var(--rose-soft);
-      border: 1.5px solid #f4bac3;
+      background: #ffffff;
+      border: 1.5px solid #1f1e1a;
     }
 
-    .delete-attempt-btn:hover:not(:disabled) { background: #fbdde3; }
+    .delete-attempt-btn:hover:not(:disabled) { background: var(--rose-soft); }
     .delete-attempt-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .grade-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 12px;
-      border-radius: 18px;
-      background: var(--card-soft);
-      border: 1.5px solid var(--border);
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
     }
 
     .grade-btn {
       padding: 11px 6px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      background: #fff;
+      border-radius: 12px;
+      border: 1.5px solid #1f1e1a;
+      background: #ffffff;
+      color: #1f1e1a;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
       font-weight: 800;
-      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      transition: background 0.12s ease, color 0.12s ease;
     }
 
     .grade-btn .sym { display: grid; place-items: center; width: 24px; height: 24px; line-height: 0; }
     .grade-btn .sym svg { width: 22px; height: 22px; display: block; }
     .grade-btn .lbl { font-size: 11.5px; color: var(--text-muted); }
 
-    .grade-btn.o { border-color: #8fd4b2; }
-    .grade-btn.o.active, .grade-btn.o:hover:not(:disabled) { background: var(--mint-soft); border-color: var(--mint); color: #165f3e; }
-
-    .grade-btn.t { border-color: #f3cd7e; }
-    .grade-btn.t.active, .grade-btn.t:hover:not(:disabled) { background: var(--amber-soft); border-color: var(--amber); color: #8c4d03; }
-
-    .grade-btn.x { border-color: #f1adb8; }
-    .grade-btn.x.active, .grade-btn.x:hover:not(:disabled) { background: var(--rose-soft); border-color: var(--rose); color: #96263a; }
-
-    .grade-btn.q { border-color: #b7d1ea; }
-    .grade-btn.q.active, .grade-btn.q:hover:not(:disabled) { background: var(--denim-soft); border-color: var(--denim); color: var(--denim-dark); }
+    .grade-btn.o.active, .grade-btn.o:hover:not(:disabled) { background: var(--mint-soft); color: #165f3e; }
+    .grade-btn.t.active, .grade-btn.t:hover:not(:disabled) { background: var(--amber-soft); color: #8c4d03; }
+    .grade-btn.x.active, .grade-btn.x:hover:not(:disabled) { background: var(--rose-soft); color: #96263a; }
+    .grade-btn.q.active, .grade-btn.q:hover:not(:disabled) { background: var(--denim-soft); color: var(--denim-dark); }
 
     /* ---------- Collection & Room ---------- */
     .room-layout {
@@ -1710,7 +1722,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.16_20270102_0136_전체박스검정테두리</div>
+    <div class="version-footer" id="versionFooter">v1.3.17_20270102_0146_모드_회독_채점디자인정리</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2230,7 +2242,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.16_20270102_0136_전체박스검정테두리";
+      const APP_VERSION = "v1.3.17_20270102_0146_모드_회독_채점디자인정리";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
