@@ -8,11 +8,11 @@
 | entryStartBtn | 오늘의 문제 열기 시작 버튼 | 버튼 | index.html |
 | versionFooter | 대문 화면 하단 버전 표기 | 텍스트 | index.html |
 | appShell | 메인 앱 전체 래퍼 | 레이아웃 | index.html |
-| brandHomeBtn | 상단 좌측 브랜드 로고(홈 이동) | 버튼 | index.html |
-| pillDDay | 상단 시험 D-Day 배지 | 텍스트 배지 | index.html |
-| pillStreak | 상단 연속 학습 일수 배지 | 텍스트 배지 | index.html |
-| pillBananas | 상단 보유 바나나 재화 배지 | 텍스트 배지 | index.html |
-| pillShield | 상단 보유 바나나 보호권 배지 | 텍스트 배지 | index.html |
+| brandHomeBtn | 상단 좌측 홈 이동 아이콘 버튼(`img/home.svg`) | 버튼 | index.html |
+| pillDDay | 상단 D-Day 수치 표시 | 텍스트 | index.html |
+| pillStreak | 상단 연속 학습 일수 수치 표시 | 텍스트 | index.html |
+| pillBananas | 상단 보유 바나나 수치 표시 | 텍스트 | index.html |
+| pillShield | 상단 보유 보호권 수치 표시 | 텍스트 | index.html |
 | headerHideBtn | 상단 헤더 숨김 토글 버튼 | 버튼 | index.html |
 | headerShowBtn | 헤더 숨김 시 우상단 플로팅 복원 버튼 | 버튼 | index.html |
 | viewHome | 오늘의 학습 대시보드 화면 | 레이아웃 | index.html |
@@ -55,7 +55,6 @@
 | viewCollection | 미니언즈 도감 및 방 꾸미기 화면 | 레이아웃 | index.html |
 | roomStage | 드래그 스티커 미니언즈 꾸미기 방 무대 | 레이아웃 | index.html |
 | roomBgPicker | 방 배경 테마 선택 버튼 목록 | 버튼 그룹 | index.html |
-| stickerPicker | 스티커 해금·배치 버튼 목록 | 버튼 그룹 | index.html |
 | charGrid | 미니언즈 캐릭터 도감 카드 그리드 | 레이아웃 | index.html |
 | viewAdmin | 문제 등록·캐릭터 추가·백업·설정 화면 | 레이아웃 | index.html |
 | problemsJsonInput | 문제 JSON 붙여넣기 입력창 | 텍스트박스 | index.html |

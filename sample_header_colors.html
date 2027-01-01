@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A안 헤더 색상 테마 샘플 · 미니언즈를 찾아서</title>
+  <style>
+    :root {
+      --bg: #f4f3ee;
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 24px 0 60px;
+      font-family: var(--font); background: var(--bg); color: #1f1e1a;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; color: inherit; border: none; background: none; cursor: pointer; padding: 0; }
+
+    .intro { max-width: 1120px; margin: 0 auto 20px; padding: 0 18px; }
+    .intro h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .intro p { margin: 0; font-size: 13.5px; color: #595548; }
+
+    .card {
+      max-width: 1120px; margin: 0 auto 20px;
+      background: #fff; border: 1px solid rgba(31,30,26,0.09);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(31,30,26,0.04);
+    }
+    .meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 16px; background: #faf9f6; border-bottom: 1px solid rgba(31,30,26,0.07);
+      flex-wrap: wrap;
+    }
+    .meta strong { font-size: 13px; }
+    .meta span { font-size: 12px; color: #6b685f; font-family: ui-monospace, monospace; }
+
+    .stage {
+      background: #fffdf4; min-height: 82px; position: relative;
+    }
+    .stage-body {
+      padding: 10px 16px; font-size: 12px; color: #8c887c;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stage.is-collapsed .topbar { display: none; }
+    .stage.is-collapsed .header-show-fab { display: inline-grid; }
+
+    /* Base A layout (46px, flush left/right, full-height hit areas) */
+    .topbar {
+      height: 46px; padding: 0; gap: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--h-bg);
+      color: var(--h-text);
+      border-bottom: 1px solid var(--h-line);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+    .topbar-left, .topbar-right, .nav-tabs { display: flex; align-items: center; height: 100%; gap: 0; flex-shrink: 0; }
+
+    .home-btn, .hide-btn {
+      width: 48px; height: 46px; border-radius: 0;
+      display: inline-grid; place-items: center;
+      color: var(--h-muted);
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+    .home-btn { border-right: 1px solid var(--h-line); color: var(--h-text); }
+    .hide-btn { border-left: 1px solid var(--h-line); }
+    .home-btn svg { width: 18px; height: 18px; display: block; }
+    .hide-btn svg { width: 16px; height: 16px; display: block; }
+
+    .nav-tab {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 46px; padding: 0 14px; border-radius: 0;
+      font-size: 13px; font-weight: 600; color: var(--h-muted);
+      white-space: nowrap;
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+    .nav-tab svg { width: 14px; height: 14px; display: block; flex-shrink: 0; }
+
+    .home-btn:hover, .nav-tab:hover, .hide-btn:hover, .header-show-fab:hover {
+      background: var(--h-hover); color: var(--h-active-text);
+    }
+    .nav-tab.active {
+      background: var(--h-active-bg); color: var(--h-active-text); font-weight: 750;
+    }
+    .home-btn:active, .nav-tab:active, .hide-btn:active, .header-show-fab:active {
+      background: var(--h-press); color: var(--h-active-text);
+    }
+    .nav-tab.active:active {
+      background: var(--h-press-active); color: var(--h-active-text);
+    }
+
+    .stat-pills {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 14px;
+      font-size: 12px; font-weight: 650; color: var(--h-muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .stat-item { display: inline-flex; align-items: center; gap: 3px; }
+    .stat-item b { color: var(--h-text); font-weight: 750; }
+    .sep { width: 1px; height: 12px; background: var(--h-line); }
+
+    .header-show-fab {
+      position: absolute; top: 0; right: 0;
+      display: none; place-items: center;
+      width: 48px; height: 46px; border-radius: 0 0 0 10px;
+      background: var(--h-bg); color: var(--h-muted);
+      border-left: 1px solid var(--h-line);
+      border-bottom: 1px solid var(--h-line);
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    /* ============ Sky Denim Gradations (배경 #ffffff 고정) ============ */
+    .t-d1 {
+      --h-bg: #ffffff; --h-text: #1f1e1a; --h-muted: #595548; --h-line: rgba(31,30,26,0.09);
+      --h-hover: rgba(56,111,164,0.10); --h-active-bg: rgba(56,111,164,0.18); --h-active-text: #1f466e;
+      --h-press: rgba(56,111,164,0.28); --h-press-active: rgba(56,111,164,0.34);
+    }
+    .t-d2 {
+      --h-bg: #ffffff; --h-text: #1f1e1a; --h-muted: #595548; --h-line: rgba(31,30,26,0.09);
+      --h-hover: rgba(56,111,164,0.12); --h-active-bg: rgba(56,111,164,0.26); --h-active-text: #183a5d;
+      --h-press: rgba(56,111,164,0.34); --h-press-active: rgba(56,111,164,0.40);
+    }
+    .t-d3 {
+      --h-bg: #ffffff; --h-text: #1f1e1a; --h-muted: #595548; --h-line: rgba(31,30,26,0.09);
+      --h-hover: rgba(44,91,138,0.14); --h-active-bg: rgba(44,91,138,0.34); --h-active-text: #122d4a;
+      --h-press: rgba(44,91,138,0.42); --h-press-active: rgba(44,91,138,0.48);
+    }
+    .t-d4 {
+      --h-bg: #ffffff; --h-text: #1f1e1a; --h-muted: #595548; --h-line: rgba(31,30,26,0.09);
+      --h-hover: rgba(44,91,138,0.15); --h-active-bg: rgba(44,91,138,0.44); --h-active-text: #0e253d;
+      --h-press: rgba(44,91,138,0.52); --h-press-active: rgba(44,91,138,0.58);
+    }
+    .t-d5 {
+      --h-bg: #ffffff; --h-text: #1f1e1a; --h-muted: #595548; --h-line: rgba(31,30,26,0.09);
+      --h-hover: rgba(68,116,162,0.14); --h-active-bg: #5a87b3; --h-active-text: #ffffff;
+      --h-press: rgba(68,116,162,0.30); --h-press-active: #477199;
+    }
+    .t-d6 {
+      --h-bg: #ffffff; --h-text: #1f1e1a; --h-muted: #595548; --h-line: rgba(31,30,26,0.09);
+      --h-hover: rgba(56,111,164,0.12); --h-active-bg: rgba(56,111,164,0.22); --h-active-text: #193e63;
+      --h-press: rgba(56,111,164,0.32); --h-press-active: rgba(56,111,164,0.38);
+    }
+    .t-d6 .nav-tab.active {
+      box-shadow: inset 0 -3px 0 #2c5b8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <h1>스카이 데님 농도별 샘플 (D1~D6)</h1>
+    <p>기존 스카이 데님(18%)과 진한 솔리드(#2c5b8a) 사이 단계입니다. 번호(D1~D6)를 알려주시면 <code>index.html</code>에 바로 반영합니다.</p>
+  </div>
+
+  <div id="mount"></div>
+
+  <script>
+    const THEMES = [
+      { cls: "t-d1", name: "D1. 소프트 스카이 (18% · 기준)", code: "rgba(56,111,164,0.18) / #1f466e" },
+      { cls: "t-d2", name: "D2. 미드 스카이 (26%)", code: "rgba(56,111,164,0.26) / #183a5d" },
+      { cls: "t-d3", name: "D3. 클리어 데님 (34% · 추천)", code: "rgba(44,91,138,0.34) / #122d4a" },
+      { cls: "t-d4", name: "D4. 딥 워시 (44%)", code: "rgba(44,91,138,0.44) / #0e253d" },
+      { cls: "t-d5", name: "D5. 미스트 블루 (솔리드 연데님 + 흰 글씨)", code: "#5a87b3 / #ffffff" },
+      { cls: "t-d6", name: "D6. 언더라인 하이브리드 (22% + 하단선)", code: "rgba(56,111,164,0.22) + #2c5b8a line" }
+    ];
+
+    const mount = document.getElementById("mount");
+    mount.innerHTML = THEMES.map((t) => `
+      <section class="card">
+        <div class="meta"><strong>${t.name}</strong><span>${t.code}</span></div>
+        <div class="stage ${t.cls}">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button class="home-btn" title="홈으로" aria-label="홈으로">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              </button>
+              <nav class="nav-tabs">
+                <button class="nav-tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>학습</button>
+                <button class="nav-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>복습</button>
+                <button class="nav-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>도감</button>
+                <button class="nav-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"/></svg>관리</button>
+              </nav>
+            </div>
+            <div class="topbar-right">
+              <div class="stat-pills">
+                <span class="stat-item">D-Day <b>-</b></span>
+                <span class="sep"></span>
+                <span class="stat-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b>3일</b></span>
+                <span class="stat-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c28e00" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9.5 12h5"/></svg><b>24</b></span>
+                <span class="stat-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2c5b8a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>1</b></span>
+              </div>
+              <button class="hide-btn" data-hide title="숨기기" aria-label="숨기기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
+            </div>
+          </header>
+          <button class="header-show-fab" data-show title="헤더 보기" aria-label="헤더 보기">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="stage-body"><span>본문 영역(#fffdf4)과의 조화 미리보기</span><span>클릭해 보세요</span></div>
+        </div>
+      </section>
+    `).join("");
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.closest(".nav-tabs").querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+    document.querySelectorAll("[data-hide]").forEach((btn) => {
+      btn.addEventListener("click", () => btn.closest(".stage").classList.add("is-collapsed"));
+    });
+    document.querySelectorAll("[data-show]").forEach((btn) => {
+      btn.addEventListener("click", () => btn.closest(".stage").classList.remove("is-collapsed"));
+    });
+  </script>
+</body>
+</html>
