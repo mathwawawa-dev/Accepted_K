@@ -15,10 +15,11 @@
 - 전역 단일 `state` 객체 (`problems`, `records`, `characters`, `unlockedChars`, `activeCharId`, `unlockedBgs`, `activeBgId`, `unlockedStickers`, `placedStickers`, `bananas`, `xp`, `level`, `streak`, `shields`, `gachaTickets`, `settings`, `firebase`).
 - `BananaInformaticsStudyDB` (IndexedDB):
   - `appState` store (`"main"` 키): 필기를 제외한 메타·문제·기록·설정·캐릭터
-  - `strokes` store (`"{problemId}::initial"`, `"{problemId}::revised"` 키): 양자화 델타 인코딩된 벡터 필기 배열
+  - `strokes` store (`"{problemId}::initial"`, `"{problemId}::r1"`~`"r4"` 키, 구버전 `::revised` 호환): 양자화 델타 인코딩된 벡터 필기 배열
 
 ## 주요 데이터 모델
 - **Problem**: `{ id, date, subject, type, title, body, hint?, answer, explanation?, image?, rubric[] }`
-- **Record** (`state.records[problemId]`): `{ favorite, submitted, submittedAt, submittedStudyDate, wasLate, shieldUsed?, revealed, grade("O"|"T"|"X"|""), rewarded, rewardSummary, initialText, revisedText, rubricChecks[], codeMode }`
+- **Record** (`state.records[problemId]`): `{ favorite, submitted, submittedAt, submittedStudyDate, wasLate, shieldUsed?, revealed, grade("O"|"T"|"X"|"Q"|""), rewarded, rewardSummary, initialText, revisedText, rubricChecks[], codeMode, attempts[] }`
+- **Attempt**: `{ key("initial"|"r1"~"r4"), label("최초"|"1차"~"4차"), date, text, submitted, grade("O"|"T"|"X"|"Q"|""), retryBonusGiven }`
 - **Stroke (인코딩형)**: `[colorIdx, width, isHighlighter(0|1), isEraser(0|1), [x0,y0,p0, dx1,dy1,p1, ...]]` (좌표 ×10 정수, 압력 ×100 정수)
 - **Firebase 경로 (선택 연동 시)**: `users/{uid}/meta/state`, `users/{uid}/strokes/{problemId}__{attemptKey}`

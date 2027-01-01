@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>미니언즈를 찾아서 · 다회독(최초+4차 복습) 샘플 + 디버그</title>
+  <style>
+    :root {
+      --bg: #fffdf4;
+      --bg-warm: #fff6d6;
+      --card: #ffffff;
+      --card-soft: #fffbef;
+      --text: #1f1e1a;
+      --text-muted: #595548;
+      --border: #e2d9bc;
+      --border-strong: #d4c69c;
+      --yellow: #ffd644;
+      --yellow-soft: #fff2b8;
+      --denim: #386fa4;
+      --denim-dark: #25507d;
+      --denim-soft: #e8f1fa;
+      --mint: #2f9e6b;
+      --mint-soft: #e6f7ef;
+      --amber: #d97706;
+      --amber-soft: #fef3d6;
+      --rose: #d94f63;
+      --rose-soft: #fdecef;
+      --shadow-sm: 0 2px 8px rgba(56, 48, 22, 0.06);
+      --shadow-md: 0 8px 24px rgba(56, 48, 22, 0.09);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 226, 110, 0.30), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(56, 111, 164, 0.11), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; touch-action: manipulation; }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: rgba(255, 253, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.header-hidden .topbar { display: none; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: var(--denim-dark); }
+    .brand-dot {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--yellow); border: 2px solid var(--denim);
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: #fff; border: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .pill.yellow { background: var(--yellow-soft); border-color: #eed16a; color: #614700; }
+    .pill.denim { background: var(--denim-soft); border-color: #b7d1ea; color: var(--denim-dark); }
+    .pill.mint { background: var(--mint-soft); border-color: #a9dec4; color: #196441; }
+    .pill.amber { background: var(--amber-soft); border-color: #f4d38a; color: #924e00; }
+    .pill.rose { background: var(--rose-soft); border-color: #f4bac3; color: #99283b; }
+
+    .header-toggle-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 30px; padding: 0 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: #fff; color: var(--text-muted); border: 1.5px solid var(--border-strong);
+    }
+    .header-toggle-btn.active { background: #1e2430; color: #ffd666; border-color: #1e2430; }
+
+    .header-show-fab {
+      position: fixed; top: calc(8px + var(--safe-top)); right: 12px; z-index: 60;
+      display: none; align-items: center; gap: 4px; height: 32px; padding: 0 12px;
+      border-radius: 999px; background: rgba(255,253,244,0.92);
+      border: 1.5px solid var(--border-strong); color: var(--denim-dark);
+      font-size: 12px; font-weight: 800; box-shadow: var(--shadow-sm);
+    }
+    body.header-hidden .header-show-fab { display: inline-flex; }
+
+    /* Layout */
+    .container {
+      width: 100%; max-width: 1380px; margin: 0 auto;
+      padding: 16px 16px calc(32px + var(--safe-bottom));
+    }
+    body.header-hidden .container { padding-top: calc(12px + var(--safe-top)); }
+
+    .summary-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      padding: 12px 16px; border-radius: 16px;
+      background: #fff; border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    .history-trail { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+    .trail-arrow { color: var(--text-muted); font-size: 12px; }
+
+    .study-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: 14px; align-items: start;
+    }
+    .panel {
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow-sm);
+    }
+    .prob-title { font-size: 21px; font-weight: 800; margin: 8px 0 12px; line-height: 1.42; word-break: keep-all; }
+    .rich-content { font-size: 15.5px; line-height: 1.82; word-break: keep-all; }
+    .rich-content p { margin: 0 0 10px; }
+    .rich-content code {
+      font-family: var(--font-mono); font-size: 13.5px;
+      background: #f3efe2; border: 1px solid #e4dcc4;
+      padding: 1.5px 6px; border-radius: 6px; color: #8a2c2c;
+    }
+
+    .answer-reveal {
+      margin-top: 14px; padding: 15px 16px; border-radius: 18px;
+      background: linear-gradient(180deg, #f4f9ff, #fff);
+      border: 2px solid #b4d1ee;
+    }
+    .answer-reveal h4 { margin: 0 0 8px; font-size: 15px; color: var(--denim-dark); }
+    .rubric-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .rubric-item { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; font-size: 14px; overflow: hidden; }
+    .rubric-label { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; cursor: pointer; user-select: none; }
+    .rubric-label:hover { background: var(--card-soft); }
+    .rubric-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--denim); flex-shrink: 0; }
+
+    /* Attempt Tabs */
+    .attempt-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 12px; padding: 5px;
+      background: var(--bg-warm); border: 1.5px solid var(--border); border-radius: 14px;
+    }
+    .attempt-tab {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .attempt-tab.active {
+      background: #fff; color: var(--denim-dark);
+      box-shadow: var(--shadow-sm);
+    }
+    .attempt-tab .badge-sym {
+      display: inline-grid; place-items: center;
+      width: 20px; height: 20px; border-radius: 999px;
+      font-size: 11px; font-weight: 800;
+      background: #f0ece0; color: var(--text-muted);
+    }
+    .attempt-tab .badge-sym.O { background: var(--mint-soft); color: #196441; }
+    .attempt-tab .badge-sym.T { background: var(--amber-soft); color: #924e00; }
+    .attempt-tab .badge-sym.X { background: var(--rose-soft); color: #99283b; }
+    .attempt-tab .badge-sym.Q { background: var(--denim-soft); color: var(--denim-dark); }
+    .attempt-tab .badge-sym svg { width: 12px; height: 12px; display: block; }
+    .attempt-tab .meta-date { font-size: 11px; font-weight: 600; opacity: 0.72; }
+
+    .delete-attempt-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 9px 14px; border-radius: 12px;
+      font-size: 14px; font-weight: 800;
+      color: var(--rose); background: var(--rose-soft);
+      border: 1.5px solid #f4bac3;
+    }
+    .delete-attempt-btn:hover:not(:disabled) { background: #fbdde3; }
+    .delete-attempt-btn:disabled { opacity: 0.35; }
+
+    .add-attempt-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 7px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 800;
+      color: var(--denim-dark); background: var(--denim-soft);
+      border: 1.5px dashed #9ec0e2; margin-left: auto;
+    }
+    .add-attempt-btn:hover:not(:disabled) { background: #dcebfa; }
+
+    /* Toolbar & Canvas */
+    .canvas-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 8px 10px; background: var(--card-soft);
+      border: 1.5px solid var(--border); border-bottom: none;
+      border-radius: 16px 16px 0 0;
+    }
+    .color-swatch {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid rgba(0,0,0,0.14);
+    }
+    .color-swatch.active { outline: 2.5px solid var(--denim); outline-offset: 2px; }
+    .tool-chip {
+      padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      border: 1.5px solid var(--border); background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 32px;
+    }
+    .tool-chip.active { background: var(--denim-soft); border-color: var(--denim); color: var(--denim-dark); }
+    .tool-chip.icon-only {
+      width: 34px; height: 32px; padding: 0;
+      display: inline-grid; place-items: center; line-height: 0; color: var(--text);
+    }
+    .tool-chip.icon-only.active { background: var(--denim-soft); border-color: var(--denim); color: var(--denim-dark); }
+    .tool-chip.icon-only:disabled { opacity: 0.3; background: #faf8f0; }
+    .tool-chip.icon-only svg { width: 18px; height: 18px; display: block; margin: 0; pointer-events: none; }
+
+    .canvas-stage {
+      position: relative; width: 100%; height: 290px;
+      border: 1.5px solid var(--border); border-radius: 0 0 16px 16px;
+      overflow: hidden; background: #fff; touch-action: none;
+    }
+    body.header-hidden .canvas-stage { height: 340px; }
+    .canvas-stage.paper-ruled {
+      background-image: linear-gradient(to bottom, transparent 27px, #e6eef5 28px);
+      background-size: 100% 28px;
+    }
+    .canvas-stage canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+    .readonly-badge {
+      position: absolute; top: 10px; right: 10px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(31,30,26,0.78); color: #fff; font-size: 11.5px; font-weight: 700;
+      pointer-events: none;
+    }
+
+    .answer-textarea {
+      width: 100%; min-height: 82px; margin-top: 10px; padding: 11px 13px;
+      border: 1.5px solid var(--border); border-radius: 14px;
+      background: #fff; resize: vertical; line-height: 1.6;
+    }
+    .answer-textarea:read-only { background: #faf8f0; color: var(--text-muted); }
+
+    /* Buttons */
+    .action-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      padding: 9px 15px; border-radius: 12px; font-size: 14px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-primary { background: var(--yellow); color: #473300; border: 1.5px solid #e5b822; }
+    .btn-denim { background: var(--denim); color: #fff; }
+    .btn-soft { background: #fff; color: var(--text); border: 1.5px solid var(--border-strong); }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 10px; }
+
+    .grade-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .grade-btn {
+      padding: 10px 6px; border-radius: 14px; border: 2px solid var(--border);
+      background: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-weight: 800; transition: all 0.12s;
+    }
+    .grade-btn .sym { display: grid; place-items: center; width: 24px; height: 24px; line-height: 0; }
+    .grade-btn .sym svg { width: 22px; height: 22px; display: block; }
+    .grade-btn .lbl { font-size: 11.5px; color: var(--text-muted); }
+    .grade-btn.o.selected { background: var(--mint-soft); border-color: var(--mint); color: #196441; }
+    .grade-btn.t.selected { background: var(--amber-soft); border-color: var(--amber); color: #924e00; }
+    .grade-btn.x.selected { background: var(--rose-soft); border-color: var(--rose); color: #99283b; }
+    .grade-btn.q.selected { background: var(--denim-soft); border-color: var(--denim); color: var(--denim-dark); }
+
+    /* Debug Drawer */
+    .debug-panel {
+      margin-top: 16px; padding: 16px 18px; border-radius: 18px;
+      background: #1a202c; color: #e2e8f0; border: 1.5px solid #2d3748;
+      font-family: var(--font-mono); font-size: 12.5px;
+    }
+    .debug-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    }
+    .debug-title { font-weight: 800; color: #ffd666; font-size: 13.5px; }
+    .debug-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .dbg-btn {
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      background: #2d3748; color: #edf2f7; border: 1px solid #4a5568;
+      font-family: var(--font-sans);
+    }
+    .dbg-btn:hover { background: #4a5568; }
+    .dbg-btn.warn { background: #742a2a; border-color: #c53030; }
+    .dbg-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+    .dbg-box {
+      background: #111620; border: 1px solid #2d3748; border-radius: 10px;
+      padding: 10px 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+      line-height: 1.5;
+    }
+    .dbg-box h5 { margin: 0 0 6px; font-size: 11px; color: #90cdf4; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    #toast {
+      position: fixed; bottom: calc(20px + var(--safe-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(16px); opacity: 0;
+      background: rgba(31,30,26,0.92); color: #fff;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 700; z-index: 120;
+      pointer-events: none; transition: all 0.2s;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .study-grid, .dbg-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">🍌</div>
+      <span>다회독 복습 샘플 <span style="font-size:12px;font-weight:700;color:var(--text-muted);">(최초 + 4차)</span></span>
+    </div>
+    <div class="topbar-right">
+      <span class="pill yellow" id="pillBananas">🍌 10</span>
+      <span class="pill denim" id="pillAttemptCount">1 / 5 회독</span>
+      <button class="header-toggle-btn" id="debugToggleBtn" title="디버그 모드 켜기/끄기">🛠 디버그 OFF</button>
+      <button class="header-toggle-btn" id="headerHideBtn" title="헤더 숨김">헤더 숨김</button>
+    </div>
+  </header>
+  <button class="header-show-fab" id="headerShowBtn">▾ 헤더</button>
+
+  <main class="container">
+    <div class="summary-strip">
+      <div class="history-trail" id="historyTrail"></div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="pill" id="latestStatusBadge">상태: 미풀이</span>
+        <span style="font-size:12px;color:var(--text-muted);">샘플 전용 · <code>localStorage</code> 저장</span>
+      </div>
+    </div>
+
+    <div class="study-grid">
+      <!-- Left: Problem & Reveal -->
+      <section class="panel">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill denim">DB</span>
+          <span class="pill">서술형</span>
+          <span class="pill amber">최대 4차 복습</span>
+        </div>
+        <h2 class="prob-title">정규화: 2NF 위반 이유와 무손실 분해 결과</h2>
+        <div class="rich-content">
+          <p>릴레이션 <code>수강(학번, 과목코드, 학생명, 학점)</code>의 기본키가 <code>(학번, 과목코드)</code>일 때, 함수 종속성 <code>학번 → 학생명</code>이 존재한다.</p>
+          <p>이 릴레이션이 <strong>제2정규형(2NF)</strong>을 위반하는 이유를 쓰고, 무손실 조인 분해된 두 릴레이션을 작성하시오.</p>
+        </div>
+
+        <div class="answer-reveal hidden" id="answerRevealBox">
+          <h4>✅ 모범 답안 &amp; 해설</h4>
+          <div class="rich-content">
+            <p><strong>이유:</strong> 비주요 속성 <code>학생명</code>이 복합 기본키의 진부분집합인 <code>학번</code>에 <strong>부분 함수 종속</strong>되기 때문이다.</p>
+            <p><strong>분해:</strong> <code>학생(학번, 학생명)</code>, <code>수강(학번, 과목코드, 학점)</code></p>
+          </div>
+          <ul class="rubric-list" id="rubricList"></ul>
+        </div>
+      </section>
+
+      <!-- Right: Dynamic Attempts + Canvas + Actions -->
+      <section class="panel">
+        <div class="attempt-bar" id="attemptBar"></div>
+
+        <div class="canvas-toolbar">
+          <button class="color-swatch active" data-color="#1f1e1a" style="background:#1f1e1a;" title="검정 펜"></button>
+          <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" title="파랑 펜"></button>
+          <button class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="빨강 펜"></button>
+          <button class="color-swatch" data-color="#facc15" data-hl="1" style="background:#facc15;" title="형광펜"></button>
+          <button class="tool-chip icon-only" id="toolEraserBtn" title="지우개" aria-label="지우개">
+            <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </button>
+          <button class="tool-chip" id="paperStyleBtn" title="배경 전환">줄노트</button>
+          <button class="tool-chip icon-only" id="undoStrokeBtn" title="되돌리기" aria-label="되돌리기" disabled>
+            <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.63 17.16A9 9 0 1 0 12 3a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="tool-chip icon-only" id="redoStrokeBtn" title="다시 실행" aria-label="다시 실행" disabled>
+            <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(24 0) scale(-1 1)"><path d="M4.63 17.16A9 9 0 1 0 12 3a9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></svg>
+          </button>
+          <button class="tool-chip icon-only" id="clearCanvasBtn" title="전체 지우기 (되돌리기로 복구 가능)" aria-label="전체 지우기" disabled>
+            <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          </button>
+        </div>
+        <div class="canvas-stage paper-ruled" id="canvasStage">
+          <canvas id="handwritingCanvas"></canvas>
+          <div class="readonly-badge hidden" id="readonlyBadge">제출 잠금 (답안 수정으로 빨간펜 표시)</div>
+        </div>
+
+        <textarea id="typingInput" class="answer-textarea" placeholder="이 회독의 답안을 자유롭게 작성하세요."></textarea>
+
+        <div class="action-row">
+          <button class="btn btn-denim" id="submitBtn">답안 제출</button>
+          <button class="btn btn-soft" id="editBtn" disabled>답안 수정</button>
+          <button class="btn btn-primary" id="revealBtn">정답 확인</button>
+          <button class="delete-attempt-btn" id="deleteAttemptBtn" title="현재 복습 회차 기록 전체 삭제" disabled>회차 삭제</button>
+          <span id="saveStatus" style="font-size:12px;color:var(--text-muted);margin-left:auto;">대기 중</span>
+        </div>
+
+        <div class="grade-row">
+          <button class="grade-btn o" data-grade="O" aria-label="정답">
+            <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg></span>
+            <span class="lbl">정답 · 성공!</span>
+          </button>
+          <button class="grade-btn t" data-grade="T" aria-label="헷갈림">
+            <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 20.5 19.5h-17Z"/></svg></span>
+            <span class="lbl">헷갈림</span>
+          </button>
+          <button class="grade-btn x" data-grade="X" aria-label="다시 도전">
+            <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 18 18"/><path d="M18 6 6 18"/></svg></span>
+            <span class="lbl">다시 도전</span>
+          </button>
+          <button class="grade-btn q" data-grade="Q" aria-label="모름">
+            <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.8a4 4 0 0 1 7.8 1.2c0 2.6-4 3.2-4 5.2"/><circle cx="12" cy="19" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+            <span class="lbl">모름 · 질문</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Debug Mode Panel -->
+    <section class="debug-panel hidden" id="debugPanel">
+      <div class="debug-head">
+        <span class="debug-title">🛠 DEBUG MODE — 다회독 상태 시뮬레이터 &amp; JSON 뷰어</span>
+        <span style="font-size:11px;color:#a0aec0;">단축키: Ctrl+Shift+D 토글</span>
+      </div>
+      <div class="debug-actions">
+        <button class="dbg-btn" id="dbgSeedScenarioBtn">시나리오 채우기 (최초× → 1차△ → 2차○)</button>
+        <button class="dbg-btn" id="dbgNextDayBtn">날짜 +1일 시뮬레이션</button>
+        <button class="dbg-btn" id="dbgUnlockBtn">현재 회독 즉시 편집 열기</button>
+        <button class="dbg-btn" id="dbgCopyJsonBtn">상태 JSON 복사</button>
+        <button class="dbg-btn warn" id="dbgResetBtn">전체 샘플 초기화</button>
+      </div>
+      <div class="dbg-grid">
+        <div class="dbg-box">
+          <h5>State JSON (strokes 포함 개수)</h5>
+          <div id="dbgJsonView"></div>
+        </div>
+        <div class="dbg-box">
+          <h5>Event Log</h5>
+          <div id="dbgLogView"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "acceptedk_sample_attempts_v1";
+      const MAX_REVIEWS = 4; // 최초(initial) + 최대 4차 복습(r1, r2, r3, r4)
+      const RUBRIC = [
+        "부분 함수 종속(학번 → 학생명) 명시",
+        "학생(학번, 학생명) 릴레이션 분리",
+        "수강(학번, 과목코드, 학점) 릴레이션 유지"
+      ];
+      const GRADE_LABEL = { O: "○", T: "△", X: "×", Q: "?", "": "-" };
+      function gradeSvg(grade) {
+        if (grade === "O") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg>`;
+        if (grade === "T") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 20.5 19.5h-17Z"/></svg>`;
+        if (grade === "X") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 18 18"/><path d="M18 6 6 18"/></svg>`;
+        if (grade === "Q") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.8a4 4 0 0 1 7.8 1.2c0 2.6-4 3.2-4 5.2"/><circle cx="12" cy="19" r="1.15" fill="currentColor" stroke="none"/></svg>`;
+        return "-";
+      }
+      const $ = (id) => document.getElementById(id);
+
+      let state = createDefaultState();
+      let activeKey = "initial";
+      let canvasEditable = true;
+      let penColor = "#1f1e1a";
+      let isHighlighter = false;
+      let isEraser = false;
+      let paperRuled = true;
+      let undoStack = [];
+      let redoStack = [];
+      let drawingStroke = null;
+      let activePointerId = null;
+      let debugMode = false;
+      let logs = [];
+      let dayOffset = 0;
+
+      function getStudyDate(offsetDays = 0) {
+        const d = new Date(Date.now() + 9 * 3600 * 1000 + offsetDays * 86400 * 1000);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function createAttempt(key, label, date) {
+        return {
+          key, label, date: date || getStudyDate(dayOffset),
+          text: "", strokes: [], submitted: false, grade: "",
+          rubricChecks: RUBRIC.map(() => false),
+          retryBonusGiven: false
+        };
+      }
+
+      function createDefaultState() {
+        return {
+          bananas: 10,
+          revealed: false,
+          attempts: [createAttempt("initial", "최초", getStudyDate(0))]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.attempts) && parsed.attempts.length) {
+              parsed.attempts.forEach((a, i) => {
+                if (i === 0) a.label = "최초";
+                else if (typeof a.label === "string") a.label = a.label.replace(/\s*복습$/, "");
+              });
+              state = parsed;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        $("saveStatus").textContent = "저장됨 (" + new Date().toTimeString().slice(0, 8) + ")";
+        renderDebug();
+      }
+
+      function log(msg) {
+        const ts = new Date().toTimeString().slice(0, 8);
+        logs.unshift(`[${ts}] ${msg}`);
+        if (logs.length > 40) logs.pop();
+        renderDebug();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      function getAttempt(key = activeKey) {
+        return state.attempts.find((a) => a.key === key) || state.attempts[0];
+      }
+
+      function isLocked() {
+        const a = getAttempt();
+        return a.submitted && !canvasEditable;
+      }
+
+      function renderAll() {
+        const cur = getAttempt();
+        activeKey = cur.key;
+
+        // Topbar pills
+        $("pillBananas").textContent = `🍌 ${state.bananas}`;
+        $("pillAttemptCount").textContent = `${state.attempts.length} / ${MAX_REVIEWS + 1} 회독`;
+
+        // History trail
+        const trail = $("historyTrail");
+        trail.innerHTML = "";
+        state.attempts.forEach((a, i) => {
+          if (i > 0) {
+            const arr = document.createElement("span");
+            arr.className = "trail-arrow";
+            arr.textContent = "→";
+            trail.appendChild(arr);
+          }
+          const chip = document.createElement("span");
+          const gCls = a.grade === "O" ? "mint" : a.grade === "T" ? "amber" : a.grade === "X" ? "rose" : a.grade === "Q" ? "denim" : "";
+          chip.className = `pill ${gCls}`;
+          chip.textContent = `${a.label} ${GRADE_LABEL[a.grade || ""]}`;
+          trail.appendChild(chip);
+        });
+
+        const latestGraded = [...state.attempts].reverse().find((a) => a.grade);
+        $("latestStatusBadge").textContent = latestGraded
+          ? `최신 결과: ${latestGraded.label} ${GRADE_LABEL[latestGraded.grade]}`
+          : "상태: 미채점";
+
+        // Attempt tabs
+        const bar = $("attemptBar");
+        bar.innerHTML = "";
+        state.attempts.forEach((a) => {
+          const btn = document.createElement("button");
+          btn.className = `attempt-tab ${a.key === activeKey ? "active" : ""}`;
+          btn.innerHTML = `
+            <span>${a.label}</span>
+            <span class="meta-date">${a.date.slice(5)}</span>
+            <span class="badge-sym ${a.grade || ""}">${gradeSvg(a.grade || "")}</span>
+          `;
+          btn.addEventListener("click", () => {
+            activeKey = a.key;
+            canvasEditable = !getAttempt().submitted;
+            undoStack = [];
+            redoStack = [];
+            log(`탭 전환: ${a.label} (${a.key})`);
+            renderAll();
+          });
+          bar.appendChild(btn);
+        });
+
+        const reviewCount = state.attempts.length - 1;
+        const addBtn = document.createElement("button");
+        addBtn.className = "add-attempt-btn";
+        addBtn.disabled = reviewCount >= MAX_REVIEWS;
+        addBtn.textContent = reviewCount >= MAX_REVIEWS ? "최대 4차 완료" : `+ ${reviewCount + 1}차 다시 풀기`;
+        addBtn.addEventListener("click", () => {
+          const nextNum = state.attempts.length;
+          if (nextNum > MAX_REVIEWS) return;
+          const nextKey = `r${nextNum}`;
+          const nextAtt = createAttempt(nextKey, `${nextNum}차`, getStudyDate(dayOffset));
+          state.attempts.push(nextAtt);
+          activeKey = nextKey;
+          state.revealed = false; // 다시 풀기 시작 시 정답 자동 숨김
+          canvasEditable = true;
+          undoStack = [];
+          redoStack = [];
+          saveState();
+          log(`새 회독 생성: ${nextAtt.label} (정답 자동 숨김)`);
+          showToast(`${nextAtt.label}을 열었어요! 정답은 다시 가려두었습니다.`);
+          renderAll();
+        });
+        bar.appendChild(addBtn);
+
+        // Reveal & Rubric
+        $("answerRevealBox").classList.toggle("hidden", !state.revealed);
+        $("revealBtn").textContent = state.revealed ? "정답 숨기기" : "정답 확인";
+        const rList = $("rubricList");
+        rList.innerHTML = "";
+        RUBRIC.forEach((item, idx) => {
+          const li = document.createElement("li");
+          li.className = "rubric-item";
+          const label = document.createElement("label");
+          label.className = "rubric-label";
+          const checked = !!cur.rubricChecks[idx];
+          label.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${item}</span>`;
+          label.querySelector("input").addEventListener("change", (e) => {
+            cur.rubricChecks[idx] = e.target.checked;
+            saveState();
+            log(`${cur.label} 루브릭 #${idx + 1} = ${e.target.checked}`);
+          });
+          li.appendChild(label);
+          rList.appendChild(li);
+        });
+
+        // Workspace lock & text
+        const locked = isLocked();
+        $("readonlyBadge").classList.toggle("hidden", !locked);
+        const ta = $("typingInput");
+        ta.value = cur.text || "";
+        ta.readOnly = locked;
+
+        const isEditingSubmitted = cur.submitted && canvasEditable;
+        $("submitBtn").disabled = cur.submitted && !canvasEditable;
+        $("submitBtn").textContent = cur.submitted ? (isEditingSubmitted ? "수정 저장" : "제출 완료됨") : "답안 제출";
+        $("editBtn").disabled = !cur.submitted;
+        $("editBtn").textContent = canvasEditable && cur.submitted ? "편집 중" : "답안 수정";
+        const delBtn = $("deleteAttemptBtn");
+        delBtn.disabled = cur.key === "initial";
+        delBtn.textContent = cur.key === "initial" ? "회차 삭제" : `${cur.label} 삭제`;
+
+        // Grade buttons
+        document.querySelectorAll(".grade-btn").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.grade === cur.grade);
+        });
+
+        updateToolButtons();
+        resizeCanvas();
+        renderDebug();
+      }
+
+      function updateToolButtons() {
+        const locked = isLocked();
+        const strokes = getAttempt().strokes || [];
+        $("undoStrokeBtn").disabled = locked || undoStack.length === 0;
+        $("redoStrokeBtn").disabled = locked || redoStack.length === 0;
+        $("clearCanvasBtn").disabled = locked || strokes.length === 0;
+      }
+
+      /* ---------- Canvas ---------- */
+      const canvas = $("handwritingCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const rect = $("canvasStage").getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redraw();
+      }
+
+      function drawStroke(st) {
+        if (!st.pts || st.pts.length < 1) return;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (st.eraser) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.strokeStyle = "rgba(0,0,0,1)";
+          ctx.lineWidth = st.width * 3.5;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = st.color;
+          ctx.globalAlpha = st.hl ? 0.35 : 1;
+          ctx.lineWidth = st.hl ? st.width * 4 : st.width;
+        }
+        ctx.beginPath();
+        ctx.moveTo(st.pts[0][0], st.pts[0][1]);
+        for (let i = 1; i < st.pts.length; i++) {
+          ctx.lineTo(st.pts[i][0], st.pts[i][1]);
+        }
+        if (st.pts.length === 1) ctx.lineTo(st.pts[0][0] + 0.1, st.pts[0][1]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function redraw() {
+        const dpr = Math.max(window.devicePixelRatio || 1, 1);
+        ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+        const cur = getAttempt();
+        (cur.strokes || []).forEach(drawStroke);
+        if (drawingStroke) drawStroke(drawingStroke);
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (isLocked()) {
+          showToast("잠금 상태예요. [답안 수정]을 눌러 빨간펜 표시하세요.");
+          return;
+        }
+        e.preventDefault();
+        activePointerId = e.pointerId;
+        canvas.setPointerCapture?.(e.pointerId);
+        const rect = canvas.getBoundingClientRect();
+        drawingStroke = {
+          color: penColor, hl: isHighlighter, eraser: isEraser,
+          width: isEraser ? 4 : 3,
+          pts: [[Math.round((e.clientX - rect.left) * 10) / 10, Math.round((e.clientY - rect.top) * 10) / 10]]
+        };
+        redraw();
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drawingStroke || e.pointerId !== activePointerId) return;
+        const rect = canvas.getBoundingClientRect();
+        drawingStroke.pts.push([Math.round((e.clientX - rect.left) * 10) / 10, Math.round((e.clientY - rect.top) * 10) / 10]);
+        redraw();
+      });
+      const finishStroke = (e) => {
+        if (!drawingStroke || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+        const cur = getAttempt();
+        undoStack.push(JSON.parse(JSON.stringify(cur.strokes)));
+        if (undoStack.length > 25) undoStack.shift();
+        redoStack = [];
+        cur.strokes.push(drawingStroke);
+        drawingStroke = null;
+        activePointerId = null;
+        redraw();
+        updateToolButtons();
+        saveState();
+      };
+      canvas.addEventListener("pointerup", finishStroke);
+      canvas.addEventListener("pointercancel", finishStroke);
+      window.addEventListener("resize", resizeCanvas);
+
+      /* ---------- Bindings ---------- */
+      document.querySelectorAll(".color-swatch").forEach((sw) => {
+        sw.addEventListener("click", () => {
+          document.querySelectorAll(".color-swatch").forEach((x) => x.classList.remove("active"));
+          sw.classList.add("active");
+          penColor = sw.dataset.color;
+          isHighlighter = !!sw.dataset.hl;
+          isEraser = false;
+          $("toolEraserBtn").classList.remove("active");
+        });
+      });
+      $("toolEraserBtn").addEventListener("click", () => {
+        isEraser = !isEraser;
+        $("toolEraserBtn").classList.toggle("active", isEraser);
+      });
+      $("paperStyleBtn").addEventListener("click", () => {
+        paperRuled = !paperRuled;
+        $("canvasStage").classList.toggle("paper-ruled", paperRuled);
+        $("paperStyleBtn").textContent = paperRuled ? "줄노트" : "백지";
+      });
+      $("undoStrokeBtn").addEventListener("click", () => {
+        if (isLocked() || !undoStack.length) return;
+        const cur = getAttempt();
+        redoStack.push(JSON.parse(JSON.stringify(cur.strokes)));
+        cur.strokes = undoStack.pop();
+        redraw(); updateToolButtons(); saveState();
+      });
+      $("redoStrokeBtn").addEventListener("click", () => {
+        if (isLocked() || !redoStack.length) return;
+        const cur = getAttempt();
+        undoStack.push(JSON.parse(JSON.stringify(cur.strokes)));
+        cur.strokes = redoStack.pop();
+        redraw(); updateToolButtons(); saveState();
+      });
+      $("clearCanvasBtn").addEventListener("click", () => {
+        const cur = getAttempt();
+        if (isLocked() || !cur.strokes.length) return;
+        undoStack.push(JSON.parse(JSON.stringify(cur.strokes)));
+        redoStack = [];
+        cur.strokes = [];
+        redraw(); updateToolButtons(); saveState();
+        showToast("전체 지웠어요 (되돌리기로 복구 가능)");
+      });
+
+      $("typingInput").addEventListener("input", (e) => {
+        getAttempt().text = e.target.value;
+        saveState();
+      });
+      $("submitBtn").addEventListener("click", () => {
+        const cur = getAttempt();
+        const wasSub = cur.submitted;
+        cur.text = $("typingInput").value;
+        cur.submitted = true;
+        canvasEditable = false;
+        saveState();
+        log(`${cur.label} ${wasSub ? "수정 저장" : "제출 완료"}`);
+        showToast(wasSub ? "수정된 답안을 저장했어요!" : `${cur.label} 제출 완료!`);
+        renderAll();
+      });
+      $("editBtn").addEventListener("click", () => {
+        const cur = getAttempt();
+        if (!cur.submitted) return;
+        canvasEditable = !canvasEditable;
+        log(`${cur.label} 편집 모드 = ${canvasEditable}`);
+        showToast(canvasEditable ? "빨간펜 밑줄·수정 가능! 완료 후 [수정 저장]" : "수정 잠금됨.");
+        renderAll();
+      });
+      $("revealBtn").addEventListener("click", () => {
+        state.revealed = !state.revealed;
+        saveState();
+        log(`정답 표시 = ${state.revealed}`);
+        renderAll();
+      });
+
+      $("deleteAttemptBtn").addEventListener("click", () => {
+        const idx = state.attempts.findIndex((a) => a.key === activeKey);
+        if (idx <= 0) return;
+        const target = state.attempts[idx];
+        if (!confirm(`'${target.label}' 회차의 필기·답안·채점 기록을 모두 삭제할까요?`)) return;
+        state.attempts.splice(idx, 1);
+        // 남은 복습 회차 키·라벨 순번 정리
+        state.attempts.forEach((a, i) => {
+          if (i === 0) { a.key = "initial"; a.label = "최초"; }
+          else { a.key = `r${i}`; a.label = `${i}차`; }
+        });
+        const nextIdx = Math.max(0, idx - 1);
+        activeKey = state.attempts[nextIdx].key;
+        canvasEditable = !getAttempt().submitted;
+        undoStack = [];
+        redoStack = [];
+        saveState();
+        log(`회차 삭제됨: ${target.label} → 이동: ${getAttempt().label}`);
+        showToast(`'${target.label}' 회차 기록을 삭제했어요.`);
+        renderAll();
+      });
+
+      document.querySelectorAll(".grade-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cur = getAttempt();
+          const prevAttempts = state.attempts.slice(0, state.attempts.indexOf(cur));
+          const hadWrong = prevAttempts.some((a) => a.grade === "X" || a.grade === "T" || a.grade === "Q");
+          cur.grade = b.dataset.grade;
+          if (cur.key !== "initial" && hadWrong && cur.grade === "O" && !cur.retryBonusGiven) {
+            cur.retryBonusGiven = true;
+            state.bananas += 3;
+            showToast(`재도전 성공 보너스! +3 바나나 (${cur.label} ○)`);
+            log(`재도전 보너스 지급: ${cur.label} ○ (+3 바나나)`);
+          } else {
+            showToast(`${cur.label} 채점: ${GRADE_LABEL[cur.grade]}`);
+            log(`${cur.label} 채점: ${GRADE_LABEL[cur.grade]}`);
+          }
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Header Hide
+      $("headerHideBtn").addEventListener("click", () => { document.body.classList.add("header-hidden"); requestAnimationFrame(resizeCanvas); });
+      $("headerShowBtn").addEventListener("click", () => { document.body.classList.remove("header-hidden"); requestAnimationFrame(resizeCanvas); });
+
+      /* ---------- Debug Mode ---------- */
+      function setDebug(on) {
+        debugMode = on;
+        $("debugPanel").classList.toggle("hidden", !debugMode);
+        $("debugToggleBtn").classList.toggle("active", debugMode);
+        $("debugToggleBtn").textContent = debugMode ? "🛠 디버그 ON" : "🛠 디버그 OFF";
+        renderDebug();
+      }
+      function renderDebug() {
+        if (!debugMode) return;
+        const view = {
+          dayOffset,
+          simulatedToday: getStudyDate(dayOffset),
+          activeKey,
+          canvasEditable,
+          isLocked: isLocked(),
+          undoDepth: undoStack.length,
+          redoDepth: redoStack.length,
+          revealed: state.revealed,
+          bananas: state.bananas,
+          attempts: state.attempts.map((a) => ({
+            key: a.key, label: a.label, date: a.date,
+            submitted: a.submitted, grade: a.grade,
+            textLen: (a.text || "").length,
+            strokeCount: (a.strokes || []).length,
+            rubricChecked: (a.rubricChecks || []).filter(Boolean).length,
+            retryBonusGiven: !!a.retryBonusGiven
+          }))
+        };
+        $("dbgJsonView").textContent = JSON.stringify(view, null, 2);
+        $("dbgLogView").textContent = logs.join("\n") || "(아직 이벤트 없음)";
+      }
+
+      $("debugToggleBtn").addEventListener("click", () => setDebug(!debugMode));
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "d") {
+          e.preventDefault();
+          setDebug(!debugMode);
+        }
+      });
+
+      $("dbgSeedScenarioBtn").addEventListener("click", () => {
+        state = {
+          bananas: 13,
+          revealed: true,
+          attempts: [
+            { ...createAttempt("initial", "최초", getStudyDate(-4)), text: "이행 함수 종속 때문에 위반 (오답)", submitted: true, grade: "X", rubricChecks: [false, true, false] },
+            { ...createAttempt("r1", "1차", getStudyDate(-2)), text: "부분 종속 위반, 분해 테이블 1개 누락", submitted: true, grade: "T", rubricChecks: [true, false, true] },
+            { ...createAttempt("r2", "2차", getStudyDate(0)), text: "학번→학생명 부분 함수 종속. 학생(학번,학생명), 수강(학번,과목코드,학점)", submitted: true, grade: "O", rubricChecks: [true, true, true], retryBonusGiven: true }
+          ]
+        };
+        activeKey = "r2";
+        canvasEditable = false;
+        undoStack = []; redoStack = [];
+        saveState();
+        log("디버그 시나리오 로드: 최초 × → 1차 △ → 2차 ○");
+        showToast("시나리오가 채워졌어요!");
+        renderAll();
+      });
+      $("dbgNextDayBtn").addEventListener("click", () => {
+        dayOffset += 1;
+        log(`시뮬레이션 날짜 이동: ${getStudyDate(dayOffset)} (+${dayOffset}일)`);
+        showToast(`시뮬레이션 날짜: ${getStudyDate(dayOffset)}`);
+        renderDebug();
+      });
+      $("dbgUnlockBtn").addEventListener("click", () => {
+        canvasEditable = true;
+        log(`강제 편집 해제: ${activeKey}`);
+        renderAll();
+      });
+      $("dbgCopyJsonBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(state, null, 2));
+          showToast("전체 상태 JSON 복사 완료!");
+        } catch (_) {
+          showToast("복사 실패 (권한 확인)");
+        }
+      });
+      $("dbgResetBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        dayOffset = 0;
+        state = createDefaultState();
+        activeKey = "initial";
+        canvasEditable = true;
+        undoStack = []; redoStack = [];
+        logs = [];
+        saveState();
+        log("전체 샘플 초기화 완료");
+        showToast("초기화되었습니다.");
+        renderAll();
+      });
+
+      // Init
+      loadState();
+      canvasEditable = !getAttempt().submitted;
+      log("샘플 초기화됨 (Ctrl+Shift+D 로 디버그 토글)");
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -13,6 +13,8 @@
 | pillStreak | 상단 연속 학습 일수 배지 | 텍스트 배지 | index.html |
 | pillBananas | 상단 보유 바나나 재화 배지 | 텍스트 배지 | index.html |
 | pillShield | 상단 보유 바나나 보호권 배지 | 텍스트 배지 | index.html |
+| headerHideBtn | 상단 헤더 숨김 토글 버튼 | 버튼 | index.html |
+| headerShowBtn | 헤더 숨김 시 우상단 플로팅 복원 버튼 | 버튼 | index.html |
 | viewHome | 오늘의 학습 대시보드 화면 | 레이아웃 | index.html |
 | homeDatePicker | 학습 날짜 선택 달력 입력창 | 입력창 | index.html |
 | xpFill | 캐릭터 성장 경험치 진행 막대 | 표시 요소 | index.html |
@@ -28,18 +30,24 @@
 | answerRevealBox | 모범 답안·해설·채점 체크리스트 영역 | 패널 | index.html |
 | studyRubricList | 서술형 부분점수 셀프 체크리스트 | 체크박스 목록 | index.html |
 | inputModeGroup | 필기+타이핑/필기 크게/타이핑 크게 전환 탭 | 탭 그룹 | index.html |
-| attemptTabGroup | 최초 답안 vs 수정·복습 답안 전환 탭 | 탭 그룹 | index.html |
+| studyHistoryTrail | 다회독 채점 변화 트레일(`최초 × → 1차 △`) | 표시 요소 | index.html |
+| attemptTabGroup | 다회독 동적 탭 바(`최초`, `1차`~`4차`, `+ 다시 풀기`) | 탭 그룹 | index.html |
 | handwritingCanvas | 애플펜슬 벡터 필기 캔버스 | 캔버스 | index.html |
+| toolEraserBtn | 필기 지우개 SVG 아이콘 토글 버튼 | 버튼 | index.html |
 | penSizeRange | 필기 펜 굵기 슬라이더 | 입력창 | index.html |
 | penOnlyBtn | 애플펜슬 전용(팜 리젝션) 토글 버튼 | 버튼 | index.html |
-| paperStyleBtn | 캔버스 배경(모눈/줄노트/백지) 전환 버튼 | 버튼 | index.html |
+| paperStyleBtn | 캔버스 배경(줄노트/백지) 전환 버튼 | 버튼 | index.html |
+| undoStrokeBtn | 필기 되돌리기 SVG 아이콘 버튼(`참고1.ahk` 기준) | 버튼 | index.html |
+| redoStrokeBtn | 필기 다시 실행 SVG 아이콘 버튼(`참고1.ahk` 좌우대칭) | 버튼 | index.html |
+| clearCanvasBtn | 캔버스 전체 지우기 휴지통 SVG 아이콘 버튼(즉시 실행·Undo 복구) | 버튼 | index.html |
 | typingAnswerInput | 타이핑 및 코드 입력 답안창 | 텍스트박스 | index.html |
 | codeModeToggleBtn | 고정폭 코드 입력 모드 토글 버튼 | 버튼 | index.html |
 | submitAnswerBtn | 답안 제출 버튼 | 버튼 | index.html |
 | editAnswerBtn | 답안 수정 버튼 | 버튼 | index.html |
+| deleteAttemptBtn | 현재 복습 회차(1차~4차) 기록 전체 삭제 버튼 | 버튼 | index.html |
 | revealAnswerBtn | 정답 확인 버튼 | 버튼 | index.html |
 | lateNoticeBox | 지난 날짜 문제 안내 및 보호권 사용 박스 | 배너 | index.html |
-| gradeRow | ○ / △ / × 셀프 채점 버튼 그룹 | 버튼 그룹 | index.html |
+| gradeRow | ○ / △ / × / ? 셀프 채점 SVG 버튼 그룹 | 버튼 그룹 | index.html |
 | viewReview | 복습함 및 전체 기록 검색 화면 | 레이아웃 | index.html |
 | reviewFilterStatus | 복습함 상태 필터 셀렉트 | 입력창 | index.html |
 | reviewFilterSubject | 복습함 과목 필터 셀렉트 | 입력창 | index.html |

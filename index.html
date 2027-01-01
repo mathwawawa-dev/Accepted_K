@@ -15,10 +15,10 @@
       --bg-warm: #fff6d6;
       --card: #ffffff;
       --card-soft: #fffbef;
-      --text: #272620;
-      --text-muted: #6e695a;
-      --border: #ebe3c6;
-      --border-strong: #dfd2a8;
+      --text: #1f1e1a;
+      --text-muted: #595548;
+      --border: #e2d9bc;
+      --border-strong: #d4c69c;
       --yellow: #ffd644;
       --yellow-deep: #f4b718;
       --yellow-soft: #fff2b8;
@@ -59,7 +59,10 @@
         var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.5;
+      font-size: 15.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
@@ -411,11 +414,78 @@
     .pill.amber { background: var(--amber-soft); border-color: #f4d38a; color: #924e00; }
     .pill.rose { background: var(--rose-soft); border-color: #f4bac3; color: #99283b; }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .header-toggle-btn:hover {
+      background: var(--bg-warm);
+      color: var(--denim-dark);
+      border-color: var(--denim);
+    }
+
+    .header-show-fab {
+      position: fixed;
+      top: calc(8px + var(--safe-top));
+      right: 12px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 253, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border-strong);
+      color: var(--denim-dark);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.header-hidden .topbar {
+      display: none;
+    }
+
+    body.header-hidden #appShell:not(.hidden) ~ .header-show-fab,
+    body.header-hidden .header-show-fab.available {
+      display: inline-flex;
+    }
+
+    body.header-hidden .container {
+      padding-top: calc(12px + var(--safe-top));
+    }
+
+    body.header-hidden .canvas-stage {
+      height: 390px;
+    }
+
     .container {
       width: 100%;
-      max-width: 1260px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 18px 16px calc(32px + var(--safe-bottom));
+      padding: 18px 18px calc(32px + var(--safe-bottom));
       flex: 1;
     }
 
@@ -641,7 +711,7 @@
       background: #fff;
       border: 1.5px solid var(--border);
       border-radius: 22px;
-      padding: 18px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -649,32 +719,41 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       align-items: center;
     }
 
     .prob-title-main {
-      font-size: 20px;
+      font-size: 21.5px;
       font-weight: 800;
-      margin: 0 0 12px;
-      line-height: 1.38;
-      letter-spacing: -0.015em;
-    }
-
-    .rich-content {
-      font-size: 14.5px;
-      line-height: 1.7;
+      margin: 0 0 14px;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
       color: var(--text);
     }
 
-    .rich-content p { margin: 0 0 10px; }
+    .rich-content {
+      font-size: 15.5px;
+      line-height: 1.82;
+      letter-spacing: -0.008em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      color: var(--text);
+    }
+
+    .rich-content p { margin: 0 0 12px; }
+    .rich-content p:last-child { margin-bottom: 0; }
+    .rich-content ul, .rich-content ol { margin: 6px 0 12px; padding-left: 22px; }
+    .rich-content li { margin-bottom: 5px; }
     .rich-content code.inline-code {
       font-family: var(--font-mono);
-      font-size: 13px;
-      background: #f4f1e6;
-      padding: 2px 6px;
+      font-size: 13.5px;
+      background: #f3efe2;
+      border: 1px solid #e4dcc4;
+      padding: 1.5px 6px;
       border-radius: 6px;
-      color: #8f3232;
+      color: #8a2c2c;
     }
 
     .code-block {
@@ -699,11 +778,11 @@
 
     .code-block pre {
       margin: 0;
-      padding: 12px 14px;
+      padding: 14px 16px;
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 13.5px;
+      line-height: 1.65;
       tab-size: 4;
     }
 
@@ -721,12 +800,13 @@
     .rich-content table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 14px;
+      line-height: 1.55;
     }
 
     .rich-content th, .rich-content td {
       border: 1px solid var(--border-strong);
-      padding: 7px 10px;
+      padding: 8px 12px;
       text-align: left;
     }
 
@@ -779,15 +859,25 @@
     }
 
     .rubric-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 8px 10px;
       background: #fff;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 13.5px;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .rubric-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
       cursor: pointer;
+      user-select: none;
+      width: 100%;
+    }
+
+    .rubric-label:hover {
+      background: var(--card-soft);
     }
 
     .rubric-item input {
@@ -795,6 +885,8 @@
       height: 18px;
       margin-top: 2px;
       accent-color: var(--denim);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
     /* Input workspace */
@@ -854,12 +946,55 @@
     }
 
     .tool-chip {
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
       border: 1.5px solid var(--border);
       background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 32px;
+    }
+
+    .tool-chip.icon-only {
+      width: 34px;
+      height: 32px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      line-height: 0;
+      color: var(--text);
+    }
+
+    .tool-chip.icon-only:hover:not(:disabled) {
+      background: var(--bg-warm);
+      border-color: var(--border-strong);
+    }
+
+    .tool-chip.icon-only:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      background: #faf8f0;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .tool-chip.icon-only.active {
+      background: var(--denim-soft);
+      border-color: var(--denim);
+      color: var(--denim-dark);
+    }
+
+    .tool-chip.icon-only svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      margin: 0;
+      flex-shrink: 0;
+      pointer-events: none;
     }
 
     .tool-chip.active {
@@ -877,13 +1012,6 @@
       overflow: hidden;
       background: #fff;
       touch-action: none;
-    }
-
-    .canvas-stage.paper-grid {
-      background-image:
-        linear-gradient(to right, #eee8d5 1px, transparent 1px),
-        linear-gradient(to bottom, #eee8d5 1px, transparent 1px);
-      background-size: 24px 24px;
     }
 
     .canvas-stage.paper-ruled {
@@ -977,10 +1105,108 @@
       align-items: center;
     }
 
+    /* Multi-attempt tabs & history trail */
+    .history-trail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .trail-arrow {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .attempt-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 5px;
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .attempt-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .attempt-tab.active {
+      background: #fff;
+      color: var(--denim-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .attempt-tab .badge-sym {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f0ece0;
+      color: var(--text-muted);
+    }
+
+    .attempt-tab .badge-sym.O { background: var(--mint-soft); color: #196441; }
+    .attempt-tab .badge-sym.T { background: var(--amber-soft); color: #924e00; }
+    .attempt-tab .badge-sym.X { background: var(--rose-soft); color: #99283b; }
+    .attempt-tab .badge-sym.Q { background: var(--denim-soft); color: var(--denim-dark); }
+    .attempt-tab .badge-sym svg { width: 12px; height: 12px; display: block; }
+    .attempt-tab .meta-date { font-size: 11px; font-weight: 600; opacity: 0.72; }
+
+    .add-attempt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--denim-dark);
+      background: var(--denim-soft);
+      border: 1.5px dashed #9ec0e2;
+      margin-left: auto;
+    }
+
+    .add-attempt-btn:hover:not(:disabled) { background: #dcebfa; }
+
+    .delete-attempt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 16px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--rose);
+      background: var(--rose-soft);
+      border: 1.5px solid #f4bac3;
+    }
+
+    .delete-attempt-btn:hover:not(:disabled) { background: #fbdde3; }
+    .delete-attempt-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
     .grade-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       padding: 12px;
       border-radius: 18px;
       background: var(--card-soft);
@@ -988,20 +1214,21 @@
     }
 
     .grade-btn {
-      padding: 12px 8px;
+      padding: 11px 6px;
       border-radius: 14px;
       border: 2px solid var(--border);
       background: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-weight: 800;
       transition: transform 0.1s, background 0.15s, border-color 0.15s;
     }
 
-    .grade-btn .sym { font-size: 26px; line-height: 1; }
-    .grade-btn .lbl { font-size: 12px; color: var(--text-muted); }
+    .grade-btn .sym { display: grid; place-items: center; width: 24px; height: 24px; line-height: 0; }
+    .grade-btn .sym svg { width: 22px; height: 22px; display: block; }
+    .grade-btn .lbl { font-size: 11.5px; color: var(--text-muted); }
 
     .grade-btn.o { border-color: #8fd4b2; }
     .grade-btn.o.active, .grade-btn.o:hover:not(:disabled) { background: var(--mint-soft); border-color: var(--mint); color: #165f3e; }
@@ -1011,6 +1238,9 @@
 
     .grade-btn.x { border-color: #f1adb8; }
     .grade-btn.x.active, .grade-btn.x:hover:not(:disabled) { background: var(--rose-soft); border-color: var(--rose); color: #96263a; }
+
+    .grade-btn.q { border-color: #b7d1ea; }
+    .grade-btn.q.active, .grade-btn.q:hover:not(:disabled) { background: var(--denim-soft); border-color: var(--denim); color: var(--denim-dark); }
 
     /* ---------- Collection & Room ---------- */
     .room-layout {
@@ -1344,7 +1574,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.1.2_20270101_2153_프로젝트맥락문서흡수</div>
+    <div class="version-footer" id="versionFooter">v1.3.0_20270101_2324_다회독4차_물음표SVG</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1362,11 +1592,17 @@
         <button class="nav-tab" data-view="admin">관리 · 백업</button>
       </nav>
 
-      <div class="stat-pills">
-        <span class="pill denim" id="pillDDay">D-Day 미설정</span>
-        <span class="pill mint" id="pillStreak">🔥 0일</span>
-        <span class="pill yellow" id="pillBananas">🍌 0</span>
-        <span class="pill amber" id="pillShield">🛡️ 1</span>
+      <div class="topbar-right">
+        <div class="stat-pills">
+          <span class="pill denim" id="pillDDay">D-Day 미설정</span>
+          <span class="pill mint" id="pillStreak">🔥 0일</span>
+          <span class="pill yellow" id="pillBananas">🍌 0</span>
+          <span class="pill amber" id="pillShield">🛡️ 1</span>
+        </div>
+        <button class="header-toggle-btn" id="headerHideBtn" title="상단 헤더 숨기기 (아이패드 화면 넓게 보기)" aria-label="헤더 숨기기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+          <span>헤더 숨김</span>
+        </button>
       </div>
     </header>
 
@@ -1463,11 +1699,9 @@
                 <button class="seg-btn" data-mode="draw">필기 크게</button>
                 <button class="seg-btn" data-mode="type">타이핑 크게</button>
               </div>
-              <div class="seg-group hidden" id="attemptTabGroup">
-                <button class="seg-btn active" data-attempt="initial">최초 답안</button>
-                <button class="seg-btn" data-attempt="revised">수정·복습 답안</button>
-              </div>
+              <div class="history-trail" id="studyHistoryTrail" style="margin-bottom:0;"></div>
             </div>
+            <div class="attempt-bar" id="attemptTabGroup"></div>
 
             <div id="drawWorkspace">
               <div class="canvas-toolbar">
@@ -1475,15 +1709,41 @@
                 <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" title="파랑 펜"></button>
                 <button class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="빨강 펜"></button>
                 <button class="color-swatch" data-color="#facc15" data-hl="1" style="background:#facc15;" title="형광펜"></button>
-                <button class="tool-chip" id="toolEraserBtn">지우개</button>
+                <button class="tool-chip icon-only" id="toolEraserBtn" title="지우개" aria-label="지우개">
+                  <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
+                    <path d="M22 21H7"/>
+                    <path d="m5 11 9 9"/>
+                  </svg>
+                </button>
                 <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:74px;" title="펜 굵기" />
                 <button class="tool-chip active" id="penOnlyBtn" title="켜면 애플펜슬만 그려져 손바닥이 닿아도 안 번집니다">펜 전용</button>
-                <button class="tool-chip" id="paperStyleBtn" title="배경 전환">모눈</button>
-                <button class="tool-chip" id="undoStrokeBtn">되돌리기</button>
-                <button class="tool-chip" id="redoStrokeBtn">다시</button>
-                <button class="tool-chip" id="clearCanvasBtn">지우기</button>
+                <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄노트/백지)">줄노트</button>
+                <button class="tool-chip icon-only" id="undoStrokeBtn" title="되돌리기" aria-label="되돌리기" disabled>
+                  <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.63 17.16A9 9 0 1 0 12 3a9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                  </svg>
+                </button>
+                <button class="tool-chip icon-only" id="redoStrokeBtn" title="다시 실행" aria-label="다시 실행" disabled>
+                  <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <g transform="translate(24 0) scale(-1 1)">
+                      <path d="M4.63 17.16A9 9 0 1 0 12 3a9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                      <path d="M3 3v5h5"/>
+                    </g>
+                  </svg>
+                </button>
+                <button class="tool-chip icon-only" id="clearCanvasBtn" title="전체 지우기 (되돌리기로 복구 가능)" aria-label="전체 지우기" disabled>
+                  <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    <line x1="10" y1="11" x2="10" y2="17"/>
+                    <line x1="14" y1="11" x2="14" y2="17"/>
+                  </svg>
+                </button>
               </div>
-              <div class="canvas-stage paper-grid" id="canvasStage">
+              <div class="canvas-stage paper-ruled" id="canvasStage">
                 <canvas id="handwritingCanvas"></canvas>
                 <div class="canvas-readonly-badge hidden" id="canvasReadonlyBadge">제출 잠금 (수정 버튼으로 편집)</div>
               </div>
@@ -1502,23 +1762,28 @@
                 <button class="btn btn-denim" id="submitAnswerBtn">답안 제출</button>
                 <button class="btn btn-soft" id="editAnswerBtn">답안 수정</button>
                 <button class="btn btn-primary" id="revealAnswerBtn">정답 확인</button>
+                <button class="delete-attempt-btn" id="deleteAttemptBtn" title="현재 복습 회차 기록 전체 삭제" disabled>회차 삭제</button>
                 <span id="draftSaveLabel" style="font-size:12px;color:var(--text-muted);margin-left:auto;">자동 저장됨</span>
               </div>
 
               <div id="lateNoticeBox" class="hint-box hidden" style="margin-top:0;background:var(--amber-soft);border:1px solid #f2cb7a;font-size:13px;"></div>
 
               <div class="grade-row" id="gradeRow">
-                <button class="grade-btn o" data-grade="O">
-                  <span class="sym">○</span>
+                <button class="grade-btn o" data-grade="O" aria-label="정답">
+                  <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg></span>
                   <span class="lbl">정답 · 룰렛!</span>
                 </button>
-                <button class="grade-btn t" data-grade="T">
-                  <span class="sym">△</span>
+                <button class="grade-btn t" data-grade="T" aria-label="헷갈림">
+                  <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 20.5 19.5h-17Z"/></svg></span>
                   <span class="lbl">애매 · 복습등록</span>
                 </button>
-                <button class="grade-btn x" data-grade="X">
-                  <span class="sym">×</span>
+                <button class="grade-btn x" data-grade="X" aria-label="아직">
+                  <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 18 18"/><path d="M18 6 6 18"/></svg></span>
                   <span class="lbl">아직 · 위로보상</span>
+                </button>
+                <button class="grade-btn q" data-grade="Q" aria-label="모름">
+                  <span class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.8a4 4 0 0 1 7.8 1.2c0 2.6-4 3.2-4 5.2"/><circle cx="12" cy="19" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="lbl">모름 · 질문</span>
                 </button>
               </div>
             </div>
@@ -1538,7 +1803,8 @@
             <option value="fav">★ 즐겨찾기</option>
             <option value="T">△ 세모</option>
             <option value="X">× 엑스</option>
-            <option value="TX">△ + × (복습 대상)</option>
+            <option value="Q">? 모름 · 질문</option>
+            <option value="TX">△ + × + ? (복습 대상)</option>
             <option value="O">○ 동그라미</option>
             <option value="unsolved">미풀이</option>
           </select>
@@ -1775,6 +2041,10 @@
       </section>
     </main>
   </div>
+  <button class="header-show-fab" id="headerShowBtn" title="상단 헤더 다시 보기" aria-label="헤더 보기">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    <span>헤더</span>
+  </button>
 
   <!-- ================= Roulette Modal ================= -->
   <div id="rouletteModal" class="modal-backdrop hidden">
@@ -1819,7 +2089,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.1.2_20270101_2153_프로젝트맥락문서흡수";
+      const APP_VERSION = "v1.3.0_20270101_2324_다회독4차_물음표SVG";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -1877,6 +2147,11 @@
           "틀려도 전혀 괜찮아요. 미리 친해져서 완전 다행이야!",
           "오늘 이 문제와 눈 맞춘 것만으로도 이미 절반은 성공!",
           "상처받지 마세요. 헷갈리는 문제는 딱 한 번만 더 보면 내 것이 돼요."
+        ],
+        Q: [
+          "모르는 걸 솔직하게 표시하는 게 진짜 실력이에요!",
+          "질문 표시 해뒀으니 다음에 보면 훨씬 쉽게 풀릴 거예요.",
+          "지금 몰라도 전혀 괜찮아요. 해설 보고 한 번만 더 만나봐요!"
         ],
         home: [
           "완벽하지 않아도 괜찮아요. 하루 3~4개면 충분히 대단해요!",
@@ -2195,6 +2470,16 @@
         });
       }
 
+      async function idbDelete(storeName, key) {
+        const db = await openDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
       async function idbGetAllEntries(storeName) {
         const db = await openDb();
         return new Promise((resolve, reject) => {
@@ -2303,9 +2588,19 @@
       let state = createInitialState();
       let currentView = "home";
       let selectedDateKey = getStudyDateKey("04:00");
+      const MAX_REVIEWS = 4; // 최초(initial) + 최대 4차(r1~r4)
+      const GRADE_LABEL = { O: "○", T: "△", X: "×", Q: "?", "": "-" };
+      function gradeSvg(grade) {
+        if (grade === "O") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg>`;
+        if (grade === "T") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 20.5 19.5h-17Z"/></svg>`;
+        if (grade === "X") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 18 18"/><path d="M18 6 6 18"/></svg>`;
+        if (grade === "Q") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.8a4 4 0 0 1 7.8 1.2c0 2.6-4 3.2-4 5.2"/><circle cx="12" cy="19" r="1.15" fill="currentColor" stroke="none"/></svg>`;
+        return "-";
+      }
+
       let activeProblemId = null;
-      let activeAttemptTab = "initial"; // 'initial' | 'revised'
-      let activeStrokeCache = { initial: [], revised: [] };
+      let activeAttemptTab = "initial"; // 'initial' | 'r1' | 'r2' | 'r3' | 'r4'
+      let activeStrokeCache = { initial: [] };
       let undoStack = [];
       let redoStack = [];
       let draftTimer = null;
@@ -2346,7 +2641,18 @@
       async function loadStrokesFor(problemId, attemptKey) {
         const raw = await idbGet(STORE_STROKES, `${problemId}::${attemptKey}`);
         if (raw) return decodeStrokes(raw);
+        if (attemptKey === "r1") {
+          const legacy = await idbGet(STORE_STROKES, `${problemId}::revised`);
+          if (legacy) return decodeStrokes(legacy);
+        }
         return [];
+      }
+
+      async function deleteStrokesFor(problemId, attemptKey) {
+        await idbDelete(STORE_STROKES, `${problemId}::${attemptKey}`);
+        if (attemptKey === "r1") {
+          await idbDelete(STORE_STROKES, `${problemId}::revised`);
+        }
       }
 
       /* Compact quantized delta stroke encoding for 1-year Firestore/IDB efficiency */
@@ -2738,6 +3044,56 @@
       /* ===========================================================
          11. Home View
          =========================================================== */
+      function ensureAttempts(rec) {
+        if (!Array.isArray(rec.attempts) || rec.attempts.length === 0) {
+          const today = rec.submittedStudyDate || getStudyDateKey(state.settings.cutoff);
+          rec.attempts = [{
+            key: "initial",
+            label: "최초",
+            date: today,
+            text: rec.initialText || "",
+            submitted: !!rec.submitted,
+            grade: rec.grade || "",
+            retryBonusGiven: false
+          }];
+          if (rec.revisedText) {
+            rec.attempts.push({
+              key: "r1",
+              label: "1차",
+              date: today,
+              text: rec.revisedText,
+              submitted: true,
+              grade: "",
+              retryBonusGiven: false
+            });
+          }
+        } else {
+          rec.attempts.forEach((a, i) => {
+            if (i === 0) { a.key = "initial"; a.label = "최초"; }
+            else {
+              a.key = `r${i}`;
+              a.label = `${i}차`;
+            }
+          });
+        }
+        return rec.attempts;
+      }
+
+      function getCurrentAttempt(rec, key = activeAttemptTab) {
+        const list = ensureAttempts(rec);
+        return list.find((a) => a.key === key) || list[0];
+      }
+
+      function syncRecordSummaryFromAttempts(rec) {
+        const list = ensureAttempts(rec);
+        const first = list[0];
+        rec.initialText = first.text || "";
+        const lastRev = list.length > 1 ? list[list.length - 1] : null;
+        rec.revisedText = lastRev ? (lastRev.text || "") : "";
+        const latestGraded = [...list].reverse().find((a) => a.grade);
+        rec.grade = latestGraded ? latestGraded.grade : (first.grade || "");
+      }
+
       function getRecord(problemId) {
         if (!state.records[problemId]) {
           state.records[problemId] = {
@@ -2753,9 +3109,11 @@
             initialText: "",
             revisedText: "",
             rubricChecks: [],
-            codeMode: false
+            codeMode: false,
+            attempts: []
           };
         }
+        ensureAttempts(state.records[problemId]);
         return state.records[problemId];
       }
 
@@ -2763,6 +3121,7 @@
         if (rec.grade === "O") return `<span class="pill mint">○ 정답</span>`;
         if (rec.grade === "T") return `<span class="pill amber">△ 세모</span>`;
         if (rec.grade === "X") return `<span class="pill rose">× 복습</span>`;
+        if (rec.grade === "Q") return `<span class="pill denim">? 모름</span>`;
         if (rec.submitted) return `<span class="pill denim">제출됨</span>`;
         return `<span class="pill">미풀이</span>`;
       }
@@ -2852,13 +3211,26 @@
       let paperStyleIdx = 0; // 0 grid, 1 ruled, 2 blank
       let drawingStroke = null;
       let canvasEditable = true;
-      const PAPER_CLASSES = ["paper-grid", "paper-ruled", "paper-blank"];
-      const PAPER_LABELS = ["모눈", "줄노트", "백지"];
+      const PAPER_CLASSES = ["paper-ruled", "paper-blank"];
+      const PAPER_LABELS = ["줄노트", "백지"];
 
       function isDrawingLocked() {
         const rec = getRecord(activeProblemId);
-        if (!rec.submitted) return false;
+        const att = getCurrentAttempt(rec);
+        if (!att.submitted) return false;
         return !canvasEditable;
+      }
+
+      function updateUndoRedoButtons() {
+        const undoBtn = $("undoStrokeBtn");
+        const redoBtn = $("redoStrokeBtn");
+        const clearBtn = $("clearCanvasBtn");
+        if (!undoBtn || !redoBtn) return;
+        const locked = isDrawingLocked();
+        const strokes = activeStrokeCache[activeAttemptTab] || [];
+        undoBtn.disabled = locked || undoStack.length === 0;
+        redoBtn.disabled = locked || redoStack.length === 0;
+        if (clearBtn) clearBtn.disabled = locked || strokes.length === 0;
       }
 
       async function openProblem(problemId) {
@@ -2866,13 +3238,34 @@
         const prob = state.problems.find((p) => p.id === problemId);
         if (!prob) return;
         const rec = getRecord(problemId);
+        const attempts = ensureAttempts(rec);
 
-        activeStrokeCache = {
-          initial: await loadStrokesFor(problemId, "initial"),
-          revised: await loadStrokesFor(problemId, "revised")
-        };
-        activeAttemptTab = rec.revealed && (rec.revisedText || activeStrokeCache.revised.length) ? "revised" : "initial";
-        canvasEditable = !rec.submitted;
+        activeStrokeCache = {};
+        for (const a of attempts) {
+          activeStrokeCache[a.key] = await loadStrokesFor(problemId, a.key);
+        }
+        // Check legacy revised strokes if only initial exists
+        if (attempts.length === 1) {
+          const legacyRev = await idbGet(STORE_STROKES, `${problemId}::revised`);
+          if (legacyRev) {
+            const decoded = decodeStrokes(legacyRev);
+            if (decoded.length) {
+              attempts.push({
+                key: "r1",
+                label: "1차",
+                date: rec.submittedStudyDate || getStudyDateKey(state.settings.cutoff),
+                text: rec.revisedText || "",
+                submitted: true,
+                grade: "",
+                retryBonusGiven: false
+              });
+              activeStrokeCache.r1 = decoded;
+            }
+          }
+        }
+        const latestAtt = attempts[attempts.length - 1];
+        activeAttemptTab = latestAtt.key;
+        canvasEditable = !latestAtt.submitted;
         undoStack = [];
         redoStack = [];
 
@@ -2937,11 +3330,14 @@
               const li = document.createElement("li");
               li.className = "rubric-item";
               const checked = !!rec.rubricChecks[idx];
-              li.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${escapeHtml(item)}</span>`;
-              li.addEventListener("change", async (e) => {
+              const label = document.createElement("label");
+              label.className = "rubric-label";
+              label.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${escapeHtml(item)}</span>`;
+              label.querySelector("input").addEventListener("change", async (e) => {
                 rec.rubricChecks[idx] = e.target.checked;
                 await saveState();
               });
+              li.appendChild(label);
               rList.appendChild(li);
             });
           } else {
@@ -2949,30 +3345,113 @@
           }
         }
 
-        // Attempt tab (shown once answer is revealed so initial answer stays preserved!)
-        $("attemptTabGroup").classList.toggle("hidden", !rec.revealed);
-        document.querySelectorAll("#attemptTabGroup .seg-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.attempt === activeAttemptTab);
+        // Multi-attempt history trail & tabs (최초 + 최대 4차)
+        const attempts = ensureAttempts(rec);
+        const curAtt = getCurrentAttempt(rec, activeAttemptTab);
+        activeAttemptTab = curAtt.key;
+        if (!activeStrokeCache[activeAttemptTab]) activeStrokeCache[activeAttemptTab] = [];
+
+        const trail = $("studyHistoryTrail");
+        if (trail) {
+          trail.innerHTML = "";
+          if (attempts.length > 1 || curAtt.grade) {
+            attempts.forEach((a, i) => {
+              if (i > 0) {
+                const arr = document.createElement("span");
+                arr.className = "trail-arrow";
+                arr.textContent = "→";
+                trail.appendChild(arr);
+              }
+              const chip = document.createElement("span");
+              const gCls = a.grade === "O" ? "mint" : a.grade === "T" ? "amber" : a.grade === "X" ? "rose" : a.grade === "Q" ? "denim" : "";
+              chip.className = `pill ${gCls}`;
+              chip.textContent = `${a.label} ${GRADE_LABEL[a.grade || ""]}`;
+              trail.appendChild(chip);
+            });
+          }
+        }
+
+        const attemptBar = $("attemptTabGroup");
+        attemptBar.innerHTML = "";
+        attempts.forEach((a) => {
+          const btn = document.createElement("button");
+          btn.className = `attempt-tab ${a.key === activeAttemptTab ? "active" : ""}`;
+          btn.innerHTML = `
+            <span>${escapeHtml(a.label)}</span>
+            <span class="meta-date">${escapeHtml((a.date || "").slice(5))}</span>
+            <span class="badge-sym ${a.grade || ""}">${gradeSvg(a.grade || "")}</span>
+          `;
+          btn.addEventListener("click", () => {
+            activeAttemptTab = a.key;
+            canvasEditable = !a.submitted;
+            undoStack = [];
+            redoStack = [];
+            renderStudyProblem();
+            redrawCanvas();
+          });
+          attemptBar.appendChild(btn);
         });
+
+        const reviewCount = attempts.length - 1;
+        const addBtn = document.createElement("button");
+        addBtn.className = "add-attempt-btn";
+        addBtn.disabled = reviewCount >= MAX_REVIEWS;
+        addBtn.textContent = reviewCount >= MAX_REVIEWS ? "최대 4차 완료" : `+ ${reviewCount + 1}차 다시 풀기`;
+        addBtn.addEventListener("click", async () => {
+          const nextNum = attempts.length;
+          if (nextNum > MAX_REVIEWS) return;
+          const nextKey = `r${nextNum}`;
+          const nextAtt = {
+            key: nextKey,
+            label: `${nextNum}차`,
+            date: getStudyDateKey(state.settings.cutoff),
+            text: "",
+            submitted: false,
+            grade: "",
+            retryBonusGiven: false
+          };
+          attempts.push(nextAtt);
+          activeStrokeCache[nextKey] = [];
+          activeAttemptTab = nextKey;
+          rec.revealed = false;
+          canvasEditable = true;
+          undoStack = [];
+          redoStack = [];
+          syncRecordSummaryFromAttempts(rec);
+          await saveState();
+          renderStudyProblem();
+          redrawCanvas();
+          showToast(`${nextAtt.label}을 열었어요! 정답은 다시 가려두었습니다.`);
+        });
+        attemptBar.appendChild(addBtn);
 
         // Textarea
         const ta = $("typingAnswerInput");
-        ta.value = activeAttemptTab === "revised" ? (rec.revisedText || "") : (rec.initialText || "");
+        ta.value = curAtt.text || "";
         ta.classList.toggle("code-mode", !!rec.codeMode);
         $("codeModeToggleBtn").classList.toggle("active", !!rec.codeMode);
         const locked = isDrawingLocked();
-        ta.readOnly = locked && activeAttemptTab === "initial";
-        $("typingLabel").textContent = activeAttemptTab === "revised"
-          ? "✏️ 수정·복습 답안 (최초 답안은 안전하게 보존됨)"
-          : "⌨️ 최종 답안 / 서술형 메모";
-        $("canvasReadonlyBadge").classList.toggle("hidden", !(locked && activeAttemptTab === "initial"));
+        ta.readOnly = locked;
+        $("typingLabel").textContent = curAtt.key === "initial"
+          ? "⌨️ 최종 답안 / 서술형 메모"
+          : `✏️ ${curAtt.label} 답안 (최초 답안은 별도 탭에 보존됨)`;
+        $("canvasReadonlyBadge").classList.toggle("hidden", !locked);
 
         // Action buttons
-        $("submitAnswerBtn").disabled = rec.submitted && activeAttemptTab === "initial";
-        $("submitAnswerBtn").textContent = rec.submitted ? (activeAttemptTab === "revised" ? "복습 답안 저장" : "제출 완료됨") : "답안 제출";
-        $("editAnswerBtn").disabled = !rec.submitted;
-        $("editAnswerBtn").textContent = rec.revealed ? "수정·복습 답안 쓰기" : (canvasEditable ? "편집 중" : "답안 수정");
+        const isEditingSubmitted = curAtt.submitted && canvasEditable;
+        $("submitAnswerBtn").disabled = curAtt.submitted && !canvasEditable;
+        $("submitAnswerBtn").textContent = curAtt.submitted
+          ? (isEditingSubmitted ? "수정 저장" : "제출 완료됨")
+          : (curAtt.key === "initial" ? "답안 제출" : `${curAtt.label} 제출`);
+        $("editAnswerBtn").disabled = !curAtt.submitted;
+        $("editAnswerBtn").textContent = curAtt.submitted && canvasEditable ? "편집 중" : "답안 수정";
         $("revealAnswerBtn").textContent = rec.revealed ? "정답 숨기기" : "정답 확인";
+        const delBtn = $("deleteAttemptBtn");
+        if (delBtn) {
+          delBtn.disabled = curAtt.key === "initial";
+          delBtn.textContent = curAtt.key === "initial" ? "회차 삭제" : `${curAtt.label} 삭제`;
+        }
+        updateUndoRedoButtons();
 
         // Late notice
         const lateBox = $("lateNoticeBox");
@@ -2998,9 +3477,9 @@
           lateBox.classList.add("hidden");
         }
 
-        // Grade buttons
+        // Grade buttons (bound to active attempt!)
         document.querySelectorAll("#gradeRow .grade-btn").forEach((btn) => {
-          btn.classList.toggle("active", rec.grade === btn.dataset.grade);
+          btn.classList.toggle("active", curAtt.grade === btn.dataset.grade);
           btn.disabled = !rec.revealed;
         });
 
@@ -3078,7 +3557,7 @@
 
         canvas.addEventListener("pointerdown", (e) => {
           if (!activeProblemId) return;
-          if (activeAttemptTab === "initial" && isDrawingLocked()) {
+          if (isDrawingLocked()) {
             showToast("제출된 답안이에요. [답안 수정]을 눌러 편집하세요.");
             return;
           }
@@ -3124,6 +3603,7 @@
           drawingStroke = null;
           activePointerId = null;
           redrawCanvas();
+          updateUndoRedoButtons();
           $("draftSaveLabel").textContent = "저장 중...";
           await saveStrokesFor(activeProblemId, activeAttemptTab, strokes);
           $("draftSaveLabel").textContent = "필기 자동 저장됨";
@@ -3146,7 +3626,31 @@
           return;
         }
         const alreadyRewarded = rec.rewarded;
-        rec.grade = grade;
+        const attempts = ensureAttempts(rec);
+        const curAtt = getCurrentAttempt(rec, activeAttemptTab);
+        const curIdx = attempts.indexOf(curAtt);
+        const hadWrongBefore = attempts.slice(0, curIdx).some((a) => a.grade === "T" || a.grade === "X" || a.grade === "Q");
+        curAtt.grade = grade;
+        syncRecordSummaryFromAttempts(rec);
+
+        if (curAtt.key !== "initial") {
+          if (hadWrongBefore && grade === "O" && !curAtt.retryBonusGiven) {
+            curAtt.retryBonusGiven = true;
+            state.bananas += 3;
+            addXp(10);
+            await saveState();
+            renderStudyProblem();
+            renderTopbar();
+            playChime("ok");
+            showToast(`재도전 성공 보너스! +3 바나나 (${curAtt.label} ○)`);
+            return;
+          }
+          await saveState();
+          renderStudyProblem();
+          renderTopbar();
+          showToast(`${curAtt.label} 채점: ${GRADE_LABEL[grade]}`);
+          return;
+        }
 
         if (!alreadyRewarded) {
           const isLate = rec.wasLate && !rec.shieldUsed;
@@ -3188,15 +3692,15 @@
           renderTopbar();
           playChime("soft");
           openRewardModal(
-            grade === "T" ? "△ 복습함 등록 완료!" : grade === "X" ? "× 괜찮아, 위로 보상!" : "○ 정답 보상!",
-            pickRandom(CHEER_QUOTES[grade]) + (leveledUp ? `\n🎉 레벨 업! Lv.${state.level} 달성 (+10 🍌)` : ""),
+            grade === "T" ? "△ 복습함 등록 완료!" : grade === "X" ? "× 괜찮아, 위로 보상!" : grade === "Q" ? "? 질문·복습 등록 완료!" : "○ 정답 보상!",
+            pickRandom(CHEER_QUOTES[grade] || CHEER_QUOTES.X) + (leveledUp ? `\n🎉 레벨 업! Lv.${state.level} 달성 (+10 🍌)` : ""),
             `🍌 +${baseBananas} · ✨ +${baseXp} XP`,
-            grade === "T" ? "study" : "coffee"
+            grade === "T" || grade === "Q" ? "study" : "coffee"
           );
         } else {
           await saveState();
           renderStudyProblem();
-          showToast(`채점이 ${grade === "O" ? "○" : grade === "T" ? "△" : "×"}로 수정되었어요. (보상은 1회 지급)`);
+          showToast(`채점이 ${GRADE_LABEL[grade]}로 수정되었어요. (보상은 1회 지급)`);
         }
       }
 
@@ -3364,14 +3868,16 @@
         const list = state.problems.filter((p) => {
           const rec = getRecord(p.id);
           if (status === "fav" && !rec.favorite) return false;
-          if (status === "TX" && rec.grade !== "T" && rec.grade !== "X") return false;
+          if (status === "TX" && rec.grade !== "T" && rec.grade !== "X" && rec.grade !== "Q") return false;
           if (status === "O" && rec.grade !== "O") return false;
           if (status === "T" && rec.grade !== "T") return false;
           if (status === "X" && rec.grade !== "X") return false;
+          if (status === "Q" && rec.grade !== "Q") return false;
           if (status === "unsolved" && rec.submitted) return false;
           if (subject !== "all" && p.subject !== subject) return false;
           if (query) {
-            const hay = `${p.title} ${p.body} ${rec.initialText} ${rec.revisedText}`.toLowerCase();
+            const attTexts = ensureAttempts(rec).map((a) => a.text || "").join(" ");
+            const hay = `${p.title} ${p.body} ${attTexts}`.toLowerCase();
             if (!hay.includes(query)) return false;
           }
           return true;
@@ -3897,6 +4403,22 @@
 
         $("brandHomeBtn").addEventListener("click", () => switchView("home"));
         $("homeRoomPreview").addEventListener("click", () => switchView("collection"));
+
+        const HEADER_HIDDEN_KEY = "acceptedk_header_hidden";
+        function setHeaderHidden(hidden) {
+          document.body.classList.toggle("header-hidden", hidden);
+          try { localStorage.setItem(HEADER_HIDDEN_KEY, hidden ? "1" : "0"); } catch (_) {}
+          if (currentView === "study") {
+            requestAnimationFrame(() => resizeCanvas());
+          }
+        }
+        try {
+          if (localStorage.getItem(HEADER_HIDDEN_KEY) === "1") {
+            document.body.classList.add("header-hidden");
+          }
+        } catch (_) {}
+        $("headerHideBtn").addEventListener("click", () => setHeaderHidden(true));
+        $("headerShowBtn").addEventListener("click", () => setHeaderHidden(false));
         document.querySelectorAll(".nav-tab").forEach((btn) => {
           btn.addEventListener("click", () => switchView(btn.dataset.view));
         });
@@ -3955,18 +4477,6 @@
           });
         });
 
-        // Attempt tab (initial vs revised)
-        document.querySelectorAll("#attemptTabGroup .seg-btn").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeAttemptTab = b.dataset.attempt;
-            canvasEditable = activeAttemptTab === "revised";
-            undoStack = [];
-            redoStack = [];
-            renderStudyProblem();
-            redrawCanvas();
-          });
-        });
-
         // Drawing toolbar
         document.querySelectorAll(".color-swatch").forEach((sw) => {
           sw.addEventListener("click", () => {
@@ -3996,29 +4506,34 @@
           $("paperStyleBtn").textContent = PAPER_LABELS[paperStyleIdx];
         });
         $("undoStrokeBtn").addEventListener("click", async () => {
-          if (activeAttemptTab === "initial" && isDrawingLocked()) return;
+          if (isDrawingLocked()) return;
           if (!undoStack.length) return;
-          redoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab])));
+          redoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab] || [])));
           activeStrokeCache[activeAttemptTab] = undoStack.pop();
           redrawCanvas();
+          updateUndoRedoButtons();
           await saveStrokesFor(activeProblemId, activeAttemptTab, activeStrokeCache[activeAttemptTab]);
         });
         $("redoStrokeBtn").addEventListener("click", async () => {
-          if (activeAttemptTab === "initial" && isDrawingLocked()) return;
+          if (isDrawingLocked()) return;
           if (!redoStack.length) return;
-          undoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab])));
+          undoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab] || [])));
           activeStrokeCache[activeAttemptTab] = redoStack.pop();
           redrawCanvas();
+          updateUndoRedoButtons();
           await saveStrokesFor(activeProblemId, activeAttemptTab, activeStrokeCache[activeAttemptTab]);
         });
         $("clearCanvasBtn").addEventListener("click", async () => {
-          if (activeAttemptTab === "initial" && isDrawingLocked()) return;
-          if (!activeStrokeCache[activeAttemptTab].length) return;
-          if (!confirm("현재 캔버스의 필기를 모두 지울까요?")) return;
+          if (isDrawingLocked()) return;
+          if (!(activeStrokeCache[activeAttemptTab] || []).length) return;
           undoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab])));
+          if (undoStack.length > 25) undoStack.shift();
+          redoStack = [];
           activeStrokeCache[activeAttemptTab] = [];
           redrawCanvas();
+          updateUndoRedoButtons();
           await saveStrokesFor(activeProblemId, activeAttemptTab, []);
+          showToast("전체 지웠어요 (되돌리기로 복구 가능)");
         });
 
         // Typing input & Tab support for code mode
@@ -4042,8 +4557,9 @@
         });
         $("typingAnswerInput").addEventListener("input", (e) => {
           const rec = getRecord(activeProblemId);
-          if (activeAttemptTab === "revised") rec.revisedText = e.target.value;
-          else rec.initialText = e.target.value;
+          const curAtt = getCurrentAttempt(rec, activeAttemptTab);
+          curAtt.text = e.target.value;
+          syncRecordSummaryFromAttempts(rec);
           $("draftSaveLabel").textContent = "저장 중...";
           clearTimeout(draftTimer);
           draftTimer = setTimeout(async () => {
@@ -4052,47 +4568,79 @@
           }, 450);
         });
 
-        // Submit / Edit / Reveal
+        // Submit / Edit / Delete Attempt / Reveal
         $("submitAnswerBtn").addEventListener("click", async () => {
           const prob = state.problems.find((p) => p.id === activeProblemId);
           const rec = getRecord(activeProblemId);
-          if (activeAttemptTab === "revised") {
-            rec.revisedText = $("typingAnswerInput").value;
-            await saveStrokesFor(activeProblemId, "revised", activeStrokeCache.revised);
-            await saveState();
-            showToast("복습·수정 답안을 저장했어요!");
-            return;
-          }
+          const curAtt = getCurrentAttempt(rec, activeAttemptTab);
           const today = getStudyDateKey(state.settings.cutoff);
-          rec.initialText = $("typingAnswerInput").value;
-          rec.submitted = true;
-          rec.submittedAt = getKstTimestamp();
-          rec.submittedStudyDate = today;
-          rec.wasLate = !rec.shieldUsed && prob.date < today;
+          const wasSubmitted = !!curAtt.submitted;
+          curAtt.text = $("typingAnswerInput").value;
+          curAtt.submitted = true;
+          if (!curAtt.date) curAtt.date = today;
+          if (curAtt.key === "initial" && !rec.submitted) {
+            rec.submitted = true;
+            rec.submittedAt = getKstTimestamp();
+            rec.submittedStudyDate = today;
+            rec.wasLate = !rec.shieldUsed && prob.date < today;
+          }
+          syncRecordSummaryFromAttempts(rec);
           canvasEditable = false;
-          await saveStrokesFor(activeProblemId, "initial", activeStrokeCache.initial);
+          await saveStrokesFor(activeProblemId, curAtt.key, activeStrokeCache[curAtt.key] || []);
           await saveState();
           playChime("ok");
           renderStudyProblem();
-          showToast(rec.wasLate ? "제출 완료! (지난 날짜 문제)" : "답안 제출 완료! 이제 정답 확인을 눌러보세요.");
+          showToast(wasSubmitted
+            ? "수정된 답안을 저장했어요!"
+            : (curAtt.key === "initial"
+              ? (rec.wasLate ? "제출 완료! (지난 날짜 문제)" : "답안 제출 완료! 이제 정답 확인을 눌러보세요.")
+              : `${curAtt.label} 답안을 저장했어요!`));
         });
 
         $("editAnswerBtn").addEventListener("click", () => {
           const rec = getRecord(activeProblemId);
-          if (!rec.submitted) return;
-          if (rec.revealed) {
-            activeAttemptTab = "revised";
-            canvasEditable = true;
-            undoStack = [];
-            redoStack = [];
-            renderStudyProblem();
-            redrawCanvas();
-            showToast("최초 답안은 보존되고, 수정·복습 탭에 따로 기록됩니다.");
-          } else {
-            canvasEditable = !canvasEditable;
-            renderStudyProblem();
-            showToast(canvasEditable ? "답안 수정 모드가 열렸어요." : "수정 잠금됨.");
+          const curAtt = getCurrentAttempt(rec, activeAttemptTab);
+          if (!curAtt.submitted) return;
+          canvasEditable = !canvasEditable;
+          renderStudyProblem();
+          showToast(canvasEditable ? "수정 모드가 열렸어요. 빨간펜 표시나 답안 수정 후 [수정 저장]을 눌러주세요." : "수정 잠금됨.");
+        });
+
+        $("deleteAttemptBtn").addEventListener("click", async () => {
+          const rec = getRecord(activeProblemId);
+          const attempts = ensureAttempts(rec);
+          const idx = attempts.findIndex((a) => a.key === activeAttemptTab);
+          if (idx <= 0) return;
+          const target = attempts[idx];
+          if (!confirm(`'${target.label}' 회차의 필기·답안·채점 기록을 모두 삭제할까요?`)) return;
+
+          // Delete old stroke keys and shift subsequent ones down so keys match r1..rN
+          const oldKeys = attempts.map((a) => a.key);
+          for (let i = idx; i < oldKeys.length; i++) {
+            await deleteStrokesFor(activeProblemId, oldKeys[i]);
           }
+          attempts.splice(idx, 1);
+          const newCache = { initial: activeStrokeCache.initial || [] };
+          for (let i = 1; i < attempts.length; i++) {
+            const oldKey = attempts[i].key;
+            const newKey = `r${i}`;
+            const strokes = activeStrokeCache[oldKey] || [];
+            attempts[i].key = newKey;
+            attempts[i].label = `${i}차`;
+            newCache[newKey] = strokes;
+            await saveStrokesFor(activeProblemId, newKey, strokes);
+          }
+          activeStrokeCache = newCache;
+          const nextIdx = Math.max(0, idx - 1);
+          activeAttemptTab = attempts[nextIdx].key;
+          canvasEditable = !attempts[nextIdx].submitted;
+          undoStack = [];
+          redoStack = [];
+          syncRecordSummaryFromAttempts(rec);
+          await saveState();
+          renderStudyProblem();
+          redrawCanvas();
+          showToast(`'${target.label}' 회차 기록을 삭제했어요.`);
         });
 
         $("revealAnswerBtn").addEventListener("click", async () => {

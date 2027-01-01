@@ -19,7 +19,7 @@
 - **문제 추가 편의성**: 기존 JSON 파일을 매번 수정하지 않고, 날짜가 포함된 **신규 JSON 파일을 Google Drive `Problem` 폴더에 누적 업로드**하면 앱 새로고침 시 차분 수신.
 
 ## 2. 인프라 및 운영 설정 (민감 키/PIN 미포함)
-- **호스팅**: Vercel (정적 `index.html` + `characters/*.webp` 자동 매니페스트 `build-manifest.js`, 검색엔진 차단 `robots.txt` / `noindex`).
+- **호스팅**: Vercel (정적 `index.html` + `characters/*.webp` 자동 매니페스트 `build-manifest.js`, 검색엔진 차단 `robots.txt` / `noindex`) — **현재 배포 보류 (요청 시 진행)**.
 - **GitHub 저장소**: `https://github.com/mathwawawa-dev/Accepted_K.git` (`main` 브랜치, 버전 태그 커밋 규칙 준수).
 - **Google Apps Script (컨테이너 바인드)**
   - Google Drive `AcceptedK` 폴더 내 구글 시트명: **`AcceptedK_GAS_서버(삭제금지)`**
