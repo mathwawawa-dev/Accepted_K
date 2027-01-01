@@ -1,0 +1,4118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="바나나 임용룸" />
+  <title>바나나 임용룸 · 매일 3~4문제 정보교과 스터디</title>
+  <style>
+    :root {
+      --bg: #fffdf4;
+      --bg-warm: #fff6d6;
+      --card: #ffffff;
+      --card-soft: #fffbef;
+      --text: #272620;
+      --text-muted: #6e695a;
+      --border: #ebe3c6;
+      --border-strong: #dfd2a8;
+      --yellow: #ffd644;
+      --yellow-deep: #f4b718;
+      --yellow-soft: #fff2b8;
+      --denim: #386fa4;
+      --denim-dark: #25507d;
+      --denim-soft: #e8f1fa;
+      --mint: #2f9e6b;
+      --mint-soft: #e6f7ef;
+      --amber: #d97706;
+      --amber-soft: #fef3d6;
+      --rose: #d94f63;
+      --rose-soft: #fdecef;
+      --shadow-sm: 0 2px 8px rgba(56, 48, 22, 0.06);
+      --shadow-md: 0 8px 24px rgba(56, 48, 22, 0.09);
+      --shadow-lg: 0 16px 40px rgba(39, 38, 32, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 226, 110, 0.34), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(56, 111, 164, 0.12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- Entry / Welcome Screen ---------- */
+    #entryScreen {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(28px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));
+      text-align: center;
+    }
+
+    .entry-card {
+      width: 100%;
+      max-width: 540px;
+      margin: auto 0;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--border);
+      border-radius: 32px;
+      padding: 36px 28px 32px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(8px);
+    }
+
+    .entry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: #6b4e00;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .entry-mascot-wrap {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 14px;
+      border-radius: 38px;
+      background: linear-gradient(160deg, #fff5bf, #e8f1fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), var(--shadow-sm);
+      animation: softFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .entry-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: var(--denim-dark);
+    }
+
+    .entry-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      line-height: 1.6;
+    }
+
+    .pin-panel {
+      margin: 0 auto 20px;
+      max-width: 300px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--denim);
+      background: #fff;
+      transition: transform 0.12s, background 0.12s;
+    }
+
+    .pin-dot.filled {
+      background: var(--denim);
+      transform: scale(1.12);
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pin-key {
+      height: 52px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.1s, transform 0.08s;
+    }
+
+    .pin-key:active {
+      background: var(--yellow-soft);
+      transform: scale(0.96);
+    }
+
+    .pin-error {
+      color: var(--rose);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    .entry-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .version-footer {
+      margin-top: 16px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: #8b836b;
+      letter-spacing: 0.02em;
+      user-select: text;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.08s, background 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffe061, #f5be1c);
+      color: #3a2a00;
+      box-shadow: 0 3px 0 #d59e09, var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.03);
+    }
+
+    .btn-denim {
+      background: var(--denim);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--denim-dark);
+    }
+
+    .btn-soft {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--yellow-soft);
+      border-color: var(--border-strong);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #fff;
+      box-shadow: 0 3px 0 #1f744d;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 3px 0 #a85b04;
+    }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 3px 0 #a93245;
+    }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 16px;
+      border-radius: 18px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      font-size: 18px;
+    }
+
+    .icon-btn.active {
+      background: #fff2a6;
+      border-color: #eab308;
+    }
+
+    /* ---------- Main App Shell ---------- */
+    #appShell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: rgba(255, 253, 244, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--denim-dark);
+    }
+
+    .brand-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: var(--yellow);
+      border: 2px solid var(--denim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      color: var(--denim-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .pill.yellow { background: var(--yellow-soft); border-color: #eed16a; color: #614700; }
+    .pill.denim { background: var(--denim-soft); border-color: #b7d1ea; color: var(--denim-dark); }
+    .pill.mint { background: var(--mint-soft); border-color: #a9dec4; color: #196441; }
+    .pill.amber { background: var(--amber-soft); border-color: #f4d38a; color: #924e00; }
+    .pill.rose { background: var(--rose-soft); border-color: #f4bac3; color: #99283b; }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 16px calc(32px + var(--safe-bottom));
+      flex: 1;
+    }
+
+    /* ---------- Home View ---------- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #fff9dc 0%, #ffffff 55%, #eef5fc 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-greeting {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-quote {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .xp-wrap {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .xp-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .xp-bar {
+      height: 11px;
+      border-radius: 999px;
+      background: #f1ead2;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd644, #386fa4);
+      transition: width 0.4s ease;
+    }
+
+    .mini-room-preview {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .mini-room-preview .room-label {
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .room-bg-sunny { background: linear-gradient(180deg, #fff3b0 0%, #ffe699 65%, #e8c97b 66%, #d9b562 100%); }
+    .room-bg-library { background: linear-gradient(180deg, #dce8f5 0%, #c8dcf0 65%, #a8825b 66%, #8e6b48 100%); }
+    .room-bg-night { background: linear-gradient(180deg, #1d2d50 0%, #2f4b7c 68%, #3c5439 69%, #2a3e28 100%); }
+    .room-bg-cafe { background: linear-gradient(180deg, #fde8d7 0%, #f9d4b8 65%, #c79a76 66%, #ad7f5c 100%); }
+    .room-bg-cherry { background: linear-gradient(180deg, #ffe4ec 0%, #ffd0df 66%, #b6d7a8 67%, #96c486 100%); }
+    .room-bg-stage { background: linear-gradient(180deg, #2d3142 0%, #4f5d75 55%, #f5be1c 56%, #d9a00d 100%); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .prob-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .prob-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--denim);
+      box-shadow: var(--shadow-md);
+    }
+
+    .prob-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prob-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .prob-card-excerpt {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .prob-card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .backup-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--denim-soft);
+      border: 1.5px solid #bdd4eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--denim-dark);
+    }
+
+    /* ---------- Study View (Split for iPad Air 5) ---------- */
+    .study-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .study-panel {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prob-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .prob-title-main {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+    }
+
+    .rich-content {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .rich-content p { margin: 0 0 10px; }
+    .rich-content code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #f4f1e6;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #8f3232;
+    }
+
+    .code-block {
+      margin: 10px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #2d3748;
+      background: #1e2430;
+      color: #e6edf3;
+    }
+
+    .code-lang {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 5px 12px;
+      background: #283040;
+      color: #9db2d2;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+
+    .tok-kw { color: #ff9d76; font-weight: 600; }
+    .tok-str { color: #a5e075; }
+    .tok-com { color: #7e8aa0; font-style: italic; }
+    .tok-num { color: #79c0ff; }
+    .tok-fn { color: #ffd666; }
+
+    .rich-table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    .rich-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .rich-content th, .rich-content td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .rich-content th {
+      background: var(--bg-warm);
+      font-weight: 700;
+    }
+
+    .prob-image {
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+      display: block;
+    }
+
+    .hint-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--yellow-soft);
+      font-size: 13.5px;
+    }
+
+    /* Answer reveal card */
+    .answer-reveal {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f4f9ff, #fff);
+      border: 2px solid #b4d1ee;
+    }
+
+    .answer-reveal h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--denim-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rubric-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .rubric-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--denim);
+    }
+
+    /* Input workspace */
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-warm);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--denim-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .color-swatch.active {
+      outline: 2.5px solid var(--denim);
+      outline-offset: 2px;
+    }
+
+    .tool-chip {
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #fff;
+    }
+
+    .tool-chip.active {
+      background: var(--denim-soft);
+      border-color: var(--denim);
+      color: var(--denim-dark);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border: 1.5px solid var(--border);
+      border-radius: 0 0 16px 16px;
+      overflow: hidden;
+      background: #fff;
+      touch-action: none;
+    }
+
+    .canvas-stage.paper-grid {
+      background-image:
+        linear-gradient(to right, #eee8d5 1px, transparent 1px),
+        linear-gradient(to bottom, #eee8d5 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .canvas-stage.paper-ruled {
+      background-image: linear-gradient(to bottom, transparent 27px, #e6eef5 28px);
+      background-size: 100% 28px;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-readonly-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: rgba(39, 38, 32, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .typing-wrap {
+      margin-top: 10px;
+    }
+
+    .typing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      resize: vertical;
+      line-height: 1.6;
+      outline: none;
+      font-size: 14.5px;
+    }
+
+    .answer-textarea:focus {
+      border-color: var(--denim);
+      box-shadow: 0 0 0 3px rgba(56, 111, 164, 0.14);
+    }
+
+    .answer-textarea.code-mode {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: #1e2430;
+      color: #eef2f7;
+      border-color: #2f3b52;
+      tab-size: 4;
+    }
+
+    .answer-textarea:read-only {
+      background: #f8f6ee;
+      color: #4f4b3e;
+    }
+
+    .answer-textarea.code-mode:read-only {
+      background: #283040;
+      color: #c8d2e0;
+    }
+
+    .study-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .grade-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+    }
+
+    .grade-btn {
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-weight: 800;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+
+    .grade-btn .sym { font-size: 26px; line-height: 1; }
+    .grade-btn .lbl { font-size: 12px; color: var(--text-muted); }
+
+    .grade-btn.o { border-color: #8fd4b2; }
+    .grade-btn.o.active, .grade-btn.o:hover:not(:disabled) { background: var(--mint-soft); border-color: var(--mint); color: #165f3e; }
+
+    .grade-btn.t { border-color: #f3cd7e; }
+    .grade-btn.t.active, .grade-btn.t:hover:not(:disabled) { background: var(--amber-soft); border-color: var(--amber); color: #8c4d03; }
+
+    .grade-btn.x { border-color: #f1adb8; }
+    .grade-btn.x.active, .grade-btn.x:hover:not(:disabled) { background: var(--rose-soft); border-color: var(--rose); color: #96263a; }
+
+    /* ---------- Collection & Room ---------- */
+    .room-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .room-stage {
+      position: relative;
+      height: 310px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .room-partner {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+    }
+
+    .room-partner img, .room-partner svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .room-sticker {
+      position: absolute;
+      font-size: 38px;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+      touch-action: none;
+    }
+
+    .room-sticker:active {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 14px;
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 12px;
+    }
+
+    .char-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .char-card.selected {
+      border-color: var(--denim);
+      background: var(--denim-soft);
+    }
+
+    .char-card.locked {
+      background: #f5f2e8;
+      opacity: 0.72;
+    }
+
+    .char-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      background: var(--card-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .char-avatar img, .char-avatar svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .char-card.locked .char-avatar {
+      filter: grayscale(1) opacity(0.35);
+    }
+
+    /* ---------- Forms / Admin ---------- */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input, .field textarea, .field select {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--denim);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    /* ---------- Modals ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(25, 28, 36, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--border);
+      position: relative;
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--denim-dark);
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 288px;
+      height: 288px;
+      margin: 14px auto 18px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--rose);
+      z-index: 5;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+    }
+
+    #rouletteCanvas {
+      width: 288px;
+      height: 288px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px var(--denim), var(--shadow-md);
+    }
+
+    .reward-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .reward-option {
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 2px solid var(--yellow-deep);
+      background: var(--yellow-soft);
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .reward-option:hover {
+      background: var(--yellow);
+    }
+
+    /* ---------- Toast ---------- */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      background: rgba(33, 37, 45, 0.92);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    /* ---------- Responsive for iPad Portrait & Mobile ---------- */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .study-grid,
+      .room-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .canvas-stage {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: calc(8px + var(--safe-top)) 12px 8px;
+      }
+      .nav-tab {
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+      .entry-card {
+        padding: 28px 18px;
+      }
+      .grade-row {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= Entry / Lock Screen ================= -->
+  <section id="entryScreen">
+    <div></div>
+    <div class="entry-card">
+      <div class="entry-badge">🍌 공립 중등 정보교과 임용 · 전용 스터디룸</div>
+      <div class="entry-mascot-wrap" id="entryMascotWrap"></div>
+      <h1 class="entry-title">바나나 임용룸</h1>
+      <p class="entry-subtitle" id="entrySubtitle">
+        하루 3~4문제씩, 가볍고 따뜻하게!<br />
+        틀려도 괜찮아 — 오늘 시도한 것만으로 이미 멋져.
+      </p>
+
+      <div id="entryPinPanel" class="pin-panel hidden">
+        <div class="pin-dots" id="pinDots">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+        <div class="pin-pad" id="pinPad"></div>
+        <div class="pin-error" id="pinError"></div>
+      </div>
+
+      <button id="entryStartBtn" class="btn btn-primary btn-lg">
+        오늘의 문제 열기 →
+      </button>
+      <div class="entry-note" id="entryNote">
+        아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
+      </div>
+    </div>
+    <div class="version-footer" id="versionFooter">v1.0.0_20270101_2030_초기HTML제작</div>
+  </section>
+
+  <!-- ================= Main App Shell ================= -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="brand" id="brandHomeBtn" style="cursor:pointer;">
+        <div class="brand-dot">🍌</div>
+        <span>바나나 임용룸</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="메인 메뉴">
+        <button class="nav-tab active" data-view="home">오늘의 학습</button>
+        <button class="nav-tab" data-view="review">복습함</button>
+        <button class="nav-tab" data-view="collection">미니언즈 도감</button>
+        <button class="nav-tab" data-view="admin">관리 · 백업</button>
+      </nav>
+
+      <div class="stat-pills">
+        <span class="pill denim" id="pillDDay">D-Day 미설정</span>
+        <span class="pill mint" id="pillStreak">🔥 0일</span>
+        <span class="pill yellow" id="pillBananas">🍌 0</span>
+        <span class="pill amber" id="pillShield">🛡️ 1</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- View: Home -->
+      <section id="viewHome">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="pill denim" id="homeDateBadge">오늘</span>
+                <span class="pill yellow" id="homeTitleBadge">Lv.1 새싹 미니언</span>
+              </div>
+              <h2 class="hero-greeting" id="homeGreeting">오늘도 가볍게 시작해볼까요?</h2>
+              <p class="hero-quote" id="homeQuote">완벽하지 않아도 괜찮아요. 매일 조금씩 쌓이는 게 합격의 비밀!</p>
+            </div>
+            <div class="xp-wrap">
+              <div class="xp-top">
+                <span id="xpLabel">성장 경험치 0 / 100 XP</span>
+                <span id="todayProgressLabel">오늘 0 / 0 완료</span>
+              </div>
+              <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="mini-room-preview room-bg-sunny" id="homeRoomPreview" title="미니언즈 꾸미기 방으로 이동">
+            <div id="homeRoomPartner" style="width:130px;height:130px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.18));"></div>
+            <span class="room-label" id="homeRoomLabel">내 미니언즈 방 꾸미기 →</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3 class="section-title">📚 문제 목록 <span class="pill soft" id="studyDateCutoffPill" style="font-size:11.5px;color:var(--text-muted);">새벽 04:00 마감</span></h3>
+          <div class="date-strip">
+            <button class="btn btn-soft btn-sm" id="datePrevBtn">← 이전 날</button>
+            <input type="date" id="homeDatePicker" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:700;" />
+            <button class="btn btn-soft btn-sm" id="dateTodayBtn">오늘</button>
+            <button class="btn btn-soft btn-sm" id="dateNextBtn">다음 날 →</button>
+          </div>
+        </div>
+
+        <div class="problem-grid" id="homeProblemGrid"></div>
+
+        <div class="backup-banner" id="backupBanner">
+          <span id="backupBannerText">💾 기록을 구글 드라이브에 안전하게 보관하려면 JSON 백업을 내려받아 두세요.</span>
+          <button class="btn btn-denim btn-sm" id="quickBackupBtn">지금 JSON 백업</button>
+        </div>
+      </section>
+
+      <!-- View: Study -->
+      <section id="viewStudy" class="hidden">
+        <div class="study-header">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" id="backFromStudyBtn">← 목록으로</button>
+            <button class="btn btn-soft btn-sm" id="prevProblemBtn">이전 문제</button>
+            <button class="btn btn-soft btn-sm" id="nextProblemBtn">다음 문제</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="studyStatusPill">미풀이</span>
+            <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기">☆</button>
+          </div>
+        </div>
+
+        <div class="study-grid">
+          <!-- Left: Question & Answer Reveal -->
+          <div class="study-panel">
+            <div class="prob-meta" id="studyMeta"></div>
+            <h2 class="prob-title-main" id="studyTitle"></h2>
+            <div class="rich-content" id="studyBody"></div>
+            <div id="studyHintWrap" class="hidden">
+              <button class="btn btn-soft btn-sm" id="toggleHintBtn" style="margin-top:8px;">💡 힌트 보기</button>
+              <div class="hint-box hidden" id="studyHintBox"></div>
+            </div>
+
+            <div class="answer-reveal hidden" id="answerRevealBox">
+              <h4>✅ 모범 답안 &amp; 해설</h4>
+              <div class="rich-content" id="studyModelAnswer"></div>
+              <div id="studyExplanationWrap" style="margin-top:10px;padding-top:10px;border-top:1px dashed #b4d1ee;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--denim-dark);margin-bottom:4px;">해설</div>
+                <div class="rich-content" id="studyExplanation"></div>
+              </div>
+              <div id="studyRubricWrap" class="hidden" style="margin-top:12px;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--denim-dark);">셀프 채점 체크리스트 (임용 부분점수)</div>
+                <ul class="rubric-list" id="studyRubricList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Pencil / Typing Workspace & Actions -->
+          <div class="study-panel">
+            <div class="mode-switch">
+              <div class="seg-group" id="inputModeGroup">
+                <button class="seg-btn active" data-mode="both">필기 + 타이핑</button>
+                <button class="seg-btn" data-mode="draw">필기 크게</button>
+                <button class="seg-btn" data-mode="type">타이핑 크게</button>
+              </div>
+              <div class="seg-group hidden" id="attemptTabGroup">
+                <button class="seg-btn active" data-attempt="initial">최초 답안</button>
+                <button class="seg-btn" data-attempt="revised">수정·복습 답안</button>
+              </div>
+            </div>
+
+            <div id="drawWorkspace">
+              <div class="canvas-toolbar">
+                <button class="color-swatch active" data-color="#222222" style="background:#222222;" title="검정 펜"></button>
+                <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" title="파랑 펜"></button>
+                <button class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="빨강 펜"></button>
+                <button class="color-swatch" data-color="#facc15" data-hl="1" style="background:#facc15;" title="형광펜"></button>
+                <button class="tool-chip" id="toolEraserBtn">지우개</button>
+                <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:74px;" title="펜 굵기" />
+                <button class="tool-chip active" id="penOnlyBtn" title="켜면 애플펜슬만 그려져 손바닥이 닿아도 안 번집니다">펜 전용</button>
+                <button class="tool-chip" id="paperStyleBtn" title="배경 전환">모눈</button>
+                <button class="tool-chip" id="undoStrokeBtn">되돌리기</button>
+                <button class="tool-chip" id="redoStrokeBtn">다시</button>
+                <button class="tool-chip" id="clearCanvasBtn">지우기</button>
+              </div>
+              <div class="canvas-stage paper-grid" id="canvasStage">
+                <canvas id="handwritingCanvas"></canvas>
+                <div class="canvas-readonly-badge hidden" id="canvasReadonlyBadge">제출 잠금 (수정 버튼으로 편집)</div>
+              </div>
+            </div>
+
+            <div class="typing-wrap" id="typeWorkspace">
+              <div class="typing-head">
+                <span id="typingLabel">⌨️ 최종 답안 / 서술형 메모</span>
+                <button class="tool-chip" id="codeModeToggleBtn">코드 입력 모드</button>
+              </div>
+              <textarea id="typingAnswerInput" class="answer-textarea" placeholder="애플펜슬로 풀고 여기에 최종 답안을 적거나, 바로 타이핑으로 작성해도 좋아요."></textarea>
+            </div>
+
+            <div class="study-actions">
+              <div class="action-row">
+                <button class="btn btn-denim" id="submitAnswerBtn">답안 제출</button>
+                <button class="btn btn-soft" id="editAnswerBtn">답안 수정</button>
+                <button class="btn btn-primary" id="revealAnswerBtn">정답 확인</button>
+                <span id="draftSaveLabel" style="font-size:12px;color:var(--text-muted);margin-left:auto;">자동 저장됨</span>
+              </div>
+
+              <div id="lateNoticeBox" class="hint-box hidden" style="margin-top:0;background:var(--amber-soft);border:1px solid #f2cb7a;font-size:13px;"></div>
+
+              <div class="grade-row" id="gradeRow">
+                <button class="grade-btn o" data-grade="O">
+                  <span class="sym">○</span>
+                  <span class="lbl">정답 · 룰렛!</span>
+                </button>
+                <button class="grade-btn t" data-grade="T">
+                  <span class="sym">△</span>
+                  <span class="lbl">애매 · 복습등록</span>
+                </button>
+                <button class="grade-btn x" data-grade="X">
+                  <span class="sym">×</span>
+                  <span class="lbl">아직 · 위로보상</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Review -->
+      <section id="viewReview" class="hidden">
+        <div class="section-head">
+          <h3 class="section-title">🔁 복습함 · 기록 모아보기</h3>
+          <span class="pill denim" id="reviewCountPill">0문항</span>
+        </div>
+        <div class="filter-bar">
+          <select id="reviewFilterStatus" class="btn btn-soft btn-sm">
+            <option value="all">전체 상태</option>
+            <option value="fav">★ 즐겨찾기</option>
+            <option value="T">△ 세모</option>
+            <option value="X">× 엑스</option>
+            <option value="TX">△ + × (복습 대상)</option>
+            <option value="O">○ 동그라미</option>
+            <option value="unsolved">미풀이</option>
+          </select>
+          <select id="reviewFilterSubject" class="btn btn-soft btn-sm">
+            <option value="all">전체 과목</option>
+          </select>
+          <input type="search" id="reviewSearchInput" placeholder="제목·내용·답안 검색..." style="padding:7px 12px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;min-width:200px;flex:1;max-width:340px;" />
+        </div>
+        <div class="problem-grid" id="reviewProblemGrid"></div>
+      </section>
+
+      <!-- View: Collection & Room -->
+      <section id="viewCollection" class="hidden">
+        <div class="room-layout">
+          <div class="card" style="padding:16px;">
+            <div class="section-head" style="margin-top:0;">
+              <h3 class="section-title">🏠 미니언즈 꾸미기 방</h3>
+              <span class="pill yellow" id="roomActiveName">열공 고글이</span>
+            </div>
+            <div class="room-stage room-bg-sunny" id="roomStage">
+              <div class="room-partner" id="roomPartner"></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+              스티커를 손가락이나 마우스로 드래그해 자유롭게 배치하세요. (두 번 탭하면 제거)
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head" style="margin-top:0;">
+              <h3 class="section-title">🎨 배경 &amp; 스티커</h3>
+              <button class="btn btn-primary btn-sm" id="buyTicketBtn">뽑기권 🍌25</button>
+            </div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);">배경 테마</div>
+            <div class="chip-wrap" id="roomBgPicker"></div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);">보유 스티커 (클릭해 방에 추가)</div>
+            <div class="chip-wrap" id="stickerPicker"></div>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" id="clearStickersBtn">스티커 모두 치우기</button>
+              <button class="btn btn-denim btn-sm" id="openGachaBtn">캐릭터 뽑기 (보유 <span id="ticketCountInline">0</span>장)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3 class="section-title">🧸 미니언즈 캐릭터 도감</h3>
+          <span class="pill yellow" id="collectionCountPill">1 / 8 획득</span>
+        </div>
+        <div class="char-grid" id="charGrid"></div>
+      </section>
+
+      <!-- View: Admin / Backup / Settings -->
+      <section id="viewAdmin" class="hidden">
+        <div class="admin-grid">
+          <!-- Problem Upload -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">📝 오늘의 문제 JSON 추가</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
+              AI로 만든 문제 JSON을 검수한 뒤 붙여넣거나 파일로 올리세요. (같은 <code>id</code>는 덮어쓰기)
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button class="btn btn-soft btn-sm" id="copyAiPromptBtn">AI 문제 생성 프롬프트 복사</button>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                JSON 파일 불러오기
+                <input type="file" id="importProblemsFile" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <div class="field">
+              <textarea id="problemsJsonInput" rows="7" style="font-family:var(--font-mono);font-size:12px;" placeholder='[{"id":"20270102-1","date":"2027-01-02","subject":"데이터베이스","type":"서술형","title":"...","body":"...","answer":"...","explanation":"...","rubric":["키워드 1","키워드 2"]}]'></textarea>
+            </div>
+            <button class="btn btn-denim" id="addProblemsJsonBtn">문제 등록하기</button>
+          </div>
+
+          <!-- Single Problem Form -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">➕ 1문제 간편 직접 입력</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field"><label>날짜</label><input type="date" id="formProbDate" /></div>
+              <div class="field">
+                <label>과목</label>
+                <select id="formProbSubject"></select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+              <div class="field">
+                <label>유형</label>
+                <select id="formProbType">
+                  <option>기입형</option>
+                  <option>서술형</option>
+                  <option>계산·추적</option>
+                </select>
+              </div>
+              <div class="field"><label>제목</label><input type="text" id="formProbTitle" placeholder="예: B+트리 삭제 연산" /></div>
+            </div>
+            <div class="field"><label>문제 본문 (Markdown·코드블록 지원)</label><textarea id="formProbBody" rows="3"></textarea></div>
+            <div class="field"><label>모범 답안</label><textarea id="formProbAnswer" rows="2"></textarea></div>
+            <div class="field"><label>해설 / 체크리스트 (줄바꿈 구분)</label><textarea id="formProbRubric" rows="2" placeholder="시간복잡도 표기&#10;병합 조건 설명"></textarea></div>
+            <button class="btn btn-primary" id="saveSingleProbBtn">이 문제 저장</button>
+          </div>
+
+          <!-- Custom Character Upload (AI Images) -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">🖼️ AI 미니언즈 캐릭터 이미지 추가</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
+              직접 AI로 만든 이미지를 올리면 WebP(최대 480px)로 자동 압축되어 도감에 추가됩니다.
+            </p>
+            <div class="field"><label>캐릭터 이름</label><input type="text" id="charNameInput" placeholder="예: 벚꽃 코딩 미니언" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field">
+                <label>등급</label>
+                <select id="charRarityInput">
+                  <option value="일반">일반</option>
+                  <option value="희귀">희귀</option>
+                  <option value="전설">전설</option>
+                </select>
+              </div>
+              <div class="field"><label>응원 한마디</label><input type="text" id="charQuoteInput" placeholder="오늘도 파이팅!" /></div>
+            </div>
+            <div class="field"><label>이미지 파일 (PNG / JPG / WebP)</label><input type="file" id="charImageFile" accept="image/*" /></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="charAutoUnlock" checked /> 바로 도감에 해금하기
+              </label>
+            </div>
+            <button class="btn btn-primary" id="addCustomCharBtn">캐릭터 추가</button>
+          </div>
+
+          <!-- Backup & Google Drive JSON -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">☁️ JSON 백업 · 복원 (Google Drive용)</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;" id="lastBackupInfo">
+              아직 백업 기록이 없습니다. 문제·답변·필기 좌표를 JSON으로 내려받아 구글 드라이브에 보관하세요.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-denim" id="exportFullBackupBtn">전체 JSON 백업 (문제·답변·필기·캐릭터)</button>
+              <button class="btn btn-soft" id="exportSummaryBtn">요약 JSON 내보내기 (텍스트 기록만)</button>
+              <label class="btn btn-soft" style="cursor:pointer;">
+                JSON 백업 파일 복원하기
+                <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />
+              </label>
+              <button class="btn btn-rose btn-sm" id="resetSamplesBtn" style="margin-top:4px;">샘플 데이터 초기화 (실전 시작용)</button>
+            </div>
+          </div>
+
+          <!-- Policy & PIN Settings -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">⚙️ 학습 정책 &amp; 잠금 설정</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field"><label>시험 D-Day</label><input type="date" id="settingDDay" /></div>
+              <div class="field"><label>하루 마감 시각 (KST)</label><input type="time" id="settingCutoff" value="04:00" /></div>
+            </div>
+            <div class="field">
+              <label>지난 날짜(전날) 문제 풀이 보상</label>
+              <select id="settingLatePolicy">
+                <option value="none">보상 없음 (보호권 사용 가능)</option>
+                <option value="half">50% 위로 보상 지급</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>보조 입장 PIN (4자리, 비워두면 해제)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="password" inputmode="numeric" maxlength="4" id="settingPinInput" placeholder="예: 1234" style="flex:1;" />
+                <button class="btn btn-soft btn-sm" id="savePinBtn">PIN 적용</button>
+                <button class="btn btn-soft btn-sm" id="clearPinBtn">해제</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0 12px;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="settingSound" checked /> 효과음 켜기
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="settingAutoShield" /> 전날 문제에 보호권 자동 제안
+              </label>
+            </div>
+            <button class="btn btn-primary" id="saveSettingsBtn">설정 저장</button>
+          </div>
+
+          <!-- Optional Firebase Sync -->
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">🔥 Firebase Firestore 선택 연동</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 8px;">
+              무료 Spark 요금제로 1년 사용 시 Firestore(1 GiB)면 충분합니다. Cloud Storage 대신 캐릭터 이미지는 압축 저장하세요. 설정하지 않아도 로컬/IndexedDB + JSON 백업으로 바로 동작합니다.
+            </p>
+            <div class="field">
+              <label>Firebase Config JSON (선택)</label>
+              <textarea id="firebaseConfigInput" rows="4" style="font-family:var(--font-mono);font-size:11.5px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field"><label>이메일</label><input type="email" id="fbEmailInput" placeholder="user@example.com" /></div>
+              <div class="field"><label>비밀번호</label><input type="password" id="fbPassInput" placeholder="••••••" /></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-denim btn-sm" id="fbConnectBtn">연결 &amp; 로그인</button>
+              <button class="btn btn-soft btn-sm" id="fbSyncNowBtn">지금 동기화</button>
+              <button class="btn btn-soft btn-sm" id="fbCopyRulesBtn">보안 규칙 복사</button>
+              <button class="btn btn-soft btn-sm" id="fbDisconnectBtn">연동 해제</button>
+            </div>
+            <div id="fbStatusText" style="font-size:12px;color:var(--text-muted);margin-top:8px;">상태: 로컬 모드 (미연동)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= Roulette Modal ================= -->
+  <div id="rouletteModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>🎉 보너스 룰렛!</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;" id="rouletteSubtitle">정답 멋져요! 룰렛을 돌려 더 좋은 보상을 골라보세요.</p>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas id="rouletteCanvas" width="576" height="576"></canvas>
+      </div>
+      <button class="btn btn-primary btn-lg" id="spinRouletteBtn">룰렛 돌리기!</button>
+      <div id="rouletteResultWrap" class="hidden">
+        <div style="font-size:16px;font-weight:800;margin-top:12px;color:var(--denim-dark);" id="rouletteResultText"></div>
+        <div class="reward-choice-grid" id="rouletteChoiceGrid"></div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-soft btn-sm hidden" id="closeRouletteBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Reward / Gentle Feedback Modal ================= -->
+  <div id="rewardModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div id="rewardMascotWrap" style="width:128px;height:128px;margin:0 auto 10px;"></div>
+      <h3 id="rewardModalTitle">수고했어요!</h3>
+      <p id="rewardModalBody" style="font-size:14.5px;color:var(--text-muted);line-height:1.6;margin:0 0 14px;"></p>
+      <div id="rewardBadgeBox" class="pill yellow" style="font-size:14px;padding:8px 16px;margin-bottom:16px;"></div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="closeRewardModalBtn">좋아, 계속하기!</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ===========================================================
+         1. Constants & Subject Metadata
+         =========================================================== */
+      const APP_VERSION = "v1.0.0_20270101_2030_초기HTML제작";
+      const DB_NAME = "BananaInformaticsStudyDB";
+      const DB_VERSION = 1;
+      const STORE_STATE = "appState";
+      const STORE_STROKES = "strokes";
+
+      const SUBJECTS = [
+        "자료구조·알고리즘",
+        "데이터베이스",
+        "운영체제",
+        "네트워크",
+        "컴퓨터구조",
+        "이산수학·논리",
+        "소프트웨어공학",
+        "정보교육론",
+        "AI·데이터"
+      ];
+
+      const PEN_COLORS = ["#222222", "#2563eb", "#dc2626", "#facc15"];
+
+      const ROOM_BGS = [
+        { id: "sunny", name: "노란 햇살 방", cls: "room-bg-sunny", cost: 0 },
+        { id: "library", name: "코지 도서관", cls: "room-bg-library", cost: 15 },
+        { id: "cafe", name: "바나나 카페", cls: "room-bg-cafe", cost: 20 },
+        { id: "cherry", name: "벚꽃 교실", cls: "room-bg-cherry", cost: 25 },
+        { id: "night", name: "별빛 캠핑장", cls: "room-bg-night", cost: 30 },
+        { id: "stage", name: "합격 축하 무대", cls: "room-bg-stage", cost: 40 }
+      ];
+
+      const STICKERS = [
+        { id: "banana", emoji: "🍌", name: "바나나", cost: 0 },
+        { id: "star", emoji: "⭐", name: "반짝 별", cost: 0 },
+        { id: "heart", emoji: "💛", name: "노란 하트", cost: 0 },
+        { id: "coffee", emoji: "☕", name: "응원 커피", cost: 8 },
+        { id: "laptop", emoji: "💻", name: "코딩 노트북", cost: 10 },
+        { id: "book", emoji: "📚", name: "합격 교재", cost: 10 },
+        { id: "flower", emoji: "🌻", name: "해바라기", cost: 12 },
+        { id: "grad", emoji: "🎓", name: "학사모", cost: 15 },
+        { id: "crown", emoji: "👑", name: "황금 왕관", cost: 20 },
+        { id: "trophy", emoji: "🏆", name: "임용 트로피", cost: 25 }
+      ];
+
+      const CHEER_QUOTES = {
+        O: [
+          "완벽해요! 이 감각 그대로 시험장까지 쭉 가요!",
+          "오늘도 멋지게 해냈어요. 룰렛 돌릴 자격 충분해!",
+          "실력이 눈에 띄게 늘고 있어요. 진짜 대단해!"
+        ],
+        T: [
+          "핵심은 이미 잡았어요! 복습함에서 한 번만 더 보면 완벽!",
+          "애매했던 부분을 오늘 찾았으니까 완전 이득이에요.",
+          "조금씩 선명해지고 있어요. 너무 잘하고 있어!"
+        ],
+        X: [
+          "틀려도 전혀 괜찮아요. 시험 전에 발견한 게 행운이야!",
+          "오늘 이 문제와 눈 맞춘 것만으로도 이미 절반은 성공!",
+          "상처받지 마세요. 헷갈리는 문제는 딱 한 번만 더 보면 내 것이 돼요."
+        ],
+        home: [
+          "완벽하지 않아도 괜찮아요. 매일 조금씩 쌓이는 게 합격의 비밀!",
+          "오늘도 여기까지 온 것만으로 이미 정말 잘하고 있어 🍌",
+          "어려운 날엔 딱 1문제만 풀어도 박수받을 만해요."
+        ]
+      };
+
+      const LEVEL_TITLES = [
+        [1, "새싹 미니언"],
+        [3, "바나나 러버"],
+        [6, "열공 고글이"],
+        [10, "알고리즘 탐험가"],
+        [15, "합격 예감 미니언"],
+        [22, "임용 마스터 미니언"]
+      ];
+
+      const ROULETTE_SEGMENTS = [
+        { label: "황금 바나나 ×18", color: "#ffe066", kind: "banana", amount: 18, xp: 40 },
+        { label: "캐릭터 뽑기권", color: "#8ecae6", kind: "ticket", amount: 1, xp: 35 },
+        { label: "달콤 바나나 ×12", color: "#ffd166", kind: "banana", amount: 12, xp: 30 },
+        { label: "보호권 +1", color: "#b7e4c7", kind: "shield", amount: 1, xp: 35 },
+        { label: "스티커 선물", color: "#f9c6d4", kind: "sticker", amount: 1, xp: 35 },
+        { label: "보너스 XP +65", color: "#c9c6ff", kind: "xp", amount: 10, xp: 65 }
+      ];
+
+      /* ===========================================================
+         2. Original Minion-Inspired Cute SVG Mascots
+         =========================================================== */
+      function makeMascotSvg(variant) {
+        const themes = {
+          study:  { body: "#ffd94a", suit: "#386fa4", acc: "pencil", eye: "happy" },
+          coder:  { body: "#ffdf5e", suit: "#264653", acc: "glasses", eye: "wink" },
+          chef:   { body: "#ffd23f", suit: "#3d7ea6", acc: "chef", eye: "happy" },
+          pilot:  { body: "#ffe066", suit: "#2d5d8a", acc: "wing", eye: "spark" },
+          coffee: { body: "#ffdb4d", suit: "#6c757d", acc: "coffee", eye: "soft" },
+          crown:  { body: "#ffe45c", suit: "#305f94", acc: "crown", eye: "spark" },
+          star:   { body: "#ffd94a", suit: "#4a6fa5", acc: "star", eye: "wink" },
+          grad:   { body: "#ffd644", suit: "#223f66", acc: "grad", eye: "happy" }
+        };
+        const t = themes[variant] || themes.study;
+        let accessory = "";
+        if (t.acc === "pencil") {
+          accessory = `<rect x="114" y="66" width="12" height="58" rx="3" transform="rotate(18 120 95)" fill="#ff8fab" stroke="#272620" stroke-width="3"/><polygon points="103,121 116,125 106,136" fill="#f7d7a3" stroke="#272620" stroke-width="2.5"/>`;
+        } else if (t.acc === "chef") {
+          accessory = `<ellipse cx="80" cy="30" rx="28" ry="15" fill="#fff" stroke="#272620" stroke-width="3"/><circle cx="62" cy="24" r="11" fill="#fff" stroke="#272620" stroke-width="3"/><circle cx="80" cy="18" r="13" fill="#fff" stroke="#272620" stroke-width="3"/><circle cx="98" cy="24" r="11" fill="#fff" stroke="#272620" stroke-width="3"/>`;
+        } else if (t.acc === "crown") {
+          accessory = `<path d="M54 34 L60 12 L74 26 L80 8 L86 26 L100 12 L106 34 Z" fill="#ffb703" stroke="#272620" stroke-width="3" stroke-linejoin="round"/>`;
+        } else if (t.acc === "grad") {
+          accessory = `<polygon points="80,10 118,26 80,40 42,26" fill="#2b2d42" stroke="#111" stroke-width="2.5"/><path d="M110 29 L114 48" stroke="#ffd644" stroke-width="3"/><circle cx="114" cy="49" r="4" fill="#ffd644"/>`;
+        } else if (t.acc === "coffee") {
+          accessory = `<rect x="111" y="92" width="24" height="24" rx="5" fill="#fff" stroke="#272620" stroke-width="3"/><path d="M135 97 Q145 102 135 110" fill="none" stroke="#272620" stroke-width="3"/><path d="M119 85 Q122 79 119 74 M127 85 Q130 79 127 74" fill="none" stroke="#9d8f75" stroke-width="2.2" stroke-linecap="round"/>`;
+        } else if (t.acc === "star") {
+          accessory = `<polygon points="124,38 129,50 142,51 132,59 135,72 124,65 113,72 116,59 106,51 119,50" fill="#ffe066" stroke="#c98900" stroke-width="2.5"/>`;
+        } else if (t.acc === "wing") {
+          accessory = `<path d="M26 74 L48 64 L48 84 Z M134 74 L112 64 L112 84 Z" fill="#90e0ef" stroke="#272620" stroke-width="2.5"/>`;
+        } else if (t.acc === "glasses") {
+          accessory = `<rect x="108" y="88" width="28" height="20" rx="4" fill="#264653" stroke="#111" stroke-width="2.5"/><line x1="113" y1="95" x2="127" y2="95" stroke="#80ed99" stroke-width="2"/><line x1="113" y1="101" x2="123" y2="101" stroke="#ffd644" stroke-width="2"/>`;
+        }
+
+        const rightEye = t.eye === "wink"
+          ? `<path d="M84 68 Q94 61 102 68" fill="none" stroke="#272620" stroke-width="3.5" stroke-linecap="round"/>`
+          : `<circle cx="94" cy="68" r="10" fill="#fff"/><circle cx="94" cy="68" r="5" fill="#4b3621"/><circle cx="96" cy="66" r="1.8" fill="#fff"/>`;
+
+        const mouth = t.eye === "spark"
+          ? `<path d="M68 92 Q80 105 92 92 Z" fill="#fff" stroke="#272620" stroke-width="2.5"/>`
+          : `<path d="M69 91 Q80 101 91 91" fill="none" stroke="#272620" stroke-width="3.2" stroke-linecap="round"/>`;
+
+        return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미니언즈 스타일 마스코트">
+          <ellipse cx="80" cy="146" rx="34" ry="8" fill="rgba(39,38,32,0.12)"/>
+          <path d="M60 132 L60 144 M100 132 L100 144" stroke="#272620" stroke-width="10" stroke-linecap="round"/>
+          <path d="M51 144 L66 144 M94 144 L109 144" stroke="#272620" stroke-width="8" stroke-linecap="round"/>
+          <path d="M40 96 Q24 106 32 120" fill="none" stroke="${t.body}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M120 96 Q136 104 128 118" fill="none" stroke="${t.body}" stroke-width="11" stroke-linecap="round"/>
+          <rect x="40" y="34" width="80" height="104" rx="40" fill="${t.body}" stroke="#272620" stroke-width="3.5"/>
+          <path d="M40 102 L120 102 L120 108 A34 30 0 0 1 80 138 A34 30 0 0 1 40 108 Z" fill="${t.suit}" stroke="#272620" stroke-width="3"/>
+          <rect x="52" y="90" width="56" height="22" rx="4" fill="${t.suit}" stroke="#272620" stroke-width="3"/>
+          <rect x="65" y="102" width="30" height="16" rx="4" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+          <circle cx="57" cy="96" r="3.5" fill="#272620"/><circle cx="103" cy="96" r="3.5" fill="#272620"/>
+          <rect x="38" y="60" width="84" height="16" rx="5" fill="#2f3238"/>
+          <circle cx="66" cy="68" r="15" fill="#c7ccd1" stroke="#272620" stroke-width="3"/>
+          <circle cx="94" cy="68" r="15" fill="#c7ccd1" stroke="#272620" stroke-width="3"/>
+          <circle cx="66" cy="68" r="10" fill="#fff"/>
+          <circle cx="66" cy="68" r="5" fill="#4b3621"/>
+          <circle cx="68" cy="66" r="1.8" fill="#fff"/>
+          ${rightEye}
+          <circle cx="54" cy="88" r="4.5" fill="#ff9f9f" opacity="0.55"/>
+          <circle cx="106" cy="88" r="4.5" fill="#ff9f9f" opacity="0.55"/>
+          ${mouth}
+          ${accessory}
+        </svg>`;
+      }
+
+      const DEFAULT_CHARACTERS = [
+        { id: "c_study", name: "열공 고글이", rarity: "일반", svg: "study", quote: "오늘 3문제, 천천히 같이 풀어보자!" },
+        { id: "c_coder", name: "코딩 고글이", rarity: "일반", svg: "coder", quote: "디버깅하듯 하나씩 짚으면 다 맞아!" },
+        { id: "c_chef", name: "SQL 셰프", rarity: "일반", svg: "chef", quote: "정규화 레시피, 깔끔하게 분해 완료!" },
+        { id: "c_coffee", name: "커피 요정", rarity: "희귀", svg: "coffee", quote: "잠깐 기지개 켜고 물 한 모금 마셔!" },
+        { id: "c_pilot", name: "네트워크 파일럿", rarity: "희귀", svg: "pilot", quote: "서브네팅 비트 계산은 이제 식은 죽 먹기!" },
+        { id: "c_star", name: "별빛 응원단", rarity: "희귀", svg: "star", quote: "네가 노력하는 모습 자체가 반짝여!" },
+        { id: "c_grad", name: "합격 학사모", rarity: "전설", svg: "grad", quote: "교단 위에서 빛날 날이 정말 가까워졌어!" },
+        { id: "c_crown", name: "황금 왕관 챔피언", rarity: "전설", svg: "crown", quote: "최종 합격의 왕관은 이미 네 거야 👑" }
+      ];
+
+      /* ===========================================================
+         3. Date Utilities (KST with configurable cutoff, e.g. 04:00)
+         =========================================================== */
+      function getKstParts(dateObj = new Date()) {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Seoul",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        });
+        const parts = {};
+        for (const p of fmt.formatToParts(dateObj)) parts[p.type] = p.value;
+        return parts;
+      }
+
+      function formatDateKey(y, m, d) {
+        return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+
+      function shiftDateKey(dateKey, deltaDays) {
+        const [y, m, d] = dateKey.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+        return formatDateKey(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+      }
+
+      function getStudyDateKey(cutoffStr = "04:00", now = new Date()) {
+        const p = getKstParts(now);
+        const hour = Number(p.hour === "24" ? "0" : p.hour);
+        const minute = Number(p.minute);
+        const [ch, cm] = (cutoffStr || "04:00").split(":").map(Number);
+        let key = `${p.year}-${p.month}-${p.day}`;
+        if (hour * 60 + minute < ch * 60 + cm) {
+          key = shiftDateKey(key, -1);
+        }
+        return key;
+      }
+
+      function getKstTimestamp() {
+        const p = getKstParts();
+        return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} KST`;
+      }
+
+      function daysBetween(fromKey, toKey) {
+        const [y1, m1, d1] = fromKey.split("-").map(Number);
+        const [y2, m2, d2] = toKey.split("-").map(Number);
+        const t1 = Date.UTC(y1, m1 - 1, d1);
+        const t2 = Date.UTC(y2, m2 - 1, d2);
+        return Math.round((t2 - t1) / 86400000);
+      }
+
+      function buildDefaultProblems(todayKey) {
+        const yday = shiftDateKey(todayKey, -1);
+        const d2 = shiftDateKey(todayKey, -2);
+        return [
+          {
+            id: `sample-${todayKey}-1`,
+            date: todayKey,
+            subject: "데이터베이스",
+            type: "서술형",
+            title: "정규화 위반 식별 및 무손실 분해",
+            body:
+              "다음 `수강` 릴레이션의 후보키가 `(학번, 과목코드)`이고 아래 함수적 종속성(FD)이 성립한다.\n\n" +
+              "| 학번 | 과목코드 | 성적 | 지도교수 | 교수연구실 |\n|---|---|---|---|---|\n| 202701 | CS101 | A+ | 김교수 | 공학관 301 |\n\n" +
+              "- FD1: `(학번, 과목코드) → 성적`\n- FD2: `학번 → 지도교수`\n- FD3: `지도교수 → 교수연구실`\n\n" +
+              "1. 위반하는 정규형(2NF, 3NF)과 그 이유를 쓰시오.\n2. BCNF(3NF)를 만족하도록 무손실 조인 분해하시오.",
+            hint: "복합 후보키의 진부분집합(`학번`)과 비키속성 간 종속을 먼저 찾아보세요.",
+            answer:
+              "1. **2NF 위반**: 복합 후보키 `(학번, 과목코드)`의 진부분집합인 `학번`이 비키속성 `지도교수`를 결정하는 **부분 함수 종속**이 존재합니다. (이행적으로 `교수연구실`까지 종속)\n" +
+              "   **3NF 위반**: 비키속성 `지도교수`가 다른 비키속성 `교수연구실`을 결정하는 **이행 함수 종속**(`학번 → 지도교수 → 교수연구실`)이 존재합니다.\n" +
+              "2. **분해 결과**\n" +
+              "   - `R1(학번, 과목코드, 성적)` — PK: `(학번, 과목코드)`\n" +
+              "   - `R2(학번, 지도교수)` — PK: `학번`, FK: `지도교수`\n" +
+              "   - `R3(지도교수, 교수연구실)` — PK: `지도교수`",
+            explanation: "각 FD의 결정자가 해당 릴레이션의 슈퍼키가 되도록 분해하면 BCNF를 만족하며, 공통 속성(`학번`, `지도교수`)이 한쪽의 키이므로 무손실 조인과 종속성 보존이 모두 유지됩니다.",
+            rubric: [
+              "2NF 위반 이유: 부분 함수 종속(학번 → 지도교수) 명시",
+              "3NF 위반 이유: 이행 함수 종속(지도교수 → 교수연구실) 명시",
+              "R1, R2, R3 3개 릴레이션으로 정확히 분해"
+            ]
+          },
+          {
+            id: `sample-${todayKey}-2`,
+            date: todayKey,
+            subject: "자료구조·알고리즘",
+            type: "계산·추적",
+            title: "동적 프로그래밍 코드 출력값 & 시간복잡도",
+            body:
+              "다음 Python 코드의 실행 결과(출력값)와 입력 배열 길이를 `n`이라 할 때의 점근적 시간복잡도를 쓰시오.\n\n" +
+              "```python\ndef solve(arr):\n    dp = [1] * len(arr)\n    for i in range(len(arr)):\n        for j in range(i):\n            if arr[j] < arr[i]:\n                dp[i] = max(dp[i], dp[j] + 1)\n    return max(dp)\n\nprint(solve([3, 1, 4, 1, 5, 9, 2, 6]))\n```",
+            hint: "`dp[i]`는 `arr[i]`를 마지막 원소로 하는 어떤 부분수열의 길이일까요?",
+            answer: "출력값: **`4`**\n시간복잡도: **`O(n²)`**",
+            explanation: "이 코드는 최장 증가 부분수열(LIS)의 길이를 구하는 DP입니다.\n`dp` 배열 변화: `[1, 1, 2, 1, 3, 4, 2, 4]`\n길이 4인 LIS 예: `[3, 4, 5, 9]`, `[1, 4, 5, 6]`. 이중 반복문이므로 시간복잡도는 `O(n²)`입니다.",
+            rubric: [
+              "출력값 4 정확히 도출",
+              "최장 증가 부분수열(LIS) 의미 파악",
+              "시간복잡도 O(n²) 표기"
+            ]
+          },
+          {
+            id: `sample-${todayKey}-3`,
+            date: todayKey,
+            subject: "네트워크",
+            type: "기입형",
+            title: "IPv4 CIDR 서브네팅 계산",
+            body:
+              "어떤 서브넷의 네트워크 주소가 `192.168.10.64/26`이다.\n\n" +
+              "1. 이 서브넷의 **브로드캐스트 주소**\n2. 실제로 호스트에 할당 가능한 **IP 주소 개수**",
+            hint: "`/26`이면 호스트 비트 수는 `32 - 26 = 6`비트입니다.",
+            answer: "1. 브로드캐스트 주소: **`192.168.10.127`**\n2. 사용 가능한 호스트 수: **`62개`**",
+            explanation: "호스트 비트가 6비트이므로 블록 크기는 `2^6 = 64`입니다.\n서브넷 범위는 `.64 ~ .127`이며, 네트워크 주소(`.64`)와 브로드캐스트 주소(`.127`) 2개를 제외하면 `64 - 2 = 62개`의 호스트 IP(`.65 ~ .126`)를 사용할 수 있습니다.",
+            rubric: [
+              "브로드캐스트 주소 192.168.10.127",
+              "호스트 수 62개 (네트워크/브로드캐스트 제외)"
+            ]
+          },
+          {
+            id: `sample-${todayKey}-4`,
+            date: todayKey,
+            subject: "정보교육론",
+            type: "서술형",
+            title: "컴퓨팅 사고력(CT): 추상화와 자동화",
+            body:
+              "정보과 교육과정에서 강조하는 **컴퓨팅 사고력(Computational Thinking)** 의 핵심 요소 중 **추상화(Abstraction)** 와 **자동화(Automation)** 의 개념 및 상호 관계를 설명하고, 학교 수업 적용 예시 1가지를 작성하시오.",
+            hint: "'복잡한 문제에서 핵심 추출' vs '컴퓨터가 실행 가능한 절차로 구현'",
+            answer:
+              "- **추상화**: 복잡한 현실 문제에서 불필요한 세부 사항을 제거하고, 핵심 요소와 패턴·모델을 단순화해 추출하는 과정입니다.\n" +
+              "- **자동화**: 추상화를 통해 도출한 해결 절차(알고리즘)를 컴퓨터가 반복·실행할 수 있도록 프로그래밍 등으로 구현하는 과정입니다.\n" +
+              "- **관계**: 추상화가 먼저 문제 구조를 단순화·형식화해야 자동화 구현이 가능하며, 자동화 결과를 검증하며 추상화를 다시 정교화합니다.\n" +
+              "- **예시**: 교내 급식 대기 줄 문제를 '도착 시각·배식 속도'로 추상화한 뒤, 스크래치/파이썬 시뮬레이션으로 자동화해 최적 배식 시간을 탐색한다.",
+            explanation: "임용 서술형에서는 두 용어의 정의, 선후·상호 관계, 구체적인 수업/문제 해결 예시 세 축을 모두 포함하면 안정적으로 득점할 수 있습니다.",
+            rubric: [
+              "추상화 정의(불필요한 세부 제거·핵심 추출)",
+              "자동화 정의(알고리즘·컴퓨터 실행 구현)",
+              "추상화 → 자동화의 관계 서술",
+              "구체적인 수업/실생활 예시 1가지 포함"
+            ]
+          },
+          {
+            id: `sample-${yday}-1`,
+            date: yday,
+            subject: "운영체제",
+            type: "기입형",
+            title: "교착상태(Deadlock) 발생 필요조건 4가지",
+            body: "코프만(Coffman)이 제시한 **교착상태(Deadlock) 발생의 4가지 필요조건**을 모두 쓰시오. *(어제 날짜 샘플 — 지난 과제 보상 정책 테스트용)*",
+            hint: "상호 / 점유 / 비 / 환",
+            answer: "1. **상호 배제(Mutual Exclusion)**\n2. **점유와 대기(Hold and Wait)**\n3. **비선점(No Preemption)**\n4. **환형 대기(Circular Wait)**",
+            explanation: "네 가지 조건이 모두 동시에 성립해야 교착상태가 발생하므로, 예방(Prevention) 기법은 이 중 최소 하나가 성립하지 않도록 설계합니다.",
+            rubric: [
+              "상호 배제",
+              "점유와 대기",
+              "비선점",
+              "환형 대기"
+            ]
+          },
+          {
+            id: `sample-${d2}-1`,
+            date: d2,
+            subject: "컴퓨터구조",
+            type: "계산·추적",
+            title: "8비트 2의 보수 표현",
+            body: "10진수 `-13`을 **8비트 2의 보수**로 표현한 2진수를 쓰시오.",
+            hint: "`13`을 8비트 2진수로 바꾼 뒤 비트를 반전하고 `1`을 더하세요.",
+            answer: "**`11110011`**",
+            explanation: "`+13 = 00001101` → 1의 보수 `11110010` → `+1` → `11110011`.\n검산: `-128 + 64 + 32 + 16 + 2 + 1 = -13`.",
+            rubric: [
+              "8비트 길이 준수",
+              "정답 11110011"
+            ]
+          }
+        ];
+      }
+
+      /* ===========================================================
+         4. IndexedDB Wrapper (High-capacity local storage)
+         =========================================================== */
+      let dbPromise = null;
+      function openDb() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_STATE)) db.createObjectStore(STORE_STATE);
+            if (!db.objectStoreNames.contains(STORE_STROKES)) db.createObjectStore(STORE_STROKES);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        return dbPromise;
+      }
+
+      async function idbGet(storeName, key) {
+        const db = await openDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbSet(storeName, key, value) {
+        const db = await openDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).put(value, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function idbGetAllEntries(storeName) {
+        const db = await openDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readonly");
+          const store = tx.objectStore(storeName);
+          const keysReq = store.getAllKeys();
+          const valsReq = store.getAll();
+          tx.oncomplete = () => {
+            const out = {};
+            keysReq.result.forEach((k, i) => { out[k] = valsReq.result[i]; });
+            resolve(out);
+          };
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function idbClear(storeName) {
+        const db = await openDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      /* ===========================================================
+         5. State & Initialization
+         =========================================================== */
+      function createInitialState() {
+        const today = getStudyDateKey("04:00");
+        const d2 = shiftDateKey(today, -2);
+        return {
+          problems: buildDefaultProblems(today),
+          records: {
+            [`sample-${d2}-1`]: {
+              favorite: true,
+              submitted: true,
+              submittedAt: `${d2} 21:14 KST`,
+              submittedStudyDate: d2,
+              wasLate: false,
+              revealed: true,
+              grade: "O",
+              rewarded: true,
+              rewardSummary: "황금 바나나 ×12",
+              initialText: "11110011",
+              revisedText: "",
+              rubricChecks: [true, true],
+              codeMode: false
+            }
+          },
+          characters: JSON.parse(JSON.stringify(DEFAULT_CHARACTERS)),
+          unlockedChars: ["c_study"],
+          activeCharId: "c_study",
+          unlockedBgs: ["sunny"],
+          activeBgId: "sunny",
+          unlockedStickers: ["banana", "star", "heart"],
+          placedStickers: [
+            { uid: "s1", stickerId: "banana", x: 18, y: 28 },
+            { uid: "s2", stickerId: "star", x: 82, y: 24 }
+          ],
+          bananas: 30,
+          xp: 40,
+          level: 1,
+          streak: 1,
+          lastRewardDate: d2,
+          shields: 1,
+          lastShieldGrantWeek: getIsoWeekKey(today),
+          gachaTickets: 1,
+          lastBackupAt: "",
+          settings: {
+            dDay: "",
+            cutoff: "04:00",
+            latePolicy: "none",
+            sound: true,
+            autoShieldOffer: false,
+            pinHash: ""
+          },
+          firebase: {
+            config: null,
+            email: ""
+          }
+        };
+      }
+
+      function getIsoWeekKey(dateKey) {
+        const [y, m, d] = dateKey.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        const day = dt.getUTCDay() || 7;
+        dt.setUTCDate(dt.getUTCDate() + 4 - day);
+        const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+        const week = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+        return `${dt.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+      }
+
+      let state = createInitialState();
+      let currentView = "home";
+      let selectedDateKey = getStudyDateKey("04:00");
+      let activeProblemId = null;
+      let activeAttemptTab = "initial"; // 'initial' | 'revised'
+      let activeStrokeCache = { initial: [], revised: [] };
+      let undoStack = [];
+      let redoStack = [];
+      let draftTimer = null;
+      let fbClient = null; // lazy-loaded Firebase instance
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      async function saveState() {
+        await idbSet(STORE_STATE, "main", state);
+        if (fbClient && fbClient.user) {
+          scheduleFirebasePush();
+        }
+      }
+
+      async function saveStrokesFor(problemId, attemptKey, strokes) {
+        const encoded = encodeStrokes(strokes);
+        await idbSet(STORE_STROKES, `${problemId}::${attemptKey}`, encoded);
+        if (fbClient && fbClient.user) {
+          pushStrokeToFirebase(problemId, attemptKey, encoded).catch(() => {});
+        }
+      }
+
+      async function loadStrokesFor(problemId, attemptKey) {
+        const raw = await idbGet(STORE_STROKES, `${problemId}::${attemptKey}`);
+        if (raw) return decodeStrokes(raw);
+        return [];
+      }
+
+      /* Compact quantized delta stroke encoding for 1-year Firestore/IDB efficiency */
+      function encodeStrokes(strokes) {
+        return strokes.map((s) => {
+          const pts = [];
+          let px = 0, py = 0;
+          for (let i = 0; i < s.pts.length; i++) {
+            const x = Math.round(s.pts[i][0] * 10);
+            const y = Math.round(s.pts[i][1] * 10);
+            const p = Math.round((s.pts[i][2] ?? 0.5) * 100);
+            pts.push(i === 0 ? x : x - px, i === 0 ? y : y - py, p);
+            px = x;
+            py = y;
+          }
+          return [s.c, s.w, s.hl ? 1 : 0, s.er ? 1 : 0, pts];
+        });
+      }
+
+      function decodeStrokes(encoded) {
+        if (!Array.isArray(encoded)) return [];
+        return encoded.map((arr) => {
+          if (!Array.isArray(arr)) return arr;
+          const [c, w, hl, er, pts] = arr;
+          const out = [];
+          let x = 0, y = 0;
+          for (let i = 0; i < pts.length; i += 3) {
+            x = i === 0 ? pts[i] : x + pts[i];
+            y = i === 0 ? pts[i + 1] : y + pts[i + 1];
+            out.push([x / 10, y / 10, (pts[i + 2] ?? 50) / 100]);
+          }
+          return { c, w, hl: !!hl, er: !!er, pts: out };
+        });
+      }
+
+      /* ===========================================================
+         6. Gentle Sound Effects & Confetti
+         =========================================================== */
+      let audioCtx = null;
+      function playChime(type = "ok") {
+        if (!state.settings.sound) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const notes =
+            type === "win" ? [523.25, 659.25, 783.99, 1046.5] :
+            type === "soft" ? [440, 554.37] :
+            type === "tick" ? [680] :
+            [523.25, 659.25];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type === "tick" ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(type === "tick" ? 0.05 : 0.09, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.28);
+          });
+        } catch (_) {}
+      }
+
+      function fireConfetti(count = 65) {
+        const c = $("confettiCanvas");
+        const ctx = c.getContext("2d");
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ["#ffd644", "#386fa4", "#ff8fab", "#63d49b", "#ffbe55"];
+        const parts = Array.from({ length: count }, () => ({
+          x: c.width / 2 + (Math.random() - 0.5) * 160,
+          y: c.height * 0.35,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 11 - 3,
+          r: Math.random() * 6 + 4,
+          col: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          let alive = 0;
+          for (const p of parts) {
+            if (p.life <= 0) continue;
+            alive++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.32;
+            p.rot += p.vr;
+            p.life -= 0.014;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.col;
+            ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r);
+            ctx.restore();
+          }
+          if (alive > 0) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* ===========================================================
+         7. Safe Markdown + Code Highlighter Renderer
+         =========================================================== */
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function highlightCode(raw, lang) {
+        const l = (lang || "").toLowerCase();
+        const kwSet = new Set(
+          l === "sql"
+            ? ["select","from","where","join","inner","left","right","on","group","by","order","having","insert","into","values","update","set","delete","create","table","primary","key","foreign","references","as","and","or","not","null","distinct","count","sum","avg","max","min","union","exists"]
+            : ["def","return","for","in","range","if","elif","else","while","class","import","from","True","False","None","and","or","not","break","continue","int","void","char","float","double","struct","public","private","static","new","let","const","var","function","len","max","min","print"]
+        );
+        const tokenRe = l === "python"
+          ? /(#.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(\d+)\b|\b([A-Za-z_]\w*)\b/g
+          : l === "sql"
+            ? /(--.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(\d+)\b|\b([A-Za-z_]\w*)\b/g
+            : /(\/\/.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(\d+)\b|\b([A-Za-z_]\w*)\b/g;
+
+        return String(raw ?? "").split("\n").map((line) => {
+          let out = "";
+          let last = 0;
+          tokenRe.lastIndex = 0;
+          let m;
+          while ((m = tokenRe.exec(line)) !== null) {
+            out += escapeHtml(line.slice(last, m.index));
+            if (m[1]) out += `<span class="tok-com">${escapeHtml(m[1])}</span>`;
+            else if (m[2]) out += `<span class="tok-str">${escapeHtml(m[2])}</span>`;
+            else if (m[3]) out += `<span class="tok-num">${escapeHtml(m[3])}</span>`;
+            else if (m[4]) {
+              const check = l === "sql" ? m[4].toLowerCase() : m[4];
+              out += kwSet.has(check) ? `<span class="tok-kw">${escapeHtml(m[4])}</span>` : escapeHtml(m[4]);
+            }
+            last = tokenRe.lastIndex;
+          }
+          out += escapeHtml(line.slice(last));
+          return out;
+        }).join("\n");
+      }
+
+      function renderInlineMd(text) {
+        let s = escapeHtml(text);
+        s = s.replace(/`([^`]+)`/g, `<code class="inline-code">$1</code>`);
+        s = s.replace(/\*\*([^*]+)\*\*/g, `<strong>$1</strong>`);
+        s = s.replace(/\*([^*]+)\*/g, `<em>$1</em>`);
+        return s;
+      }
+
+      function renderRichText(md) {
+        const src = String(md ?? "").replace(/\r\n/g, "\n");
+        const parts = src.split(/(```[a-zA-Z0-9_-]*\n[\s\S]*?```)/g);
+        let html = "";
+        for (const part of parts) {
+          const fence = part.match(/^```([a-zA-Z0-9_-]*)\n([\s\S]*?)```$/);
+          if (fence) {
+            const lang = fence[1] || "code";
+            html += `<div class="code-block"><div class="code-lang">${escapeHtml(lang)}</div><pre>${highlightCode(fence[2].replace(/\n$/, ""), lang)}</pre></div>`;
+            continue;
+          }
+          const lines = part.split("\n");
+          let i = 0;
+          while (i < lines.length) {
+            const line = lines[i];
+            if (!line.trim()) { i++; continue; }
+            if (line.trim().startsWith("|") && i + 1 < lines.length && /^\s*\|[-:\s|]+\|\s*$/.test(lines[i + 1])) {
+              const parseRow = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+              const headers = parseRow(line);
+              i += 2;
+              let tbody = "";
+              while (i < lines.length && lines[i].trim().startsWith("|")) {
+                tbody += `<tr>${parseRow(lines[i]).map((c) => `<td>${renderInlineMd(c)}</td>`).join("")}</tr>`;
+                i++;
+              }
+              html += `<div class="rich-table-wrap"><table><thead><tr>${headers.map((h) => `<th>${renderInlineMd(h)}</th>`).join("")}</tr></thead><tbody>${tbody}</tbody></table></div>`;
+              continue;
+            }
+            if (/^[-•]\s+/.test(line.trim())) {
+              let items = "";
+              while (i < lines.length && /^[-•]\s+/.test(lines[i].trim())) {
+                items += `<li>${renderInlineMd(lines[i].trim().replace(/^[-•]\s+/, ""))}</li>`;
+                i++;
+              }
+              html += `<ul style="margin:6px 0 10px 18px;padding:0;">${items}</ul>`;
+              continue;
+            }
+            let para = [];
+            while (i < lines.length && lines[i].trim() && !lines[i].trim().startsWith("|") && !/^[-•]\s+/.test(lines[i].trim())) {
+              para.push(renderInlineMd(lines[i]));
+              i++;
+            }
+            html += `<p>${para.join("<br/>")}</p>`;
+          }
+        }
+        return html;
+      }
+
+      /* ===========================================================
+         8. Character / Level / Rewards Helpers
+         =========================================================== */
+      function getCharacterById(id) {
+        return state.characters.find((c) => c.id === id) || state.characters[0];
+      }
+
+      function renderCharVisual(charObj) {
+        if (!charObj) return makeMascotSvg("study");
+        if (charObj.imageDataUrl) {
+          return `<img src="${charObj.imageDataUrl}" alt="${escapeHtml(charObj.name)}" />`;
+        }
+        return makeMascotSvg(charObj.svg || "study");
+      }
+
+      function getLevelTitle(lvl) {
+        let title = LEVEL_TITLES[0][1];
+        for (const [reqLvl, label] of LEVEL_TITLES) {
+          if (lvl >= reqLvl) title = label;
+        }
+        return title;
+      }
+
+      function xpNeededFor(lvl) {
+        return 100 + (lvl - 1) * 25;
+      }
+
+      function addXp(amount) {
+        state.xp += amount;
+        let leveledUp = false;
+        while (state.xp >= xpNeededFor(state.level)) {
+          state.xp -= xpNeededFor(state.level);
+          state.level += 1;
+          state.bananas += 10;
+          leveledUp = true;
+        }
+        return leveledUp;
+      }
+
+      function updateStreakOnReward() {
+        const today = getStudyDateKey(state.settings.cutoff);
+        if (state.lastRewardDate === today) return;
+        const diff = state.lastRewardDate ? daysBetween(state.lastRewardDate, today) : 999;
+        if (diff === 1) state.streak += 1;
+        else if (diff > 1) state.streak = 1;
+        state.lastRewardDate = today;
+      }
+
+      function maybeGrantWeeklyShield() {
+        const wk = getIsoWeekKey(getStudyDateKey(state.settings.cutoff));
+        if (state.lastShieldGrantWeek !== wk) {
+          state.lastShieldGrantWeek = wk;
+          state.shields = Math.min(3, state.shields + 1);
+          showToast("🛡️ 새 주가 시작되어 바나나 보호권 +1장이 지급됐어요!");
+        }
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      /* ===========================================================
+         9. Entry & PIN Gate (SHA-256)
+         =========================================================== */
+      let pinBuffer = "";
+
+      async function sha256Hex(str) {
+        const salted = "banana-room:" + str;
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(salted);
+          const hash = await crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        // Fallback hash for non-HTTPS file:// contexts
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < salted.length; i++) {
+          const ch = salted.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return "fb-" + (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function renderEntryScreen() {
+        $("versionFooter").textContent = APP_VERSION;
+        const activeChar = getCharacterById(state.activeCharId);
+        $("entryMascotWrap").innerHTML = renderCharVisual(activeChar);
+        const hasPin = !!state.settings.pinHash;
+        $("entryPinPanel").classList.toggle("hidden", !hasPin);
+        $("entryStartBtn").classList.toggle("hidden", hasPin);
+        if (hasPin) buildPinPad();
+      }
+
+      function buildPinPad() {
+        const pad = $("pinPad");
+        pad.innerHTML = "";
+        const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "←"];
+        keys.forEach((k) => {
+          const b = document.createElement("button");
+          b.className = "pin-key";
+          b.textContent = k;
+          b.addEventListener("click", () => handlePinKey(k));
+          pad.appendChild(b);
+        });
+        updatePinDots();
+      }
+
+      function updatePinDots() {
+        const dots = $("pinDots").children;
+        for (let i = 0; i < 4; i++) {
+          dots[i].classList.toggle("filled", i < pinBuffer.length);
+        }
+      }
+
+      async function handlePinKey(k) {
+        $("pinError").textContent = "";
+        if (k === "C") pinBuffer = "";
+        else if (k === "←") pinBuffer = pinBuffer.slice(0, -1);
+        else if (pinBuffer.length < 4) pinBuffer += k;
+        updatePinDots();
+        if (pinBuffer.length === 4) {
+          const hashed = await sha256Hex(pinBuffer);
+          if (hashed === state.settings.pinHash) {
+            playChime("ok");
+            enterApp();
+          } else {
+            $("pinError").textContent = "PIN 번호가 달라요. 다시 눌러주세요!";
+            pinBuffer = "";
+            setTimeout(updatePinDots, 150);
+          }
+        }
+      }
+
+      function enterApp() {
+        $("entryScreen").classList.add("hidden");
+        $("appShell").classList.remove("hidden");
+        maybeGrantWeeklyShield();
+        switchView("home");
+      }
+
+      /* ===========================================================
+         10. Topbar & View Switching
+         =========================================================== */
+      function renderTopbar() {
+        const today = getStudyDateKey(state.settings.cutoff);
+        if (state.settings.dDay) {
+          const diff = daysBetween(today, state.settings.dDay);
+          $("pillDDay").textContent = diff > 0 ? `D-${diff}` : diff === 0 ? "D-DAY!" : `D+${Math.abs(diff)}`;
+        } else {
+          $("pillDDay").textContent = "D-Day 설정";
+        }
+        $("pillStreak").textContent = `🔥 ${state.streak}일`;
+        $("pillBananas").textContent = `🍌 ${state.bananas}`;
+        $("pillShield").textContent = `🛡️ ${state.shields}`;
+      }
+
+      function switchView(view) {
+        currentView = view;
+        ["Home", "Study", "Review", "Collection", "Admin"].forEach((v) => {
+          $("view" + v).classList.toggle("hidden", v.toLowerCase() !== view);
+        });
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === view || (view === "study" && btn.dataset.view === "home"));
+        });
+        renderTopbar();
+        if (view === "home") renderHome();
+        else if (view === "review") renderReview();
+        else if (view === "collection") renderCollection();
+        else if (view === "admin") renderAdmin();
+      }
+
+      /* ===========================================================
+         11. Home View
+         =========================================================== */
+      function getRecord(problemId) {
+        if (!state.records[problemId]) {
+          state.records[problemId] = {
+            favorite: false,
+            submitted: false,
+            submittedAt: "",
+            submittedStudyDate: "",
+            wasLate: false,
+            revealed: false,
+            grade: "",
+            rewarded: false,
+            rewardSummary: "",
+            initialText: "",
+            revisedText: "",
+            rubricChecks: [],
+            codeMode: false
+          };
+        }
+        return state.records[problemId];
+      }
+
+      function getGradeBadgeHtml(rec) {
+        if (rec.grade === "O") return `<span class="pill mint">○ 정답</span>`;
+        if (rec.grade === "T") return `<span class="pill amber">△ 세모</span>`;
+        if (rec.grade === "X") return `<span class="pill rose">× 복습</span>`;
+        if (rec.submitted) return `<span class="pill denim">제출됨</span>`;
+        return `<span class="pill">미풀이</span>`;
+      }
+
+      function createProblemCard(prob, showDate = false) {
+        const rec = getRecord(prob.id);
+        const card = document.createElement("article");
+        card.className = "prob-card";
+        const today = getStudyDateKey(state.settings.cutoff);
+        const isPast = prob.date < today;
+        const plainExcerpt = String(prob.body || "").replace(/```[\s\S]*?```/g, "[코드]").replace(/[#*`|>]/g, "").trim();
+
+        card.innerHTML = `
+          <div class="prob-card-top">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="pill denim" style="font-size:11.5px;padding:3px 9px;">${escapeHtml(prob.subject)}</span>
+              <span class="pill" style="font-size:11px;padding:3px 8px;">${escapeHtml(prob.type)}</span>
+              ${isPast && !rec.submitted ? `<span class="pill amber" style="font-size:11px;padding:3px 8px;">지난 문제</span>` : ""}
+            </div>
+            <span style="font-size:18px;color:${rec.favorite ? "#eab308" : "#d6ccb0"};">${rec.favorite ? "★" : "☆"}</span>
+          </div>
+          <h4 class="prob-card-title">${escapeHtml(prob.title)}</h4>
+          <p class="prob-card-excerpt">${escapeHtml(plainExcerpt)}</p>
+          <div class="prob-card-footer">
+            <span>${showDate ? escapeHtml(prob.date) : (rec.rewarded ? "🎁 " + escapeHtml(rec.rewardSummary || "보상 완료") : "도전 대기")}</span>
+            ${getGradeBadgeHtml(rec)}
+          </div>
+        `;
+        card.addEventListener("click", () => openProblem(prob.id));
+        return card;
+      }
+
+      function renderHome() {
+        const today = getStudyDateKey(state.settings.cutoff);
+        $("studyDateCutoffPill").textContent = `새벽 ${state.settings.cutoff} 마감 (KST)`;
+        $("homeDatePicker").value = selectedDateKey;
+        $("homeDateBadge").textContent = selectedDateKey === today ? `오늘 · ${today}` : `${selectedDateKey}`;
+        const needed = xpNeededFor(state.level);
+        $("homeTitleBadge").textContent = `Lv.${state.level} ${getLevelTitle(state.level)}`;
+        $("xpLabel").textContent = `성장 경험치 ${state.xp} / ${needed} XP`;
+        $("xpFill").style.width = `${Math.min(100, (state.xp / needed) * 100)}%`;
+
+        const dayProblems = state.problems.filter((p) => p.date === selectedDateKey);
+        const solvedCount = dayProblems.filter((p) => getRecord(p.id).grade).length;
+        $("todayProgressLabel").textContent = `${selectedDateKey === today ? "오늘" : "이날"} ${solvedCount} / ${dayProblems.length} 완료`;
+        $("homeGreeting").textContent =
+          selectedDateKey === today
+            ? (dayProblems.length && solvedCount === dayProblems.length ? "오늘 목표 완주! 정말 멋져요 🎉" : `오늘도 가볍게 ${dayProblems.length || 3}문제만 풀어봐요!`)
+            : `${selectedDateKey} 기록 보기`;
+        $("homeQuote").textContent = pickRandom(CHEER_QUOTES.home);
+
+        const bg = ROOM_BGS.find((b) => b.id === state.activeBgId) || ROOM_BGS[0];
+        $("homeRoomPreview").className = `mini-room-preview ${bg.cls}`;
+        const partner = getCharacterById(state.activeCharId);
+        $("homeRoomPartner").innerHTML = renderCharVisual(partner);
+        $("homeRoomLabel").textContent = `${partner.name}의 방 꾸미기 →`;
+
+        const grid = $("homeProblemGrid");
+        grid.innerHTML = "";
+        if (dayProblems.length === 0) {
+          grid.innerHTML = `
+            <div class="card" style="grid-column:1/-1;text-align:center;padding:34px 20px;">
+              <div style="font-size:32px;margin-bottom:8px;">🍌</div>
+              <div style="font-weight:800;margin-bottom:6px;">${selectedDateKey}에 등록된 문제가 아직 없어요.</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">[관리 · 백업] 탭에서 AI 문제 JSON을 올리거나 직접 추가할 수 있어요.</div>
+              <button class="btn btn-primary btn-sm" id="emptyGoAdminBtn">문제 추가하러 가기</button>
+            </div>
+          `;
+          $("emptyGoAdminBtn").addEventListener("click", () => switchView("admin"));
+        } else {
+          dayProblems.forEach((p) => grid.appendChild(createProblemCard(p, false)));
+        }
+
+        if (state.lastBackupAt) {
+          $("backupBannerText").textContent = `💾 마지막 JSON 백업: ${state.lastBackupAt} (구글 드라이브 보관 권장)`;
+        }
+      }
+
+      /* ===========================================================
+         12. Study View + Apple Pencil Vector Canvas
+         =========================================================== */
+      let penColorIdx = 0;
+      let penSize = 3;
+      let isHighlighter = false;
+      let isEraser = false;
+      let penOnly = true;
+      let paperStyleIdx = 0; // 0 grid, 1 ruled, 2 blank
+      let drawingStroke = null;
+      let canvasEditable = true;
+      const PAPER_CLASSES = ["paper-grid", "paper-ruled", "paper-blank"];
+      const PAPER_LABELS = ["모눈", "줄노트", "백지"];
+
+      function isDrawingLocked() {
+        const rec = getRecord(activeProblemId);
+        if (!rec.submitted) return false;
+        return !canvasEditable;
+      }
+
+      async function openProblem(problemId) {
+        activeProblemId = problemId;
+        const prob = state.problems.find((p) => p.id === problemId);
+        if (!prob) return;
+        const rec = getRecord(problemId);
+
+        activeStrokeCache = {
+          initial: await loadStrokesFor(problemId, "initial"),
+          revised: await loadStrokesFor(problemId, "revised")
+        };
+        activeAttemptTab = rec.revealed && (rec.revisedText || activeStrokeCache.revised.length) ? "revised" : "initial";
+        canvasEditable = !rec.submitted;
+        undoStack = [];
+        redoStack = [];
+
+        switchView("study");
+        renderStudyProblem();
+        setTimeout(() => {
+          resizeCanvas();
+          redrawCanvas();
+        }, 20);
+      }
+
+      function renderStudyProblem() {
+        const prob = state.problems.find((p) => p.id === activeProblemId);
+        if (!prob) return;
+        const rec = getRecord(prob.id);
+        const today = getStudyDateKey(state.settings.cutoff);
+        const isLateNow = !rec.submitted ? prob.date < today : rec.wasLate;
+
+        // Meta
+        $("studyMeta").innerHTML = `
+          <span class="pill denim">${escapeHtml(prob.subject)}</span>
+          <span class="pill">${escapeHtml(prob.type)}</span>
+          <span class="pill">${escapeHtml(prob.date)}</span>
+          ${isLateNow ? `<span class="pill amber">지난 문제</span>` : ""}
+        `;
+        $("studyTitle").textContent = prob.title;
+        let bodyHtml = renderRichText(prob.body);
+        if (prob.image) {
+          bodyHtml += `<img class="prob-image" src="${escapeHtml(prob.image)}" alt="문제 첨부 도표" />`;
+        }
+        $("studyBody").innerHTML = bodyHtml;
+
+        if (prob.hint) {
+          $("studyHintWrap").classList.remove("hidden");
+          $("studyHintBox").classList.add("hidden");
+          $("studyHintBox").innerHTML = renderRichText(prob.hint);
+          $("toggleHintBtn").textContent = "💡 힌트 보기";
+        } else {
+          $("studyHintWrap").classList.add("hidden");
+        }
+
+        // Fav & status
+        $("studyFavBtn").textContent = rec.favorite ? "★" : "☆";
+        $("studyFavBtn").classList.toggle("active", rec.favorite);
+        $("studyStatusPill").outerHTML = getGradeBadgeHtml(rec).replace('class="pill', 'id="studyStatusPill" class="pill');
+
+        // Reveal area
+        $("answerRevealBox").classList.toggle("hidden", !rec.revealed);
+        if (rec.revealed) {
+          $("studyModelAnswer").innerHTML = renderRichText(prob.answer);
+          if (prob.explanation) {
+            $("studyExplanationWrap").classList.remove("hidden");
+            $("studyExplanation").innerHTML = renderRichText(prob.explanation);
+          } else {
+            $("studyExplanationWrap").classList.add("hidden");
+          }
+          if (Array.isArray(prob.rubric) && prob.rubric.length > 0) {
+            $("studyRubricWrap").classList.remove("hidden");
+            const rList = $("studyRubricList");
+            rList.innerHTML = "";
+            prob.rubric.forEach((item, idx) => {
+              const li = document.createElement("li");
+              li.className = "rubric-item";
+              const checked = !!rec.rubricChecks[idx];
+              li.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${escapeHtml(item)}</span>`;
+              li.addEventListener("change", async (e) => {
+                rec.rubricChecks[idx] = e.target.checked;
+                await saveState();
+              });
+              rList.appendChild(li);
+            });
+          } else {
+            $("studyRubricWrap").classList.add("hidden");
+          }
+        }
+
+        // Attempt tab (shown once answer is revealed so initial answer stays preserved!)
+        $("attemptTabGroup").classList.toggle("hidden", !rec.revealed);
+        document.querySelectorAll("#attemptTabGroup .seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.attempt === activeAttemptTab);
+        });
+
+        // Textarea
+        const ta = $("typingAnswerInput");
+        ta.value = activeAttemptTab === "revised" ? (rec.revisedText || "") : (rec.initialText || "");
+        ta.classList.toggle("code-mode", !!rec.codeMode);
+        $("codeModeToggleBtn").classList.toggle("active", !!rec.codeMode);
+        const locked = isDrawingLocked();
+        ta.readOnly = locked && activeAttemptTab === "initial";
+        $("typingLabel").textContent = activeAttemptTab === "revised"
+          ? "✏️ 수정·복습 답안 (최초 답안은 안전하게 보존됨)"
+          : "⌨️ 최종 답안 / 서술형 메모";
+        $("canvasReadonlyBadge").classList.toggle("hidden", !(locked && activeAttemptTab === "initial"));
+
+        // Action buttons
+        $("submitAnswerBtn").disabled = rec.submitted && activeAttemptTab === "initial";
+        $("submitAnswerBtn").textContent = rec.submitted ? (activeAttemptTab === "revised" ? "복습 답안 저장" : "제출 완료됨") : "답안 제출";
+        $("editAnswerBtn").disabled = !rec.submitted;
+        $("editAnswerBtn").textContent = rec.revealed ? "수정·복습 답안 쓰기" : (canvasEditable ? "편집 중" : "답안 수정");
+        $("revealAnswerBtn").textContent = rec.revealed ? "정답 숨기기" : "정답 확인";
+
+        // Late notice
+        const lateBox = $("lateNoticeBox");
+        if (isLateNow && !rec.rewarded) {
+          lateBox.classList.remove("hidden");
+          lateBox.innerHTML = state.settings.latePolicy === "half"
+            ? `⏰ 지난 날짜 문제예요. 현재 설정에 따라 채점 시 <strong>50% 위로 보상</strong>을 드립니다.`
+            : `⏰ 지난 날짜 문제예요. 기본 규칙상 보상은 없지만, ${state.shields > 0 ? `<strong>바나나 보호권(보유 ${state.shields}장)</strong>을 써서 보상을 살릴 수 있어요! ` : ""}<span style="opacity:0.85;">복습만 해도 실력은 그대로 쌓여요 💛</span>` +
+              (state.shields > 0 && !rec.shieldUsed ? ` <button class="btn btn-amber btn-sm" id="useShieldInlineBtn" style="margin-left:6px;">보호권 사용하기</button>` : "");
+          if ($("useShieldInlineBtn")) {
+            $("useShieldInlineBtn").addEventListener("click", async () => {
+              if (state.shields <= 0 || rec.shieldUsed) return;
+              state.shields -= 1;
+              rec.shieldUsed = true;
+              rec.wasLate = false;
+              await saveState();
+              renderTopbar();
+              renderStudyProblem();
+              showToast("🛡️ 바나나 보호권 적용 완료! 정시 보상을 받을 수 있어요.");
+            });
+          }
+        } else {
+          lateBox.classList.add("hidden");
+        }
+
+        // Grade buttons
+        document.querySelectorAll("#gradeRow .grade-btn").forEach((btn) => {
+          btn.classList.toggle("active", rec.grade === btn.dataset.grade);
+          btn.disabled = !rec.revealed;
+        });
+
+        // Prev / Next availability
+        const sameList = state.problems.filter((p) => p.date === prob.date);
+        const idx = sameList.findIndex((p) => p.id === prob.id);
+        $("prevProblemBtn").disabled = idx <= 0;
+        $("nextProblemBtn").disabled = idx < 0 || idx >= sameList.length - 1;
+      }
+
+      /* Canvas geometry & drawing */
+      function resizeCanvas() {
+        const stage = $("canvasStage");
+        const canvas = $("handwritingCanvas");
+        const rect = stage.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawCanvas();
+      }
+
+      function redrawCanvas() {
+        const canvas = $("handwritingCanvas");
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+        const strokes = activeStrokeCache[activeAttemptTab] || [];
+        for (const s of strokes) drawStroke(ctx, s);
+        if (drawingStroke) drawStroke(ctx, drawingStroke);
+      }
+
+      function drawStroke(ctx, s) {
+        if (!s.pts || s.pts.length === 0) return;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (s.er) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.strokeStyle = "rgba(0,0,0,1)";
+          ctx.lineWidth = Math.max(14, s.w * 4.2);
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = PEN_COLORS[s.c] || "#222222";
+          ctx.globalAlpha = s.hl ? 0.36 : 1;
+        }
+        if (s.pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(s.pts[0][0], s.pts[0][1], s.er ? 8 : s.w * 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = s.er ? "#000" : (PEN_COLORS[s.c] || "#222222");
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+        for (let i = 1; i < s.pts.length; i++) {
+          const p0 = s.pts[i - 1];
+          const p1 = s.pts[i];
+          const pressure = p1[2] ?? 0.5;
+          if (!s.er) {
+            ctx.lineWidth = s.hl ? Math.max(12, s.w * 3.8) : Math.max(1, s.w * (0.55 + pressure * 0.9));
+          }
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function initCanvasEvents() {
+        const canvas = $("handwritingCanvas");
+        let activePointerId = null;
+
+        canvas.addEventListener("pointerdown", (e) => {
+          if (!activeProblemId) return;
+          if (activeAttemptTab === "initial" && isDrawingLocked()) {
+            showToast("제출된 답안이에요. [답안 수정]을 눌러 편집하세요.");
+            return;
+          }
+          if (penOnly && e.pointerType === "touch") return; // Palm rejection on iPad!
+          e.preventDefault();
+          activePointerId = e.pointerId;
+          canvas.setPointerCapture(e.pointerId);
+          const rect = canvas.getBoundingClientRect();
+          const p = e.pointerType === "pen" ? (e.pressure || 0.5) : 0.55;
+          drawingStroke = {
+            c: penColorIdx,
+            w: penSize,
+            hl: isHighlighter && !isEraser,
+            er: isEraser,
+            pts: [[e.clientX - rect.left, e.clientY - rect.top, p]]
+          };
+          redrawCanvas();
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (!drawingStroke || e.pointerId !== activePointerId) return;
+          e.preventDefault();
+          const rect = canvas.getBoundingClientRect();
+          const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+          for (const ev of events) {
+            const x = ev.clientX - rect.left;
+            const y = ev.clientY - rect.top;
+            const last = drawingStroke.pts[drawingStroke.pts.length - 1];
+            if (!last || Math.hypot(x - last[0], y - last[1]) >= 1.2) {
+              drawingStroke.pts.push([x, y, ev.pointerType === "pen" ? (ev.pressure || 0.5) : 0.55]);
+            }
+          }
+          redrawCanvas();
+        });
+
+        const endStroke = async (e) => {
+          if (!drawingStroke || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+          const strokes = activeStrokeCache[activeAttemptTab];
+          undoStack.push(JSON.parse(JSON.stringify(strokes)));
+          if (undoStack.length > 25) undoStack.shift();
+          redoStack = [];
+          strokes.push(drawingStroke);
+          drawingStroke = null;
+          activePointerId = null;
+          redrawCanvas();
+          $("draftSaveLabel").textContent = "저장 중...";
+          await saveStrokesFor(activeProblemId, activeAttemptTab, strokes);
+          $("draftSaveLabel").textContent = "필기 자동 저장됨";
+        };
+
+        canvas.addEventListener("pointerup", endStroke);
+        canvas.addEventListener("pointercancel", endStroke);
+        window.addEventListener("resize", () => {
+          if (currentView === "study") resizeCanvas();
+        });
+      }
+
+      /* Self-grading & Rewards */
+      async function handleGrade(grade) {
+        const prob = state.problems.find((p) => p.id === activeProblemId);
+        if (!prob) return;
+        const rec = getRecord(prob.id);
+        if (!rec.revealed) {
+          showToast("먼저 [정답 확인] 버튼을 눌러 채점하세요.");
+          return;
+        }
+        const alreadyRewarded = rec.rewarded;
+        rec.grade = grade;
+
+        if (!alreadyRewarded) {
+          const isLate = rec.wasLate && !rec.shieldUsed;
+          if (isLate && state.settings.latePolicy === "none") {
+            rec.rewarded = true;
+            rec.rewardSummary = "지난 문제 복습";
+            await saveState();
+            renderStudyProblem();
+            renderTopbar();
+            openRewardModal(
+              "복습 완료! (지난 날짜 문제)",
+              "지난 날짜 문제라서 보상은 없지만, 복습한 만큼 실력은 그대로 남았어요.\n다음엔 오늘 문제로 룰렛도 같이 돌려요!",
+              "🌱 복습 기록 저장 완료",
+              grade === "O" ? "crown" : "coffee"
+            );
+            return;
+          }
+
+          const mult = isLate && state.settings.latePolicy === "half" ? 0.5 : 1;
+          updateStreakOnReward();
+
+          if (grade === "O" && !isLate) {
+            // Open Bonus Roulette!
+            await saveState();
+            renderStudyProblem();
+            renderTopbar();
+            openRouletteModal(prob.id);
+            return;
+          }
+
+          const baseBananas = Math.max(2, Math.round((grade === "O" ? 10 : grade === "T" ? 7 : 5) * mult));
+          const baseXp = Math.max(10, Math.round((grade === "O" ? 30 : grade === "T" ? 22 : 18) * mult));
+          state.bananas += baseBananas;
+          const leveledUp = addXp(baseXp);
+          rec.rewarded = true;
+          rec.rewardSummary = `바나나 ×${baseBananas}`;
+          await saveState();
+          renderStudyProblem();
+          renderTopbar();
+          playChime("soft");
+          openRewardModal(
+            grade === "T" ? "△ 복습함 등록 완료!" : grade === "X" ? "× 괜찮아, 위로 보상!" : "○ 정답 보상!",
+            pickRandom(CHEER_QUOTES[grade]) + (leveledUp ? `\n🎉 레벨 업! Lv.${state.level} 달성 (+10 🍌)` : ""),
+            `🍌 +${baseBananas} · ✨ +${baseXp} XP`,
+            grade === "T" ? "study" : "coffee"
+          );
+        } else {
+          await saveState();
+          renderStudyProblem();
+          showToast(`채점이 ${grade === "O" ? "○" : grade === "T" ? "△" : "×"}로 수정되었어요. (보상은 1회 지급)`);
+        }
+      }
+
+      function openRewardModal(title, body, badge, variant = "study") {
+        $("rewardMascotWrap").innerHTML = makeMascotSvg(variant);
+        $("rewardModalTitle").textContent = title;
+        $("rewardModalBody").innerHTML = escapeHtml(body).replace(/\n/g, "<br/>");
+        $("rewardBadgeBox").textContent = badge;
+        $("rewardModal").classList.remove("hidden");
+      }
+
+      /* ===========================================================
+         13. Bonus Roulette Wheel (with reward choice!)
+         =========================================================== */
+      let rouletteAngle = 0;
+      let rouletteSpinning = false;
+      let rouletteProblemId = null;
+
+      function drawRouletteWheel(angle) {
+        const c = $("rouletteCanvas");
+        const ctx = c.getContext("2d");
+        const cx = c.width / 2;
+        const cy = c.height / 2;
+        const r = cx - 8;
+        const step = (Math.PI * 2) / ROULETTE_SEGMENTS.length;
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        ROULETTE_SEGMENTS.forEach((seg, i) => {
+          const a0 = angle + i * step - Math.PI / 2;
+          const a1 = a0 + step;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, a0, a1);
+          ctx.closePath();
+          ctx.fillStyle = seg.color;
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#fff";
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(a0 + step / 2);
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#272620";
+          ctx.font = "bold 24px " + getComputedStyle(document.body).fontFamily;
+          ctx.fillText(seg.label, r - 28, 8);
+          ctx.restore();
+        });
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.fillStyle = "#386fa4";
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#fff";
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 24px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🍌", cx, cy + 9);
+      }
+
+      function openRouletteModal(problemId) {
+        rouletteProblemId = problemId;
+        rouletteSpinning = false;
+        $("rouletteResultWrap").classList.add("hidden");
+        $("closeRouletteBtn").classList.add("hidden");
+        $("spinRouletteBtn").classList.remove("hidden");
+        $("spinRouletteBtn").disabled = false;
+        drawRouletteWheel(rouletteAngle);
+        $("rouletteModal").classList.remove("hidden");
+      }
+
+      function spinRoulette() {
+        if (rouletteSpinning) return;
+        rouletteSpinning = true;
+        $("spinRouletteBtn").disabled = true;
+        const winIdx = Math.floor(Math.random() * ROULETTE_SEGMENTS.length);
+        const step = (Math.PI * 2) / ROULETTE_SEGMENTS.length;
+        // Align pointer at top (-pi/2) with center of winIdx
+        const targetOffset = (Math.PI * 2) - (winIdx * step + step / 2);
+        const start = rouletteAngle;
+        const delta = Math.PI * 2 * 5 + ((targetOffset - (start % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
+        const dur = 3200;
+        const t0 = performance.now();
+
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          rouletteAngle = start + delta * ease;
+          drawRouletteWheel(rouletteAngle);
+          if (p < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            rouletteSpinning = false;
+            playChime("win");
+            fireConfetti(85);
+            showRouletteChoice(ROULETTE_SEGMENTS[winIdx]);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function showRouletteChoice(wonSeg) {
+        $("spinRouletteBtn").classList.add("hidden");
+        $("rouletteResultWrap").classList.remove("hidden");
+        $("rouletteResultText").textContent = `당첨: ${wonSeg.label}! 원하는 보상을 선택하세요`;
+        const grid = $("rouletteChoiceGrid");
+        grid.innerHTML = "";
+        const altReward = { label: "안정 바나나 ×14", kind: "banana", amount: 14, xp: 30 };
+        [wonSeg, altReward].forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "reward-option";
+          btn.textContent = i === 0 ? `🎁 ${opt.label}` : `🍌 ${opt.label}`;
+          btn.addEventListener("click", () => claimRouletteReward(opt));
+          grid.appendChild(btn);
+        });
+      }
+
+      async function claimRouletteReward(opt) {
+        const rec = getRecord(rouletteProblemId);
+        let summary = opt.label;
+        if (opt.kind === "banana") state.bananas += opt.amount;
+        else if (opt.kind === "ticket") state.gachaTickets += opt.amount;
+        else if (opt.kind === "shield") state.shields = Math.min(5, state.shields + 1);
+        else if (opt.kind === "sticker") {
+          const locked = STICKERS.filter((s) => !state.unlockedStickers.includes(s.id));
+          if (locked.length) {
+            const pick = pickRandom(locked);
+            state.unlockedStickers.push(pick.id);
+            summary = `스티커 [${pick.emoji} ${pick.name}]`;
+          } else {
+            state.bananas += 16;
+            summary = "바나나 ×16 (스티커 올클!)";
+          }
+        } else if (opt.kind === "xp") {
+          state.bananas += opt.amount;
+        }
+        const leveledUp = addXp(opt.xp || 30);
+        rec.rewarded = true;
+        rec.rewardSummary = summary;
+        await saveState();
+        $("rouletteModal").classList.add("hidden");
+        renderTopbar();
+        renderStudyProblem();
+        showToast(`🎁 ${summary} + ${opt.xp || 30}XP 획득!${leveledUp ? " 🎉 레벨업!" : ""}`);
+      }
+
+      /* ===========================================================
+         14. Review View
+         =========================================================== */
+      function populateSubjectSelects() {
+        const rSel = $("reviewFilterSubject");
+        const fSel = $("formProbSubject");
+        rSel.innerHTML = `<option value="all">전체 과목</option>` + SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join("");
+        fSel.innerHTML = SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join("");
+      }
+
+      function renderReview() {
+        const status = $("reviewFilterStatus").value;
+        const subject = $("reviewFilterSubject").value;
+        const query = ($("reviewSearchInput").value || "").trim().toLowerCase();
+
+        const list = state.problems.filter((p) => {
+          const rec = getRecord(p.id);
+          if (status === "fav" && !rec.favorite) return false;
+          if (status === "TX" && rec.grade !== "T" && rec.grade !== "X") return false;
+          if (status === "O" && rec.grade !== "O") return false;
+          if (status === "T" && rec.grade !== "T") return false;
+          if (status === "X" && rec.grade !== "X") return false;
+          if (status === "unsolved" && rec.submitted) return false;
+          if (subject !== "all" && p.subject !== subject) return false;
+          if (query) {
+            const hay = `${p.title} ${p.body} ${rec.initialText} ${rec.revisedText}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        }).sort((a, b) => b.date.localeCompare(a.date));
+
+        $("reviewCountPill").textContent = `${list.length}문항`;
+        const grid = $("reviewProblemGrid");
+        grid.innerHTML = "";
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-muted);">조건에 맞는 문항이 없어요.</div>`;
+        } else {
+          list.forEach((p) => grid.appendChild(createProblemCard(p, true)));
+        }
+      }
+
+      /* ===========================================================
+         15. Collection & Room Decorator
+         =========================================================== */
+      function renderCollection() {
+        const partner = getCharacterById(state.activeCharId);
+        const bg = ROOM_BGS.find((b) => b.id === state.activeBgId) || ROOM_BGS[0];
+        $("roomStage").className = `room-stage ${bg.cls}`;
+        $("roomActiveName").textContent = `${partner.name} · "${partner.quote || "파이팅!"}"`;
+        $("roomPartner").innerHTML = renderCharVisual(partner);
+        $("ticketCountInline").textContent = state.gachaTickets;
+
+        // Render placed stickers with drag support
+        $("roomStage").querySelectorAll(".room-sticker").forEach((el) => el.remove());
+        state.placedStickers.forEach((ps) => {
+          const st = STICKERS.find((x) => x.id === ps.stickerId);
+          if (!st) return;
+          const el = document.createElement("div");
+          el.className = "room-sticker";
+          el.textContent = st.emoji;
+          el.style.left = `${ps.x}%`;
+          el.style.top = `${ps.y}%`;
+          el.addEventListener("dblclick", async () => {
+            state.placedStickers = state.placedStickers.filter((item) => item.uid !== ps.uid);
+            await saveState();
+            renderCollection();
+          });
+          let dragging = false;
+          el.addEventListener("pointerdown", (e) => {
+            dragging = true;
+            el.setPointerCapture(e.pointerId);
+          });
+          el.addEventListener("pointermove", (e) => {
+            if (!dragging) return;
+            const r = $("roomStage").getBoundingClientRect();
+            ps.x = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
+            ps.y = Math.max(10, Math.min(88, ((e.clientY - r.top) / r.height) * 100));
+            el.style.left = `${ps.x}%`;
+            el.style.top = `${ps.y}%`;
+          });
+          el.addEventListener("pointerup", async () => {
+            if (!dragging) return;
+            dragging = false;
+            await saveState();
+          });
+          $("roomStage").appendChild(el);
+        });
+
+        // Room BG picker
+        const bgWrap = $("roomBgPicker");
+        bgWrap.innerHTML = "";
+        ROOM_BGS.forEach((b) => {
+          const unlocked = state.unlockedBgs.includes(b.id);
+          const btn = document.createElement("button");
+          btn.className = `tool-chip ${state.activeBgId === b.id ? "active" : ""}`;
+          btn.textContent = unlocked ? b.name : `${b.name} (🍌${b.cost})`;
+          btn.addEventListener("click", async () => {
+            if (unlocked) {
+              state.activeBgId = b.id;
+            } else if (state.bananas >= b.cost) {
+              state.bananas -= b.cost;
+              state.unlockedBgs.push(b.id);
+              state.activeBgId = b.id;
+              playChime("win");
+              showToast(`배경 [${b.name}] 해금 완료!`);
+            } else {
+              showToast(`바나나가 ${b.cost - state.bananas}개 더 필요해요.`);
+              return;
+            }
+            await saveState();
+            renderTopbar();
+            renderCollection();
+          });
+          bgWrap.appendChild(btn);
+        });
+
+        // Sticker picker
+        const stWrap = $("stickerPicker");
+        stWrap.innerHTML = "";
+        STICKERS.forEach((s) => {
+          const unlocked = state.unlockedStickers.includes(s.id);
+          const btn = document.createElement("button");
+          btn.className = "tool-chip";
+          btn.textContent = unlocked ? `${s.emoji} ${s.name}` : `🔒 ${s.emoji} 🍌${s.cost}`;
+          btn.addEventListener("click", async () => {
+            if (!unlocked) {
+              if (state.bananas < s.cost) {
+                showToast(`바나나가 ${s.cost - state.bananas}개 더 필요해요.`);
+                return;
+              }
+              state.bananas -= s.cost;
+              state.unlockedStickers.push(s.id);
+              showToast(`${s.emoji} ${s.name} 스티커 해금!`);
+            }
+            state.placedStickers.push({
+              uid: "s" + Date.now() + Math.random().toString(16).slice(2, 5),
+              stickerId: s.id,
+              x: 20 + Math.random() * 60,
+              y: 20 + Math.random() * 45
+            });
+            await saveState();
+            renderTopbar();
+            renderCollection();
+          });
+          stWrap.appendChild(btn);
+        });
+
+        // Character grid
+        $("collectionCountPill").textContent = `${state.unlockedChars.length} / ${state.characters.length} 획득`;
+        const grid = $("charGrid");
+        grid.innerHTML = "";
+        state.characters.forEach((c) => {
+          const unlocked = state.unlockedChars.includes(c.id);
+          const card = document.createElement("div");
+          card.className = `char-card ${unlocked ? "" : "locked"} ${state.activeCharId === c.id ? "selected" : ""}`;
+          card.innerHTML = `
+            <span class="pill ${c.rarity === "전설" ? "yellow" : c.rarity === "희귀" ? "denim" : ""}" style="font-size:11px;padding:2px 8px;">${escapeHtml(c.rarity)}</span>
+            <div class="char-avatar">${renderCharVisual(c)}</div>
+            <div style="font-weight:800;font-size:14px;">${unlocked ? escapeHtml(c.name) : "???"}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);min-height:30px;">${unlocked ? escapeHtml(c.quote || "") : "룰렛·뽑기로 획득"}</div>
+            ${unlocked ? `<button class="btn ${state.activeCharId === c.id ? "btn-denim" : "btn-soft"} btn-sm">${state.activeCharId === c.id ? "대표 캐릭터" : "대표로 지정"}</button>` : ""}
+          `;
+          if (unlocked) {
+            card.querySelector("button").addEventListener("click", async () => {
+              state.activeCharId = c.id;
+              await saveState();
+              renderCollection();
+              showToast(`${c.name}가 대표 미니언즈가 되었어요!`);
+            });
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      async function drawCharacterGacha() {
+        if (state.gachaTickets <= 0) {
+          showToast("뽑기권이 없어요! 바나나 25개로 교환하거나 룰렛을 돌려보세요.");
+          return;
+        }
+        state.gachaTickets -= 1;
+        const locked = state.characters.filter((c) => !state.unlockedChars.includes(c.id));
+        if (locked.length > 0) {
+          const picked = pickRandom(locked);
+          state.unlockedChars.push(picked.id);
+          state.activeCharId = picked.id;
+          addXp(45);
+          await saveState();
+          playChime("win");
+          fireConfetti(75);
+          openRewardModal(`새 친구 [${picked.name}] 등장!`, `${picked.quote || ""}\n성장 경험치 +45 XP`, `🎉 ${picked.rarity} 캐릭터 획득!`, picked.svg || "crown");
+          renderCollection();
+          renderTopbar();
+        } else {
+          state.bananas += 20;
+          addXp(60);
+          await saveState();
+          playChime("win");
+          openRewardModal("도감 100% 완성!", "모든 캐릭터를 모았어요! 대신 보너스 바나나를 드릴게요.", "🍌 +20 · ✨ +60 XP", "crown");
+          renderCollection();
+          renderTopbar();
+        }
+      }
+
+      /* ===========================================================
+         16. Admin / Backup / Character Import
+         =========================================================== */
+      function renderAdmin() {
+        $("formProbDate").value = getStudyDateKey(state.settings.cutoff);
+        $("settingDDay").value = state.settings.dDay || "";
+        $("settingCutoff").value = state.settings.cutoff || "04:00";
+        $("settingLatePolicy").value = state.settings.latePolicy || "none";
+        $("settingSound").checked = !!state.settings.sound;
+        $("settingAutoShield").checked = !!state.settings.autoShieldOffer;
+        $("lastBackupInfo").textContent = state.lastBackupAt
+          ? `마지막 백업: ${state.lastBackupAt} · 문제 ${state.problems.length}개 보관 중`
+          : `아직 백업 기록이 없습니다. 현재 문제 ${state.problems.length}개 보관 중.`;
+        if (state.firebase.config) {
+          $("firebaseConfigInput").value = JSON.stringify(state.firebase.config, null, 2);
+        }
+        $("fbEmailInput").value = state.firebase.email || "";
+        $("fbStatusText").textContent = fbClient && fbClient.user
+          ? `상태: Firebase 연결됨 (${fbClient.user.email})`
+          : "상태: 로컬 모드 (IndexedDB + JSON 백업)";
+      }
+
+      function mergeProblems(arr) {
+        if (!Array.isArray(arr)) throw new Error("JSON 최상위가 배열([...])이어야 합니다.");
+        let count = 0;
+        for (const p of arr) {
+          if (!p || !p.title || !p.body) continue;
+          const item = {
+            id: String(p.id || `p-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`),
+            date: p.date || getStudyDateKey(state.settings.cutoff),
+            subject: p.subject || "정보교육론",
+            type: p.type || "서술형",
+            title: String(p.title),
+            body: String(p.body),
+            hint: p.hint ? String(p.hint) : "",
+            answer: String(p.answer || ""),
+            explanation: p.explanation ? String(p.explanation) : "",
+            image: p.image ? String(p.image) : "",
+            rubric: Array.isArray(p.rubric) ? p.rubric.map(String) : []
+          };
+          const idx = state.problems.findIndex((x) => x.id === item.id);
+          if (idx >= 0) state.problems[idx] = item;
+          else state.problems.push(item);
+          count++;
+        }
+        return count;
+      }
+
+      async function compressImageToWebp(file, maxDim = 480) {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(bitmap.width * scale);
+        c.height = Math.round(bitmap.height * scale);
+        c.getContext("2d").drawImage(bitmap, 0, 0, c.width, c.height);
+        return c.toDataURL("image/webp", 0.84);
+      }
+
+      function downloadJson(filename, obj) {
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      async function exportBackup(includeStrokes = true) {
+        const ts = getKstParts();
+        const stamp = `${ts.year}${ts.month}${ts.day}-${ts.hour}${ts.minute}`;
+        const payload = {
+          app: "banana-informatics-room",
+          version: APP_VERSION,
+          exportedAt: getKstTimestamp(),
+          state: includeStrokes ? state : {
+            problems: state.problems,
+            records: state.records,
+            streak: state.streak,
+            level: state.level,
+            bananas: state.bananas
+          },
+          strokes: includeStrokes ? await idbGetAllEntries(STORE_STROKES) : {}
+        };
+        downloadJson(`바나나임용_${includeStrokes ? "전체백업" : "요약기록"}_${stamp}.json`, payload);
+        state.lastBackupAt = getKstTimestamp();
+        await saveState();
+        renderAdmin();
+        showToast("💾 JSON 백업 파일을 내려받았어요! 구글 드라이브에 올려두세요.");
+      }
+
+      /* ===========================================================
+         17. Optional Firebase Auth + Firestore Sync (Spark-friendly)
+         =========================================================== */
+      let fbSyncTimer = null;
+      async function connectFirebase(configObj, email, password) {
+        const [{ initializeApp, getApps }, { getAuth, signInWithEmailAndPassword }, { getFirestore, doc, getDoc, setDoc }] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+        const app = getApps().length ? getApps()[0] : initializeApp(configObj);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        fbClient = { app, auth, db, user: cred.user, doc, getDoc, setDoc };
+        state.firebase = { config: configObj, email };
+        await saveState();
+        await pullOrPushFirebase();
+        renderAdmin();
+      }
+
+      function scheduleFirebasePush() {
+        clearTimeout(fbSyncTimer);
+        fbSyncTimer = setTimeout(() => {
+          pushStateToFirebase().catch(() => {});
+        }, 1800);
+      }
+
+      async function pushStateToFirebase() {
+        if (!fbClient || !fbClient.user) return;
+        const { db, user, doc, setDoc } = fbClient;
+        // Split state from heavy strokes to honor Spark 1 MiB doc limit & fast list loads
+        const { firebase, ...syncable } = state;
+        await setDoc(doc(db, "users", user.uid, "meta", "state"), {
+          updatedAt: Date.now(),
+          json: JSON.stringify(syncable)
+        });
+      }
+
+      async function pushStrokeToFirebase(problemId, attemptKey, encoded) {
+        if (!fbClient || !fbClient.user) return;
+        const { db, user, doc, setDoc } = fbClient;
+        await setDoc(doc(db, "users", user.uid, "strokes", `${problemId}__${attemptKey}`), {
+          updatedAt: Date.now(),
+          data: JSON.stringify(encoded)
+        });
+      }
+
+      async function pullOrPushFirebase() {
+        if (!fbClient || !fbClient.user) return;
+        const { db, user, doc, getDoc } = fbClient;
+        const snap = await getDoc(doc(db, "users", user.uid, "meta", "state"));
+        if (snap.exists() && snap.data().json) {
+          const remote = JSON.parse(snap.data().json);
+          state = Object.assign(createInitialState(), remote, { firebase: state.firebase });
+          await idbSet(STORE_STATE, "main", state);
+          showToast("🔥 Firebase에서 최신 기록을 불러왔어요!");
+        } else {
+          await pushStateToFirebase();
+          showToast("🔥 Firebase에 현재 기록을 처음 저장했어요!");
+        }
+      }
+
+      /* ===========================================================
+         18. Event Bindings
+         =========================================================== */
+      function bindEvents() {
+        $("entryStartBtn").addEventListener("click", () => {
+          playChime("ok");
+          enterApp();
+        });
+
+        $("brandHomeBtn").addEventListener("click", () => switchView("home"));
+        $("homeRoomPreview").addEventListener("click", () => switchView("collection"));
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.addEventListener("click", () => switchView(btn.dataset.view));
+        });
+
+        // Date navigation
+        $("datePrevBtn").addEventListener("click", () => { selectedDateKey = shiftDateKey(selectedDateKey, -1); renderHome(); });
+        $("dateNextBtn").addEventListener("click", () => { selectedDateKey = shiftDateKey(selectedDateKey, 1); renderHome(); });
+        $("dateTodayBtn").addEventListener("click", () => { selectedDateKey = getStudyDateKey(state.settings.cutoff); renderHome(); });
+        $("homeDatePicker").addEventListener("change", (e) => {
+          if (e.target.value) { selectedDateKey = e.target.value; renderHome(); }
+        });
+        $("quickBackupBtn").addEventListener("click", () => exportBackup(true));
+
+        // Study navigation
+        $("backFromStudyBtn").addEventListener("click", () => switchView("home"));
+        $("prevProblemBtn").addEventListener("click", () => {
+          const prob = state.problems.find((p) => p.id === activeProblemId);
+          if (!prob) return;
+          const list = state.problems.filter((p) => p.date === prob.date);
+          const idx = list.findIndex((p) => p.id === prob.id);
+          if (idx > 0) openProblem(list[idx - 1].id);
+        });
+        $("nextProblemBtn").addEventListener("click", () => {
+          const prob = state.problems.find((p) => p.id === activeProblemId);
+          if (!prob) return;
+          const list = state.problems.filter((p) => p.date === prob.date);
+          const idx = list.findIndex((p) => p.id === prob.id);
+          if (idx >= 0 && idx < list.length - 1) openProblem(list[idx + 1].id);
+        });
+
+        $("studyFavBtn").addEventListener("click", async () => {
+          const rec = getRecord(activeProblemId);
+          rec.favorite = !rec.favorite;
+          await saveState();
+          renderStudyProblem();
+          showToast(rec.favorite ? "★ 즐겨찾기에 추가했어요!" : "즐겨찾기에서 뺐어요.");
+        });
+
+        $("toggleHintBtn").addEventListener("click", () => {
+          const box = $("studyHintBox");
+          const hidden = box.classList.toggle("hidden");
+          $("toggleHintBtn").textContent = hidden ? "💡 힌트 보기" : "💡 힌트 숨기기";
+        });
+
+        // Input layout switch
+        document.querySelectorAll("#inputModeGroup .seg-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            document.querySelectorAll("#inputModeGroup .seg-btn").forEach((x) => x.classList.remove("active"));
+            b.classList.add("active");
+            const mode = b.dataset.mode;
+            $("drawWorkspace").classList.toggle("hidden", mode === "type");
+            $("typeWorkspace").classList.toggle("hidden", mode === "draw");
+            $("canvasStage").style.height = mode === "draw" ? "480px" : "330px";
+            $("typingAnswerInput").style.minHeight = mode === "type" ? "360px" : "120px";
+            if (mode !== "type") setTimeout(resizeCanvas, 20);
+          });
+        });
+
+        // Attempt tab (initial vs revised)
+        document.querySelectorAll("#attemptTabGroup .seg-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeAttemptTab = b.dataset.attempt;
+            canvasEditable = activeAttemptTab === "revised";
+            undoStack = [];
+            redoStack = [];
+            renderStudyProblem();
+            redrawCanvas();
+          });
+        });
+
+        // Drawing toolbar
+        document.querySelectorAll(".color-swatch").forEach((sw) => {
+          sw.addEventListener("click", () => {
+            document.querySelectorAll(".color-swatch").forEach((x) => x.classList.remove("active"));
+            sw.classList.add("active");
+            penColorIdx = PEN_COLORS.indexOf(sw.dataset.color);
+            isHighlighter = !!sw.dataset.hl;
+            isEraser = false;
+            $("toolEraserBtn").classList.remove("active");
+          });
+        });
+        $("toolEraserBtn").addEventListener("click", () => {
+          isEraser = !isEraser;
+          $("toolEraserBtn").classList.toggle("active", isEraser);
+        });
+        $("penSizeRange").addEventListener("input", (e) => { penSize = Number(e.target.value); });
+        $("penOnlyBtn").addEventListener("click", () => {
+          penOnly = !penOnly;
+          $("penOnlyBtn").classList.toggle("active", penOnly);
+          showToast(penOnly ? "애플펜슬 전용 모드 ON (손바닥 터치 방지)" : "손가락/마우스 그리기 허용됨");
+        });
+        $("paperStyleBtn").addEventListener("click", () => {
+          paperStyleIdx = (paperStyleIdx + 1) % PAPER_CLASSES.length;
+          const st = $("canvasStage");
+          st.classList.remove(...PAPER_CLASSES);
+          st.classList.add(PAPER_CLASSES[paperStyleIdx]);
+          $("paperStyleBtn").textContent = PAPER_LABELS[paperStyleIdx];
+        });
+        $("undoStrokeBtn").addEventListener("click", async () => {
+          if (activeAttemptTab === "initial" && isDrawingLocked()) return;
+          if (!undoStack.length) return;
+          redoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab])));
+          activeStrokeCache[activeAttemptTab] = undoStack.pop();
+          redrawCanvas();
+          await saveStrokesFor(activeProblemId, activeAttemptTab, activeStrokeCache[activeAttemptTab]);
+        });
+        $("redoStrokeBtn").addEventListener("click", async () => {
+          if (activeAttemptTab === "initial" && isDrawingLocked()) return;
+          if (!redoStack.length) return;
+          undoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab])));
+          activeStrokeCache[activeAttemptTab] = redoStack.pop();
+          redrawCanvas();
+          await saveStrokesFor(activeProblemId, activeAttemptTab, activeStrokeCache[activeAttemptTab]);
+        });
+        $("clearCanvasBtn").addEventListener("click", async () => {
+          if (activeAttemptTab === "initial" && isDrawingLocked()) return;
+          if (!activeStrokeCache[activeAttemptTab].length) return;
+          if (!confirm("현재 캔버스의 필기를 모두 지울까요?")) return;
+          undoStack.push(JSON.parse(JSON.stringify(activeStrokeCache[activeAttemptTab])));
+          activeStrokeCache[activeAttemptTab] = [];
+          redrawCanvas();
+          await saveStrokesFor(activeProblemId, activeAttemptTab, []);
+        });
+
+        // Typing input & Tab support for code mode
+        $("codeModeToggleBtn").addEventListener("click", async () => {
+          const rec = getRecord(activeProblemId);
+          rec.codeMode = !rec.codeMode;
+          $("typingAnswerInput").classList.toggle("code-mode", rec.codeMode);
+          $("codeModeToggleBtn").classList.toggle("active", rec.codeMode);
+          await saveState();
+        });
+        $("typingAnswerInput").addEventListener("keydown", (e) => {
+          if (e.key === "Tab" && $("typingAnswerInput").classList.contains("code-mode")) {
+            e.preventDefault();
+            const el = e.target;
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            el.value = el.value.slice(0, start) + "    " + el.value.slice(end);
+            el.selectionStart = el.selectionEnd = start + 4;
+            el.dispatchEvent(new Event("input"));
+          }
+        });
+        $("typingAnswerInput").addEventListener("input", (e) => {
+          const rec = getRecord(activeProblemId);
+          if (activeAttemptTab === "revised") rec.revisedText = e.target.value;
+          else rec.initialText = e.target.value;
+          $("draftSaveLabel").textContent = "저장 중...";
+          clearTimeout(draftTimer);
+          draftTimer = setTimeout(async () => {
+            await saveState();
+            $("draftSaveLabel").textContent = "자동 저장됨";
+          }, 450);
+        });
+
+        // Submit / Edit / Reveal
+        $("submitAnswerBtn").addEventListener("click", async () => {
+          const prob = state.problems.find((p) => p.id === activeProblemId);
+          const rec = getRecord(activeProblemId);
+          if (activeAttemptTab === "revised") {
+            rec.revisedText = $("typingAnswerInput").value;
+            await saveStrokesFor(activeProblemId, "revised", activeStrokeCache.revised);
+            await saveState();
+            showToast("복습·수정 답안을 저장했어요!");
+            return;
+          }
+          const today = getStudyDateKey(state.settings.cutoff);
+          rec.initialText = $("typingAnswerInput").value;
+          rec.submitted = true;
+          rec.submittedAt = getKstTimestamp();
+          rec.submittedStudyDate = today;
+          rec.wasLate = !rec.shieldUsed && prob.date < today;
+          canvasEditable = false;
+          await saveStrokesFor(activeProblemId, "initial", activeStrokeCache.initial);
+          await saveState();
+          playChime("ok");
+          renderStudyProblem();
+          showToast(rec.wasLate ? "제출 완료! (지난 날짜 문제)" : "답안 제출 완료! 이제 정답 확인을 눌러보세요.");
+        });
+
+        $("editAnswerBtn").addEventListener("click", () => {
+          const rec = getRecord(activeProblemId);
+          if (!rec.submitted) return;
+          if (rec.revealed) {
+            activeAttemptTab = "revised";
+            canvasEditable = true;
+            undoStack = [];
+            redoStack = [];
+            renderStudyProblem();
+            redrawCanvas();
+            showToast("최초 답안은 보존되고, 수정·복습 탭에 따로 기록됩니다.");
+          } else {
+            canvasEditable = !canvasEditable;
+            renderStudyProblem();
+            showToast(canvasEditable ? "답안 수정 모드가 열렸어요." : "수정 잠금됨.");
+          }
+        });
+
+        $("revealAnswerBtn").addEventListener("click", async () => {
+          const rec = getRecord(activeProblemId);
+          if (!rec.revealed && !rec.submitted) {
+            if (!confirm("아직 답안을 제출하지 않았어요. 그래도 정답을 먼저 볼까요?")) return;
+          }
+          rec.revealed = !rec.revealed;
+          await saveState();
+          renderStudyProblem();
+        });
+
+        document.querySelectorAll("#gradeRow .grade-btn").forEach((btn) => {
+          btn.addEventListener("click", () => handleGrade(btn.dataset.grade));
+        });
+
+        // Roulette & Modals
+        $("spinRouletteBtn").addEventListener("click", spinRoulette);
+        $("closeRouletteBtn").addEventListener("click", () => $("rouletteModal").classList.add("hidden"));
+        $("closeRewardModalBtn").addEventListener("click", () => $("rewardModal").classList.add("hidden"));
+
+        // Review filters
+        $("reviewFilterStatus").addEventListener("change", renderReview);
+        $("reviewFilterSubject").addEventListener("change", renderReview);
+        $("reviewSearchInput").addEventListener("input", renderReview);
+
+        // Collection actions
+        $("clearStickersBtn").addEventListener("click", async () => {
+          state.placedStickers = [];
+          await saveState();
+          renderCollection();
+        });
+        $("buyTicketBtn").addEventListener("click", async () => {
+          if (state.bananas < 25) {
+            showToast(`바나나가 ${25 - state.bananas}개 더 필요해요.`);
+            return;
+          }
+          state.bananas -= 25;
+          state.gachaTickets += 1;
+          await saveState();
+          renderTopbar();
+          renderCollection();
+          showToast("🎟️ 캐릭터 뽑기권 1장을 교환했어요!");
+        });
+        $("openGachaBtn").addEventListener("click", drawCharacterGacha);
+
+        // Admin actions
+        $("copyAiPromptBtn").addEventListener("click", async () => {
+          const prompt = `공립 중등 정보교과 임용 대비 문제 3~4개를 아래 JSON 배열 형식으로 만들어줘.\n필수 필드: id, date(YYYY-MM-DD), subject(자료구조·알고리즘/데이터베이스/운영체제/네트워크/컴퓨터구조/이산수학·논리/소프트웨어공학/정보교육론/AI·데이터), type(기입형/서술형/계산·추적), title, body(마크다운+코드블록 가능), hint, answer, explanation, rubric(채점 체크리스트 배열).\n주의: 코드 실행값·서브네팅·정규화 계산은 반드시 스스로 검산해서 틀린 답이 없도록 해줘.`;
+          await navigator.clipboard.writeText(prompt).catch(() => {});
+          showToast("AI 문제 생성 프롬프트를 복사했어요!");
+        });
+
+        $("addProblemsJsonBtn").addEventListener("click", async () => {
+          try {
+            const parsed = JSON.parse($("problemsJsonInput").value);
+            const cnt = mergeProblems(parsed);
+            await saveState();
+            $("problemsJsonInput").value = "";
+            showToast(`✅ ${cnt}개 문제를 등록했어요!`);
+          } catch (err) {
+            alert("JSON 형식 오류: " + err.message);
+          }
+        });
+
+        $("importProblemsFile").addEventListener("change", async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          try {
+            const cnt = mergeProblems(JSON.parse(await f.text()));
+            await saveState();
+            showToast(`✅ 파일에서 ${cnt}개 문제를 불러왔어요!`);
+          } catch (err) {
+            alert("문제 파일 읽기 실패: " + err.message);
+          }
+          e.target.value = "";
+        });
+
+        $("saveSingleProbBtn").addEventListener("click", async () => {
+          const title = $("formProbTitle").value.trim();
+          const body = $("formProbBody").value.trim();
+          if (!title || !body) { showToast("제목과 본문을 입력해주세요."); return; }
+          const rubric = $("formProbRubric").value.split("\n").map((s) => s.trim()).filter(Boolean);
+          const date = $("formProbDate").value || getStudyDateKey(state.settings.cutoff);
+          mergeProblems([{
+            id: `p-${date}-${Date.now()}`,
+            date,
+            subject: $("formProbSubject").value,
+            type: $("formProbType").value,
+            title,
+            body,
+            answer: $("formProbAnswer").value.trim(),
+            rubric
+          }]);
+          await saveState();
+          $("formProbTitle").value = "";
+          $("formProbBody").value = "";
+          $("formProbAnswer").value = "";
+          $("formProbRubric").value = "";
+          showToast("✅ 문제를 추가했어요!");
+        });
+
+        $("addCustomCharBtn").addEventListener("click", async () => {
+          const name = $("charNameInput").value.trim();
+          const file = $("charImageFile").files[0];
+          if (!name || !file) { showToast("캐릭터 이름과 이미지를 모두 선택해주세요."); return; }
+          const dataUrl = await compressImageToWebp(file, 480);
+          const id = "custom_" + Date.now();
+          state.characters.push({
+            id,
+            name,
+            rarity: $("charRarityInput").value,
+            quote: $("charQuoteInput").value.trim() || "오늘도 응원할게!",
+            imageDataUrl: dataUrl
+          });
+          if ($("charAutoUnlock").checked) state.unlockedChars.push(id);
+          await saveState();
+          $("charNameInput").value = "";
+          $("charQuoteInput").value = "";
+          $("charImageFile").value = "";
+          showToast(`🧸 [${name}] 캐릭터가 도감에 추가됐어요!`);
+        });
+
+        $("exportFullBackupBtn").addEventListener("click", () => exportBackup(true));
+        $("exportSummaryBtn").addEventListener("click", () => exportBackup(false));
+        $("importBackupFile").addEventListener("change", async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          try {
+            const payload = JSON.parse(await f.text());
+            if (!payload.state) throw new Error("올바른 백업 JSON이 아닙니다.");
+            if (!confirm("현재 기기의 데이터를 이 백업 파일로 복원할까요?")) return;
+            state = Object.assign(createInitialState(), payload.state);
+            await idbSet(STORE_STATE, "main", state);
+            if (payload.strokes && typeof payload.strokes === "object") {
+              await idbClear(STORE_STROKES);
+              for (const [k, v] of Object.entries(payload.strokes)) {
+                await idbSet(STORE_STROKES, k, v);
+              }
+            }
+            selectedDateKey = getStudyDateKey(state.settings.cutoff);
+            renderTopbar();
+            renderAdmin();
+            showToast("✅ 백업 복원이 완료됐어요!");
+          } catch (err) {
+            alert("복원 실패: " + err.message);
+          }
+          e.target.value = "";
+        });
+
+        $("resetSamplesBtn").addEventListener("click", async () => {
+          if (!confirm("모든 샘플 문제와 기록을 초기화하고 새 상태로 시작할까요? (먼저 백업 권장)")) return;
+          await idbClear(STORE_STROKES);
+          state = createInitialState();
+          state.problems = [];
+          state.records = {};
+          state.streak = 0;
+          state.xp = 0;
+          state.level = 1;
+          state.bananas = 20;
+          state.lastRewardDate = "";
+          activeProblemId = null;
+          selectedDateKey = getStudyDateKey(state.settings.cutoff);
+          await saveState();
+          renderTopbar();
+          renderAdmin();
+          showToast("깨끗한 실전 모드로 초기화했어요!");
+        });
+
+        $("savePinBtn").addEventListener("click", async () => {
+          const pin = $("settingPinInput").value.trim();
+          if (!/^\d{4}$/.test(pin)) { showToast("PIN은 숫자 4자리로 입력해주세요."); return; }
+          state.settings.pinHash = await sha256Hex(pin);
+          $("settingPinInput").value = "";
+          await saveState();
+          showToast("🔐 보조 입장 PIN이 설정됐어요.");
+        });
+
+        $("clearPinBtn").addEventListener("click", async () => {
+          state.settings.pinHash = "";
+          await saveState();
+          showToast("입장 PIN 잠금을 해제했어요.");
+        });
+
+        $("saveSettingsBtn").addEventListener("click", async () => {
+          state.settings.dDay = $("settingDDay").value;
+          state.settings.cutoff = $("settingCutoff").value || "04:00";
+          state.settings.latePolicy = $("settingLatePolicy").value;
+          state.settings.sound = $("settingSound").checked;
+          state.settings.autoShieldOffer = $("settingAutoShield").checked;
+          await saveState();
+          renderTopbar();
+          showToast("⚙️ 설정을 저장했어요!");
+        });
+
+        $("fbConnectBtn").addEventListener("click", async () => {
+          try {
+            const cfg = JSON.parse($("firebaseConfigInput").value);
+            const email = $("fbEmailInput").value.trim();
+            const pw = $("fbPassInput").value;
+            if (!email || !pw) { showToast("이메일과 비밀번호를 입력해주세요."); return; }
+            $("fbStatusText").textContent = "상태: 연결 중...";
+            await connectFirebase(cfg, email, pw);
+          } catch (err) {
+            $("fbStatusText").textContent = "상태: 연결 실패 (" + err.message + ")";
+            alert("Firebase 연결 실패: " + err.message);
+          }
+        });
+
+        $("fbSyncNowBtn").addEventListener("click", async () => {
+          if (!fbClient || !fbClient.user) { showToast("먼저 Firebase에 로그인하세요."); return; }
+          await pushStateToFirebase();
+          const allStrokes = await idbGetAllEntries(STORE_STROKES);
+          for (const [k, v] of Object.entries(allStrokes)) {
+            const [pid, ak] = k.split("::");
+            await pushStrokeToFirebase(pid, ak || "initial", v);
+          }
+          showToast("🔥 Firebase 전체 동기화 완료!");
+        });
+
+        $("fbCopyRulesBtn").addEventListener("click", async () => {
+          const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n  }\n}`;
+          await navigator.clipboard.writeText(rules).catch(() => {});
+          showToast("Firestore 보안 규칙을 복사했어요!");
+        });
+
+        $("fbDisconnectBtn").addEventListener("click", async () => {
+          fbClient = null;
+          state.firebase = { config: null, email: "" };
+          await saveState();
+          renderAdmin();
+          showToast("Firebase 연동을 해제했어요.");
+        });
+      }
+
+      /* ===========================================================
+         19. Bootstrap
+         =========================================================== */
+      async function boot() {
+        populateSubjectSelects();
+        initCanvasEvents();
+        bindEvents();
+        try {
+          const saved = await idbGet(STORE_STATE, "main");
+          if (saved && saved.settings) {
+            state = Object.assign(createInitialState(), saved);
+            state.settings = Object.assign(createInitialState().settings, saved.settings);
+          } else {
+            await idbSet(STORE_STATE, "main", state);
+          }
+        } catch (err) {
+          console.error("IndexedDB load fallback:", err);
+        }
+        selectedDateKey = getStudyDateKey(state.settings.cutoff);
+        renderEntryScreen();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
