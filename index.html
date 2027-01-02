@@ -1724,7 +1724,7 @@
       border-left: 1px solid #1f1e1a;
     }
 
-    .mode-icon-btn:hover {
+    .mode-icon-btn:hover:not(.active):not(.just-toggled-off) {
       background: rgba(56, 111, 164, 0.12);
       color: #183a5d;
     }
@@ -2198,7 +2198,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.19_20270102_2210_토글하단점제거</div>
+    <div class="version-footer" id="versionFooter">v1.4.20_20270102_2213_토글해제호버배경제거</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2731,7 +2731,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.19_20270102_2210_토글하단점제거";
+      const APP_VERSION = "v1.4.20_20270102_2213_토글해제호버배경제거";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -5253,10 +5253,16 @@
         function applyInputPanes() {
           const drawBtn = $("toggleDrawBtn");
           const typeBtn = $("toggleTypeBtn");
+          const wasDrawOn = drawBtn.classList.contains("active");
+          const wasTypeOn = typeBtn.classList.contains("active");
           drawBtn.classList.toggle("active", showDrawPane);
+          drawBtn.classList.toggle("just-toggled-off", !showDrawPane && wasDrawOn);
           drawBtn.setAttribute("aria-pressed", String(showDrawPane));
           typeBtn.classList.toggle("active", showTypePane);
+          typeBtn.classList.toggle("just-toggled-off", !showTypePane && wasTypeOn);
           typeBtn.setAttribute("aria-pressed", String(showTypePane));
+          if (showDrawPane) drawBtn.classList.remove("just-toggled-off");
+          if (showTypePane) typeBtn.classList.remove("just-toggled-off");
           $("drawWorkspace").classList.toggle("hidden", !showDrawPane);
           $("typeWorkspace").classList.toggle("hidden", !showTypePane);
           $("typeWorkspace").style.marginTop = !showDrawPane ? "0" : "";
@@ -5264,6 +5270,9 @@
           $("typingAnswerInput").style.minHeight = (!showDrawPane && showTypePane) ? "360px" : "120px";
           if (showDrawPane) setTimeout(resizeCanvas, 20);
         }
+        [$("toggleDrawBtn"), $("toggleTypeBtn")].forEach((btn) => {
+          btn.addEventListener("pointerleave", () => btn.classList.remove("just-toggled-off"));
+        });
         $("toggleDrawBtn").addEventListener("click", () => {
           if (showDrawPane && !showTypePane) {
             showDrawPane = false;
