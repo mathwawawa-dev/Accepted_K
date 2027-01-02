@@ -2,6 +2,7 @@
 
 | 버전 | 주요 변경 내역 |
 |------|--------------|
+| v1.4.4_20270102_2048_대문배지투명_버튼색이동 | 대문 상단 `.entry-badge` 배경을 투명화하고 기존 배지색(`var(--yellow-soft)`, `#6b4e00`)을 `#entryStartBtn` 시작 버튼에 적용 |
 | v1.4.3_20270102_2044_쉬머_헤더통합_포커스힌트 | 대문 `#entryStartBtn`에 `Quiz Battle K` 방식 Shimmer(`.btn-shimmer-soft`) 적용, 문제 풀이 화면의 `← 목록으로`/`이전 문제`/`다음 문제`/`미풀이`/`☆`를 상단 `.topbar`로 통합(`body.in-study`, 헤더 숨김 시 일괄 숨김), `#typingAnswerInput:focus::placeholder` 투명화 |
 | v1.4.2_20270102_2041_대문박스투명 | 대문 `.entry-card` 테두리·배경 투명화 및 그림자(`box-shadow`) 제거 |
 | v1.4.1_20270102_2040_대문각진모서리_지우개커서 | 대문 `.entry-card` 모서리를 `32px` → `10px`(검정 테두리 `1.5px`)로 통일, `줄있음`/`줄없음` → `줄 있음`/`줄 없음` 띄어쓰기 적용, 지우개 활성화 시 실제 지워지는 크기(`Math.max(14, penSize * 4.2)px`)를 마우스 포인터에 원형 가이드(`#eraserCursorRing`)로 실시간 표시 |

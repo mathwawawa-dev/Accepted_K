@@ -157,11 +157,21 @@
       gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--yellow-soft);
+      background: transparent;
       color: #6b4e00;
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 14px;
+    }
+
+    #entryStartBtn {
+      background: var(--yellow-soft);
+      color: #6b4e00;
+      border: 1.5px solid #1f1e1a;
+    }
+
+    #entryStartBtn:hover:not(:disabled) {
+      background: #ffe88f;
     }
 
     .entry-mascot-wrap {
@@ -2067,7 +2077,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.3_20270102_2044_쉬머_헤더통합_포커스힌트</div>
+    <div class="version-footer" id="versionFooter">v1.4.4_20270102_2048_대문배지투명_버튼색이동</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2589,7 +2599,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.3_20270102_2044_쉬머_헤더통합_포커스힌트";
+      const APP_VERSION = "v1.4.4_20270102_2048_대문배지투명_버튼색이동";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
