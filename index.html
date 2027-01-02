@@ -409,8 +409,8 @@
       gap: 0;
       flex-shrink: 0;
       margin: 0 auto;
-      border-left: 1px solid rgba(31, 30, 26, 0.09);
-      border-right: 1px solid rgba(31, 30, 26, 0.09);
+      border-left: 1.5px solid var(--border);
+      border-right: 1.5px solid var(--border);
     }
     body.in-study .topbar-study-center {
       display: flex;
@@ -446,13 +446,13 @@
       font-weight: 700;
       color: #1f1e1a;
       white-space: nowrap;
-      border-left: 1px solid rgba(31, 30, 26, 0.09);
+      border-left: 1.5px solid var(--border);
     }
     .topbar-fav-btn {
       width: 44px;
       height: 46px;
       border-radius: 0;
-      border-left: 1px solid rgba(31, 30, 26, 0.09);
+      border-left: 1.5px solid var(--border);
       display: inline-grid;
       place-items: center;
       line-height: 0;
@@ -516,7 +516,7 @@
       height: calc(46px + var(--safe-top));
       padding: var(--safe-top) 0 0;
       background: #ffffff;
-      border-bottom: 1px solid rgba(31, 30, 26, 0.09);
+      border-bottom: 1.5px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -648,9 +648,9 @@
     }
 
     .topbar-sep {
-      width: 1px;
+      width: 1.5px;
       height: 14px;
-      background: rgba(31, 30, 26, 0.11);
+      background: var(--border);
       flex-shrink: 0;
     }
 
@@ -689,7 +689,7 @@
       width: 48px;
       height: 46px;
       border-radius: 0;
-      border-left: 1px solid rgba(31, 30, 26, 0.09);
+      border-left: 1.5px solid var(--border);
       display: inline-grid;
       place-items: center;
       background: transparent;
@@ -722,8 +722,8 @@
       background: rgba(255, 255, 255, 0.96);
       border-top: none;
       border-right: none;
-      border-left: 1px solid rgba(31, 30, 26, 0.1);
-      border-bottom: 1px solid rgba(31, 30, 26, 0.1);
+      border-left: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
       color: var(--text-muted);
       transition: background 0.1s ease, color 0.1s ease;
     }
@@ -2075,7 +2075,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.7_20270102_2109_목록으로제거_즐겨찾기이동</div>
+    <div class="version-footer" id="versionFooter">v1.4.8_20270102_2110_헤더구분선선명화</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2597,7 +2597,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.7_20270102_2109_목록으로제거_즐겨찾기이동";
+      const APP_VERSION = "v1.4.8_20270102_2110_헤더구분선선명화";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
