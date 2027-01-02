@@ -405,10 +405,13 @@
     .topbar-study-center {
       display: none;
       align-items: center;
-      height: 100%;
+      height: calc(100% - var(--safe-top));
       gap: 0;
       flex-shrink: 0;
-      margin: 0 auto;
+      position: absolute;
+      left: 50%;
+      top: var(--safe-top);
+      transform: translateX(-50%);
       border-left: 1.5px solid var(--border);
       border-right: 1.5px solid var(--border);
     }
@@ -419,14 +422,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 46px;
-      padding: 0 11px;
-      font-size: 12.5px;
+      height: 100%;
+      padding: 0 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
       border-radius: 0;
       transition: background 0.1s ease, color 0.1s ease;
+    }
+    .topbar-study-btn + .topbar-study-btn {
+      border-left: 1.5px solid var(--border);
     }
     .topbar-study-btn:hover:not(:disabled) {
       background: rgba(56, 111, 164, 0.12);
@@ -492,14 +498,6 @@
     .icon-btn.active {
       background: #fff2a6;
       border-color: #1f1e1a;
-    }
-
-    #studyStatusPill {
-      background: transparent !important;
-      border-color: transparent !important;
-      color: #1f1e1a !important;
-      padding: 0 4px;
-      font-weight: 700;
     }
 
     /* ---------- Main App Shell ---------- */
@@ -1159,10 +1157,36 @@
       overflow: hidden;
     }
 
-    #studyFavBtn {
+    .study-corner-actions {
       position: absolute;
       top: 0;
       right: 0;
+      display: flex;
+      align-items: stretch;
+      z-index: 2;
+    }
+
+    #studyStatusPill {
+      width: 40px;
+      height: 40px;
+      display: inline-grid;
+      place-items: center;
+      line-height: 0;
+      padding: 0;
+      border-left: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
+      border-radius: 0 0 0 6px;
+      background: #ffffff;
+      color: #1f1e1a;
+    }
+    #studyStatusPill.O { background: var(--mint-soft); color: #165f3e; }
+    #studyStatusPill.T { background: var(--amber-soft); color: #8c4d03; }
+    #studyStatusPill.X { background: var(--rose-soft); color: #96263a; }
+    #studyStatusPill.Q { background: #e8f1fa; color: #183a5d; }
+    #studyStatusPill svg { width: 18px; height: 18px; display: block; }
+
+    #studyFavBtn {
+      position: static;
       width: 40px;
       height: 40px;
       border: none;
@@ -1170,11 +1194,14 @@
       border-bottom: 1.5px solid var(--border);
       border-radius: 0 0 0 6px;
       margin: 0;
-      z-index: 2;
+    }
+
+    .study-corner-actions.has-grade #studyFavBtn {
+      border-radius: 0;
     }
 
     #studyMeta {
-      padding-right: 32px;
+      padding-right: 78px;
     }
 
     .prob-meta {
@@ -2095,7 +2122,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.11_20270102_2116_즐겨찾기툴팁토스트</div>
+    <div class="version-footer" id="versionFooter">v1.4.12_20270102_2119_중앙고정_채점기호이동</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2125,7 +2152,6 @@
       <div class="topbar-study-center" id="studyHeaderCenter">
         <button class="topbar-study-btn" id="prevProblemBtn">이전 문제</button>
         <button class="topbar-study-btn" id="nextProblemBtn">다음 문제</button>
-        <span class="topbar-study-status" id="studyStatusPill">미풀이</span>
       </div>
 
       <div class="topbar-right">
@@ -2191,7 +2217,10 @@
         <div class="study-grid">
           <!-- Left: Question & Answer Reveal -->
           <div class="study-panel">
-            <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 추가" aria-label="즐겨찾기 추가"></button>
+            <div class="study-corner-actions" id="studyCornerActions">
+              <span id="studyStatusPill" class="hidden" aria-label="채점 결과"></span>
+              <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 추가" aria-label="즐겨찾기 추가"></button>
+            </div>
             <div class="prob-meta" id="studyMeta"></div>
             <h2 class="prob-title-main" id="studyTitle"></h2>
             <div class="rich-content" id="studyBody"></div>
@@ -2219,8 +2248,8 @@
             <div class="mode-switch">
               <div class="seg-group" id="inputModeGroup">
                 <button class="seg-btn active" data-mode="both">필기 + 타이핑</button>
-                <button class="seg-btn" data-mode="draw">필기 크게</button>
-                <button class="seg-btn" data-mode="type">타이핑 크게</button>
+                <button class="seg-btn" data-mode="draw">필기</button>
+                <button class="seg-btn" data-mode="type">타이핑</button>
               </div>
               <div class="history-trail" id="studyHistoryTrail" style="margin-bottom:0;"></div>
             </div>
@@ -2615,7 +2644,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.11_20270102_2116_즐겨찾기툴팁토스트";
+      const APP_VERSION = "v1.4.12_20270102_2119_중앙고정_채점기호이동";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3884,12 +3913,19 @@
         const favLabel = rec.favorite ? "즐겨찾기 해제" : "즐겨찾기 추가";
         $("studyFavBtn").title = favLabel;
         $("studyFavBtn").setAttribute("aria-label", favLabel);
-        const statusText = rec.grade === "O" ? "○ 정답"
-          : rec.grade === "T" ? "△ 세모"
-          : rec.grade === "X" ? "× 복습"
-          : rec.grade === "Q" ? "? 모름"
-          : rec.submitted ? "제출됨" : "미풀이";
-        $("studyStatusPill").textContent = statusText;
+        const statusEl = $("studyStatusPill");
+        const cornerEl = $("studyCornerActions");
+        const g = rec.grade || "";
+        if (g === "O" || g === "T" || g === "X" || g === "Q") {
+          statusEl.innerHTML = gradeSvg(g);
+          statusEl.className = g;
+          statusEl.classList.remove("hidden");
+          if (cornerEl) cornerEl.classList.add("has-grade");
+        } else {
+          statusEl.innerHTML = "";
+          statusEl.className = "hidden";
+          if (cornerEl) cornerEl.classList.remove("has-grade");
+        }
 
         // Reveal area
         $("answerRevealBox").classList.toggle("hidden", !rec.revealed);
@@ -5069,7 +5105,7 @@
           rec.favorite = !rec.favorite;
           await saveState();
           renderStudyProblem();
-          showToast(rec.favorite ? "★ 즐겨찾기에 추가했어요!" : "★ 즐겨찾기에서 해제했어요!");
+          showToast(rec.favorite ? "★ 즐겨찾기 추가!" : "★ 즐겨찾기 해제!");
         });
 
         $("toggleHintBtn").addEventListener("click", () => {
