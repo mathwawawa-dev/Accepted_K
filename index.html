@@ -361,6 +361,106 @@
       border-radius: 6px;
     }
 
+    /* Quiz Battle K soft shimmer */
+    @keyframes softShimmer {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      45%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+
+    .btn-shimmer-soft {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shimmer-soft::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: softShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-shimmer-soft::after { animation: none; display: none; }
+    }
+
+    /* Study controls integrated inside topbar */
+    .topbar-study-left,
+    .topbar-study-right {
+      display: none;
+      align-items: center;
+      height: 100%;
+      gap: 0;
+      flex-shrink: 0;
+    }
+    body.in-study .topbar-study-left,
+    body.in-study .topbar-study-right {
+      display: flex;
+    }
+    body.in-study .nav-tabs,
+    body.in-study .stat-pills {
+      display: none;
+    }
+    .topbar-study-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      border-radius: 0;
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+    .topbar-study-btn:hover:not(:disabled) {
+      background: rgba(56, 111, 164, 0.12);
+      color: #183a5d;
+    }
+    .topbar-study-btn:active:not(:disabled) {
+      background: rgba(56, 111, 164, 0.34);
+      color: #183a5d;
+    }
+    .topbar-study-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+    .topbar-study-status {
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f1e1a;
+      white-space: nowrap;
+    }
+    .topbar-fav-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 0;
+      border-left: 1px solid rgba(31, 30, 26, 0.09);
+      display: inline-grid;
+      place-items: center;
+      line-height: 0;
+      padding: 0;
+      background: transparent;
+      color: #1f1e1a;
+      transition: background 0.1s ease;
+    }
+    .topbar-fav-btn:hover { background: rgba(56, 111, 164, 0.12); }
+    .topbar-fav-btn.active { background: #fff2a6; }
+    .topbar-fav-btn svg { width: 19px; height: 19px; display: block; }
+
+    #typingAnswerInput:focus::placeholder {
+      color: transparent;
+    }
+
     .icon-btn {
       width: 40px;
       height: 40px;
@@ -1960,14 +2060,14 @@
         <div class="pin-error" id="pinError"></div>
       </div>
 
-      <button id="entryStartBtn" class="btn btn-primary btn-lg">
+      <button id="entryStartBtn" class="btn btn-primary btn-lg btn-shimmer-soft">
         미니언즈 찾으러 가기 →
       </button>
       <div class="entry-note" id="entryNote">
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.2_20270102_2041_대문박스투명</div>
+    <div class="version-footer" id="versionFooter">v1.4.3_20270102_2044_쉬머_헤더통합_포커스힌트</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1992,9 +2092,18 @@
             관리
           </button>
         </nav>
+        <div class="topbar-study-left" id="studyHeaderLeft">
+          <button class="topbar-study-btn" id="backFromStudyBtn">← 목록으로</button>
+          <button class="topbar-study-btn" id="prevProblemBtn">이전 문제</button>
+          <button class="topbar-study-btn" id="nextProblemBtn">다음 문제</button>
+        </div>
       </div>
 
       <div class="topbar-right">
+        <div class="topbar-study-right" id="studyHeaderRight">
+          <span class="topbar-study-status" id="studyStatusPill">미풀이</span>
+          <button class="topbar-fav-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기"></button>
+        </div>
         <div class="stat-pills">
           <span class="stat-item hidden" id="pillDDay">D-Day <b>-</b></span>
           <span class="topbar-sep hidden" id="pillDDaySep" style="height:12px;"></span>
@@ -2054,18 +2163,6 @@
 
       <!-- View: Study -->
       <section id="viewStudy" class="hidden">
-        <div class="study-header">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-soft btn-sm" id="backFromStudyBtn">← 목록으로</button>
-            <button class="btn btn-soft btn-sm" id="prevProblemBtn">이전 문제</button>
-            <button class="btn btn-soft btn-sm" id="nextProblemBtn">다음 문제</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="pill" id="studyStatusPill">미풀이</span>
-            <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기">☆</button>
-          </div>
-        </div>
-
         <div class="study-grid">
           <!-- Left: Question & Answer Reveal -->
           <div class="study-panel">
@@ -2492,7 +2589,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.2_20270102_2041_대문박스투명";
+      const APP_VERSION = "v1.4.3_20270102_2044_쉬머_헤더통합_포커스힌트";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3459,6 +3556,7 @@
 
       function switchView(view) {
         currentView = view;
+        document.body.classList.toggle("in-study", view === "study");
         ["Home", "Study", "Review", "Collection", "Admin"].forEach((v) => {
           $("view" + v).classList.toggle("hidden", v.toLowerCase() !== view);
         });
@@ -3758,7 +3856,12 @@
           ? `<svg viewBox="0 0 24 24" fill="#f4b718" stroke="#1f1e1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
           : `<svg viewBox="0 0 24 24" fill="none" stroke="#1f1e1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
         $("studyFavBtn").classList.toggle("active", rec.favorite);
-        $("studyStatusPill").outerHTML = getGradeBadgeHtml(rec).replace('class="pill', 'id="studyStatusPill" class="pill');
+        const statusText = rec.grade === "O" ? "○ 정답"
+          : rec.grade === "T" ? "△ 세모"
+          : rec.grade === "X" ? "× 복습"
+          : rec.grade === "Q" ? "? 모름"
+          : rec.submitted ? "제출됨" : "미풀이";
+        $("studyStatusPill").textContent = statusText;
 
         // Reveal area
         $("answerRevealBox").classList.toggle("hidden", !rec.revealed);
