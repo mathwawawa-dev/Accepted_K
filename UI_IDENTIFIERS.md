@@ -29,7 +29,9 @@
 | toggleHintBtn | 힌트 보기/숨기기 버튼 | 버튼 | index.html |
 | answerRevealBox | 모범 답안·해설·채점 체크리스트 영역 | 패널 | index.html |
 | studyRubricList | 서술형 부분점수 셀프 체크리스트 | 체크박스 목록 | index.html |
-| inputModeGroup | 필기+타이핑/필기 크게/타이핑 크게 전환 탭 | 탭 그룹 | index.html |
+| inputModeGroup | 1행 우측 2버튼 개별 ON/OFF 입력 토글 박스(기본 둘 다 ON) | 버튼 그룹 | index.html |
+| toggleDrawBtn | 필기 영역 표시/숨김 SVG 토글 버튼(기본 ON) | 버튼 | index.html |
+| toggleTypeBtn | 타이핑 영역 표시/숨김 SVG 토글 버튼(기본 ON) | 버튼 | index.html |
 | studyHistoryTrail | 다회독 채점 변화 트레일(`최초 × → 1차 △`) | 표시 요소 | index.html |
 | attemptTabGroup | 다회독 동적 탭 바(`최초`, `1차`~`4차`, `+ 다시 풀기`) | 탭 그룹 | index.html |
 | handwritingCanvas | 애플펜슬 벡터 필기 캔버스 | 캔버스 | index.html |
