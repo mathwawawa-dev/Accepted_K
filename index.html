@@ -2122,7 +2122,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.16_20270102_2148_형광펜레이어통합</div>
+    <div class="version-footer" id="versionFooter">v1.4.17_20270102_2156_코드모드제거_모두지움문구</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2307,7 +2307,6 @@
             <div class="typing-wrap" id="typeWorkspace">
               <div class="typing-head">
                 <span id="typingLabel">⌨️ 최종 답안 / 서술형 메모</span>
-                <button class="tool-chip" id="codeModeToggleBtn">코드 입력 모드</button>
               </div>
               <textarea id="typingAnswerInput" class="answer-textarea" placeholder="애플펜슬로 풀고 여기에 최종 답안을 적거나, 바로 타이핑으로 작성해도 좋아요."></textarea>
             </div>
@@ -2647,7 +2646,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.16_20270102_2148_형광펜레이어통합";
+      const APP_VERSION = "v1.4.17_20270102_2156_코드모드제거_모두지움문구";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -4028,7 +4027,6 @@
         const ta = $("typingAnswerInput");
         ta.value = curAtt.text || "";
         ta.classList.toggle("code-mode", !!rec.codeMode);
-        $("codeModeToggleBtn").classList.toggle("active", !!rec.codeMode);
         const locked = isDrawingLocked();
         ta.readOnly = locked;
         $("typingLabel").textContent = curAtt.key === "initial"
@@ -5227,17 +5225,10 @@
           redrawCanvas();
           updateUndoRedoButtons();
           await saveStrokesFor(activeProblemId, activeAttemptTab, []);
-          showToast("전체 지웠어요 (되돌리기로 복구 가능)");
+          showToast("모두 지웠어요 (되돌리기로 복구 가능)");
         });
 
         // Typing input & Tab support for code mode
-        $("codeModeToggleBtn").addEventListener("click", async () => {
-          const rec = getRecord(activeProblemId);
-          rec.codeMode = !rec.codeMode;
-          $("typingAnswerInput").classList.toggle("code-mode", rec.codeMode);
-          $("codeModeToggleBtn").classList.toggle("active", rec.codeMode);
-          await saveState();
-        });
         $("typingAnswerInput").addEventListener("keydown", (e) => {
           if (e.key === "Tab" && $("typingAnswerInput").classList.contains("code-mode")) {
             e.preventDefault();

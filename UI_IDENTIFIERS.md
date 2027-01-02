@@ -40,7 +40,6 @@
 | redoStrokeBtn | 필기 다시 실행 SVG 아이콘 버튼(`참고1.ahk` 좌우대칭) | 버튼 | index.html |
 | clearCanvasBtn | 캔버스 전체 지우기 휴지통 SVG 아이콘 버튼(즉시 실행·Undo 복구) | 버튼 | index.html |
 | typingAnswerInput | 타이핑 및 코드 입력 답안창 | 텍스트박스 | index.html |
-| codeModeToggleBtn | 고정폭 코드 입력 모드 토글 버튼 | 버튼 | index.html |
 | submitAnswerBtn | 답안 제출 버튼 | 버튼 | index.html |
 | editAnswerBtn | 답안 수정 버튼 | 버튼 | index.html |
 | deleteAttemptBtn | 현재 복습 회차(1차~4차) 기록 전체 삭제 버튼 | 버튼 | index.html |
