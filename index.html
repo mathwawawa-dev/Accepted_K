@@ -1748,16 +1748,24 @@
     .attempt-tab {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 0 12px;
+      justify-content: center;
+      padding: 0 11px;
       border-radius: 0;
       font-size: 12.5px;
       font-weight: 700;
+      line-height: 1;
       color: var(--text-muted);
       border-right: 1px solid #1f1e1a;
       white-space: nowrap;
       flex-shrink: 0;
       transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    .attempt-tab-inner {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      line-height: 1;
     }
 
     .attempt-tab:hover {
@@ -1770,7 +1778,7 @@
       color: #183a5d;
     }
 
-    .attempt-tab .meta-date { font-size: 10.5px; font-weight: 600; opacity: 0.72; }
+    .attempt-tab .meta-date { font-size: 10.5px; font-weight: 600; line-height: 1; opacity: 0.72; }
 
     .add-attempt-btn {
       display: inline-flex;
@@ -2181,7 +2189,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.21_20270102_2219_1차시작_이모지제거_회차기호제거</div>
+    <div class="version-footer" id="versionFooter">v1.4.22_20270102_2222_회차날짜항상표시_베이스라인정렬</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2714,7 +2722,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.21_20270102_2219_1차시작_이모지제거_회차기호제거";
+      const APP_VERSION = "v1.4.22_20270102_2222_회차날짜항상표시_베이스라인정렬";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -4041,14 +4049,10 @@
         attemptBar.innerHTML = "";
         const tabsScroll = document.createElement("div");
         tabsScroll.className = "attempt-tabs-scroll";
-        const compactTabs = attempts.length >= 4;
         attempts.forEach((a) => {
           const btn = document.createElement("button");
           btn.className = `attempt-tab ${a.key === activeAttemptTab ? "active" : ""}`;
-          btn.innerHTML = `
-            <span>${escapeHtml(a.label)}</span>
-            ${compactTabs ? "" : `<span class="meta-date">${escapeHtml((a.date || "").slice(5))}</span>`}
-          `;
+          btn.innerHTML = `<span class="attempt-tab-inner"><span>${escapeHtml(a.label)}</span><span class="meta-date">${escapeHtml((a.date || "").slice(5))}</span></span>`;
           btn.addEventListener("click", () => {
             activeAttemptTab = a.key;
             canvasEditable = !a.submitted;
