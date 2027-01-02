@@ -2122,7 +2122,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.13_20270102_2124_화살표_Hint우측_트레일제거</div>
+    <div class="version-footer" id="versionFooter">v1.4.14_20270102_2132_펜전용설정으로이동</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2270,7 +2270,6 @@
                   </svg>
                 </button>
                 <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:120px;" title="펜 굵기" />
-                <button class="tool-chip active" id="penOnlyBtn" title="켜면 애플펜슬만 그려져 손바닥이 닿아도 안 번집니다">펜 전용</button>
                 <div class="canvas-toolbar-right">
                   <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄 있음/줄 없음)">줄 있음</button>
                   <button class="tool-chip icon-only" id="undoStrokeBtn" title="되돌리기" aria-label="되돌리기" disabled>
@@ -2534,6 +2533,9 @@
               <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
                 <input type="checkbox" id="settingAutoShield" /> 전날 문제에 보호권 자동 제안
               </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="settingPenOnly" checked /> 펜 전용 (손바닥 터치 방지)
+              </label>
             </div>
             <button class="btn btn-primary" id="saveSettingsBtn">설정 저장</button>
           </div>
@@ -2645,7 +2647,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.13_20270102_2124_화살표_Hint우측_트레일제거";
+      const APP_VERSION = "v1.4.14_20270102_2132_펜전용설정으로이동";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3127,6 +3129,7 @@
             latePolicy: "none",
             sound: true,
             autoShieldOffer: false,
+            penOnly: true,
             pinHash: "",
             bgTheme: "white"
           },
@@ -4678,6 +4681,7 @@
         $("settingLatePolicy").value = state.settings.latePolicy || "none";
         $("settingSound").checked = !!state.settings.sound;
         $("settingAutoShield").checked = !!state.settings.autoShieldOffer;
+        $("settingPenOnly").checked = state.settings.penOnly !== false;
         renderBgThemePicker();
         $("lastBackupInfo").textContent = state.lastBackupAt
           ? `마지막 백업: ${state.lastBackupAt} · 문제 ${state.problems.length}개 보관 중`
@@ -5130,11 +5134,6 @@
           penSize = Number(e.target.value);
           if (isEraser) updateEraserCursor();
         });
-        $("penOnlyBtn").addEventListener("click", () => {
-          penOnly = !penOnly;
-          $("penOnlyBtn").classList.toggle("active", penOnly);
-          showToast(penOnly ? "애플펜슬 전용 모드 ON (손바닥 터치 방지)" : "손가락/마우스 그리기 허용됨");
-        });
         $("paperStyleBtn").addEventListener("click", () => {
           paperStyleIdx = (paperStyleIdx + 1) % PAPER_CLASSES.length;
           const st = $("canvasStage");
@@ -5463,6 +5462,13 @@
           await saveState();
         });
 
+        $("settingPenOnly").addEventListener("change", async (e) => {
+          state.settings.penOnly = e.target.checked;
+          penOnly = e.target.checked;
+          await saveState();
+          showToast(penOnly ? "애플펜슬 전용 모드 ON (손바닥 터치 방지)" : "손가락/마우스 그리기 허용됨");
+        });
+
         $("saveSettingsBtn").addEventListener("click", async () => {
           state.settings.dDay = $("settingDDay").value;
           state.settings.showDDay = $("settingShowDDay").checked;
@@ -5470,6 +5476,8 @@
           state.settings.latePolicy = $("settingLatePolicy").value;
           state.settings.sound = $("settingSound").checked;
           state.settings.autoShieldOffer = $("settingAutoShield").checked;
+          state.settings.penOnly = $("settingPenOnly").checked;
+          penOnly = state.settings.penOnly;
           await saveState();
           renderTopbar();
           showToast("⚙️ 설정을 저장했어요!");
@@ -5599,6 +5607,7 @@
         }
         await syncStaticCharactersManifest();
         applyBgTheme(state.settings.bgTheme);
+        penOnly = state.settings.penOnly !== false;
         selectedDateKey = getStudyDateKey(state.settings.cutoff);
         renderEntryScreen();
       }

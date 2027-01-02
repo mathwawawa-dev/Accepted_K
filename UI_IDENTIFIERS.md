@@ -35,7 +35,6 @@
 | handwritingCanvas | 애플펜슬 벡터 필기 캔버스 | 캔버스 | index.html |
 | toolEraserBtn | 필기 지우개 SVG 아이콘 토글 버튼 | 버튼 | index.html |
 | penSizeRange | 필기 펜 굵기 슬라이더 | 입력창 | index.html |
-| penOnlyBtn | 애플펜슬 전용(팜 리젝션) 토글 버튼 | 버튼 | index.html |
 | paperStyleBtn | 캔버스 배경(줄노트/백지) 전환 버튼 | 버튼 | index.html |
 | undoStrokeBtn | 필기 되돌리기 SVG 아이콘 버튼(`참고1.ahk` 기준) | 버튼 | index.html |
 | redoStrokeBtn | 필기 다시 실행 SVG 아이콘 버튼(`참고1.ahk` 좌우대칭) | 버튼 | index.html |
@@ -59,6 +58,7 @@
 | viewAdmin | 문제 등록·캐릭터 추가·백업·설정 화면 | 레이아웃 | index.html |
 | bgThemePicker | 배경색 프리셋(흰색 기본/기존 바나나·데님 등) 선택 버튼 그룹 | 버튼 그룹 | index.html |
 | settingShowDDay | 상단 D-Day 표시 ON/OFF 체크박스(기본 OFF) | 체크박스 | index.html |
+| settingPenOnly | 애플펜슬 전용 모드(손바닥 터치 방지) ON/OFF 체크박스(기본 ON) | 체크박스 | index.html |
 | problemsJsonInput | 문제 JSON 붙여넣기 입력창 | 텍스트박스 | index.html |
 | copyAiPromptBtn | AI 문제 생성 프롬프트 복사 버튼 | 버튼 | index.html |
 | addCustomCharBtn | AI 캐릭터 이미지(WebP 압축) 추가 버튼 | 버튼 | index.html |
