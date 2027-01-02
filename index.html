@@ -2122,7 +2122,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.12_20270102_2119_중앙고정_채점기호이동</div>
+    <div class="version-footer" id="versionFooter">v1.4.13_20270102_2124_화살표_Hint우측_트레일제거</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2150,8 +2150,8 @@
       </div>
 
       <div class="topbar-study-center" id="studyHeaderCenter">
-        <button class="topbar-study-btn" id="prevProblemBtn">이전 문제</button>
-        <button class="topbar-study-btn" id="nextProblemBtn">다음 문제</button>
+        <button class="topbar-study-btn" id="prevProblemBtn">← 이전 문제</button>
+        <button class="topbar-study-btn" id="nextProblemBtn">다음 문제 →</button>
       </div>
 
       <div class="topbar-right">
@@ -2224,8 +2224,10 @@
             <div class="prob-meta" id="studyMeta"></div>
             <h2 class="prob-title-main" id="studyTitle"></h2>
             <div class="rich-content" id="studyBody"></div>
-            <div id="studyHintWrap" class="hidden">
-              <button class="btn btn-soft btn-sm" id="toggleHintBtn" style="margin-top:8px;">💡 힌트 보기</button>
+            <div id="studyHintWrap" class="hidden" style="margin-top:10px;">
+              <div style="display:flex;justify-content:flex-end;">
+                <button class="btn btn-soft btn-sm" id="toggleHintBtn">Hint</button>
+              </div>
               <div class="hint-box hidden" id="studyHintBox"></div>
             </div>
 
@@ -2251,7 +2253,6 @@
                 <button class="seg-btn" data-mode="draw">필기</button>
                 <button class="seg-btn" data-mode="type">타이핑</button>
               </div>
-              <div class="history-trail" id="studyHistoryTrail" style="margin-bottom:0;"></div>
             </div>
             <div class="attempt-bar" id="attemptTabGroup"></div>
 
@@ -2644,7 +2645,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.12_20270102_2119_중앙고정_채점기호이동";
+      const APP_VERSION = "v1.4.13_20270102_2124_화살표_Hint우측_트레일제거";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3900,7 +3901,7 @@
           $("studyHintWrap").classList.remove("hidden");
           $("studyHintBox").classList.add("hidden");
           $("studyHintBox").innerHTML = renderRichText(prob.hint);
-          $("toggleHintBtn").textContent = "💡 힌트 보기";
+          $("toggleHintBtn").textContent = "Hint";
         } else {
           $("studyHintWrap").classList.add("hidden");
         }
@@ -3965,26 +3966,6 @@
         const curAtt = getCurrentAttempt(rec, activeAttemptTab);
         activeAttemptTab = curAtt.key;
         if (!activeStrokeCache[activeAttemptTab]) activeStrokeCache[activeAttemptTab] = [];
-
-        const trail = $("studyHistoryTrail");
-        if (trail) {
-          trail.innerHTML = "";
-          if (attempts.length > 1 || curAtt.grade) {
-            attempts.forEach((a, i) => {
-              if (i > 0) {
-                const arr = document.createElement("span");
-                arr.className = "trail-arrow";
-                arr.textContent = "→";
-                trail.appendChild(arr);
-              }
-              const chip = document.createElement("span");
-              const gCls = a.grade === "O" ? "mint" : a.grade === "T" ? "amber" : a.grade === "X" ? "rose" : a.grade === "Q" ? "denim" : "";
-              chip.className = `pill ${gCls}`;
-              chip.textContent = `${a.label} ${GRADE_LABEL[a.grade || ""]}`;
-              trail.appendChild(chip);
-            });
-          }
-        }
 
         const attemptBar = $("attemptTabGroup");
         attemptBar.innerHTML = "";
@@ -5111,7 +5092,7 @@
         $("toggleHintBtn").addEventListener("click", () => {
           const box = $("studyHintBox");
           const hidden = box.classList.toggle("hidden");
-          $("toggleHintBtn").textContent = hidden ? "💡 힌트 보기" : "💡 힌트 숨기기";
+          $("toggleHintBtn").textContent = hidden ? "Hint" : "Hint 닫기";
         });
 
         // Input layout switch
