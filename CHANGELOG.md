@@ -2,6 +2,7 @@
 
 | 버전 | 주요 변경 내역 |
 |------|--------------|
+| v1.4.16_20270102_2148_형광펜레이어통합 | 형광펜을 오프스크린 레이어 통합 방식(`alpha=0.28`, `overlap=0%`, `width=16`, `color=#fde047`, `cap=round`, `multiply`)으로 변경해 여러 번 겹쳐도 동일 농도 유지 및 지우개 시간순 반영 |
 | v1.4.15_20270102_2134_형광펜단일패스개선 | 형광펜(`s.hl`) 렌더링을 단일 `beginPath`/`stroke` + `quadraticCurveTo` 곡선 보간 + `multiply` 블렌딩으로 변경해 반투명 겹침 원 현상 제거 및 단클릭 반경 보정 |
 | v1.4.14_20270102_2132_펜전용설정으로이동 | `펜 전용` 기본값 ON(`state.settings.penOnly: true`), 문제 풀이 화면의 `#penOnlyBtn` 제거 및 관리(설정) `#settingPenOnly` 체크박스로 이동 |
 | v1.4.13_20270102_2124_화살표_Hint우측_트레일제거 | 상단 중앙 `← 이전 문제` / `다음 문제 →` 화살표 추가, `#toggleHintBtn` 우측 정렬 및 `Hint`/`Hint 닫기`로 이름 변경, `#studyHistoryTrail` 제거 |

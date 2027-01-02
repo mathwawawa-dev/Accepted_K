@@ -2122,7 +2122,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.15_20270102_2134_형광펜단일패스개선</div>
+    <div class="version-footer" id="versionFooter">v1.4.16_20270102_2148_형광펜레이어통합</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2261,7 +2261,7 @@
                 <button class="color-swatch active" data-color="#222222" style="background:#222222;" title="검정 펜"></button>
                 <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" title="파랑 펜"></button>
                 <button class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="빨강 펜"></button>
-                <button class="color-swatch" data-color="#facc15" data-hl="1" style="background:#facc15;" title="형광펜"></button>
+                <button class="color-swatch" data-color="#fde047" data-hl="1" style="background:#fde047;" title="형광펜"></button>
                 <button class="tool-chip icon-only" id="toolEraserBtn" title="지우개" aria-label="지우개">
                   <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
@@ -2647,7 +2647,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.15_20270102_2134_형광펜단일패스개선";
+      const APP_VERSION = "v1.4.16_20270102_2148_형광펜레이어통합";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -2666,7 +2666,7 @@
         "AI·데이터"
       ];
 
-      const PEN_COLORS = ["#222222", "#2563eb", "#dc2626", "#facc15"];
+      const PEN_COLORS = ["#222222", "#2563eb", "#dc2626", "#fde047"];
 
       const ROOM_BGS = [
         { id: "sunny", name: "노란 햇살 방", cls: "room-bg-sunny", cost: 0 },
@@ -4103,14 +4103,46 @@
         redrawCanvas();
       }
 
+      const hlLayerCanvas = document.createElement("canvas");
+      const HL_ALPHA = 0.28;
+      const HL_WIDTH = 16;
+
       function redrawCanvas() {
         const canvas = $("handwritingCanvas");
         const ctx = canvas.getContext("2d");
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+        ctx.clearRect(0, 0, w, h);
+
         const strokes = activeStrokeCache[activeAttemptTab] || [];
-        for (const s of strokes) drawStroke(ctx, s);
-        if (drawingStroke) drawStroke(ctx, drawingStroke);
+        const all = drawingStroke ? [...strokes, drawingStroke] : strokes;
+
+        // 1) 일반 펜 획 & 지우개 (시간순)
+        let hasHighlighter = false;
+        for (const s of all) {
+          if (s.hl) { hasHighlighter = true; continue; }
+          drawStroke(ctx, s);
+        }
+
+        // 2) 형광펜 오프스크린 레이어 통합 (겹침 0% · 균일 농도 0.28 · 지우개 시간순 반영)
+        if (hasHighlighter && canvas.width > 0 && canvas.height > 0) {
+          if (hlLayerCanvas.width !== canvas.width || hlLayerCanvas.height !== canvas.height) {
+            hlLayerCanvas.width = canvas.width;
+            hlLayerCanvas.height = canvas.height;
+          }
+          const hctx = hlLayerCanvas.getContext("2d");
+          hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          hctx.clearRect(0, 0, w, h);
+          for (const s of all) {
+            if (s.hl || s.er) drawStroke(hctx, s);
+          }
+          ctx.save();
+          ctx.globalCompositeOperation = "multiply";
+          ctx.globalAlpha = HL_ALPHA;
+          ctx.drawImage(hlLayerCanvas, 0, 0, w, h);
+          ctx.restore();
+        }
       }
 
       function drawStroke(ctx, s) {
@@ -4123,10 +4155,10 @@
           ctx.strokeStyle = "rgba(0,0,0,1)";
           ctx.lineWidth = Math.max(14, s.w * 4.2);
         } else if (s.hl) {
-          ctx.globalCompositeOperation = "multiply";
-          ctx.strokeStyle = PEN_COLORS[s.c] || "#facc15";
-          ctx.globalAlpha = 0.38;
-          ctx.lineWidth = Math.max(12, s.w * 3.8);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = PEN_COLORS[s.c] || "#fde047";
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = HL_WIDTH;
         } else {
           ctx.globalCompositeOperation = "source-over";
           ctx.strokeStyle = PEN_COLORS[s.c] || "#222222";
@@ -4135,7 +4167,7 @@
         if (s.pts.length === 1) {
           const r = s.er
             ? Math.max(14, s.w * 4.2) / 2
-            : (s.hl ? Math.max(12, s.w * 3.8) / 2 : s.w * 0.6);
+            : (s.hl ? HL_WIDTH / 2 : s.w * 0.6);
           ctx.beginPath();
           ctx.arc(s.pts[0][0], s.pts[0][1], r, 0, Math.PI * 2);
           ctx.fillStyle = s.er ? "#000" : (PEN_COLORS[s.c] || "#222222");
