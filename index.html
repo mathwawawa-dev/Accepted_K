@@ -34,9 +34,9 @@
       --shadow-sm: 0 2px 8px rgba(56, 48, 22, 0.06);
       --shadow-md: 0 8px 24px rgba(56, 48, 22, 0.09);
       --shadow-lg: 0 16px 40px rgba(39, 38, 32, 0.16);
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -276,7 +276,7 @@
       justify-content: center;
       gap: 6px;
       padding: 11px 18px;
-      border-radius: 14px;
+      border-radius: 6px;
       font-weight: 700;
       font-size: 14px;
       transition: transform 0.08s, background 0.15s, box-shadow 0.15s;
@@ -353,19 +353,19 @@
     .btn-lg {
       padding: 14px 26px;
       font-size: 16px;
-      border-radius: 18px;
+      border-radius: 8px;
     }
 
     .btn-sm {
       padding: 7px 12px;
       font-size: 12.5px;
-      border-radius: 10px;
+      border-radius: 6px;
     }
 
     .icon-btn {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
+      border-radius: 6px;
       display: inline-grid;
       place-items: center;
       line-height: 0;
@@ -656,6 +656,174 @@
       flex: 1;
     }
 
+    /* ---------- Home View (H안 · H-2 모서리) ---------- */
+    .home-h-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 238px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .home-h-main-top {
+      padding-bottom: 13px;
+      border-bottom: 1.5px solid #1f1e1a;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .home-h-date {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .home-h-quote {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .home-h-cutoff {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .home-h-sec-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .home-h-list {
+      border: 1.5px solid #1f1e1a;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .home-h-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(31, 30, 26, 0.12);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    .home-h-row:last-child { border-bottom: none; }
+    .home-h-row:hover { background: #e8f1fa; }
+
+    .home-h-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid #1f1e1a;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .home-h-num svg { width: 13px; height: 13px; display: block; }
+    .home-h-num.O { background: var(--mint-soft); color: #165f3e; }
+    .home-h-num.T { background: var(--amber-soft); color: #8c4d03; }
+    .home-h-num.X { background: var(--rose-soft); color: #96263a; }
+    .home-h-num.Q { background: #e8f1fa; color: #183a5d; }
+
+    .home-h-title {
+      flex: 1;
+      font-size: 14.5px;
+      font-weight: 700;
+      min-width: 0;
+      word-break: keep-all;
+    }
+
+    .home-h-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .home-h-arrow {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .home-h-side {
+      padding: 16px;
+      border: 1.5px solid #1f1e1a;
+      border-radius: 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .home-h-room {
+      width: 100%;
+      height: 124px;
+      border-radius: 8px;
+      border: 1.5px solid #1f1e1a;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .home-h-date-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(31, 30, 26, 0.12);
+    }
+
+    .home-h-date-input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #1f1e1a;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .home-h-date-btns {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .home-h-date-btns .btn {
+      flex: 1;
+      padding: 6px 6px;
+      font-size: 12.5px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 820px) {
+      .home-h-wrap { grid-template-columns: 1fr; }
+    }
+
     /* ---------- Home View ---------- */
     .hero-grid {
       display: grid;
@@ -877,7 +1045,7 @@
     .study-panel {
       background: #fff;
       border: 1.5px solid var(--border);
-      border-radius: 22px;
+      border-radius: 10px;
       padding: 20px 22px;
       box-shadow: var(--shadow-sm);
     }
@@ -1084,7 +1252,7 @@
       display: inline-flex;
       background: #ffffff;
       padding: 0;
-      border-radius: 10px;
+      border-radius: 6px;
       border: 1.5px solid #1f1e1a;
       overflow: hidden;
     }
@@ -1121,7 +1289,7 @@
       background: #e9ecef;
       border: 1.5px solid var(--border);
       border-bottom: none;
-      border-radius: 16px 16px 0 0;
+      border-radius: 8px 8px 0 0;
     }
 
     .canvas-toolbar-right {
@@ -1207,7 +1375,7 @@
       width: 100%;
       height: 330px;
       border: 1.5px solid var(--border);
-      border-radius: 0 0 16px 16px;
+      border-radius: 0 0 8px 8px;
       overflow: hidden;
       background: #fff;
       touch-action: none;
@@ -1329,7 +1497,7 @@
       padding: 0;
       background: #ffffff;
       border: 1.5px solid #1f1e1a;
-      border-radius: 10px;
+      border-radius: 6px;
       overflow: hidden;
     }
 
@@ -1399,7 +1567,7 @@
       justify-content: center;
       gap: 4px;
       padding: 11px 18px;
-      border-radius: 14px;
+      border-radius: 6px;
       font-size: 14px;
       font-weight: 700;
       color: var(--rose);
@@ -1422,7 +1590,7 @@
 
     .grade-btn {
       padding: 11px 6px;
-      border-radius: 12px;
+      border-radius: 8px;
       border: 1.5px solid #1f1e1a;
       background: #ffffff;
       color: #1f1e1a;
@@ -1782,7 +1950,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.3.27_20270102_0230_슬라이더확장_채점상시허용</div>
+    <div class="version-footer" id="versionFooter">v1.4.0_20270102_2031_홈H2레이아웃_모서리정리</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -1825,43 +1993,45 @@
     </header>
 
     <main class="container">
-      <!-- View: Home -->
+      <!-- View: Home (H안 · H-2 모서리) -->
       <section id="viewHome">
-        <div class="hero-grid">
-          <div class="card hero-card">
-            <div>
-              <h2 class="hero-greeting" id="homeGreeting">오늘도 가볍게 시작해볼까요?</h2>
-              <p class="hero-quote" id="homeQuote">완벽하지 않아도 괜찮아요. 오늘 만난 친구 하나면 충분해요!</p>
-            </div>
-            <div class="xp-wrap">
-              <div class="xp-top">
-                <span id="xpLabel">성장 경험치 0 / 100 XP</span>
-                <span id="homeTitleBadge" style="color:#614700;font-weight:800;">Lv.1 새싹 미니언</span>
+        <div class="home-h-wrap">
+          <div>
+            <div class="home-h-main-top">
+              <div>
+                <h2 class="home-h-date" id="homeGreeting">2027.01.02.(토)</h2>
+                <p class="home-h-quote" id="homeQuote">완벽하지 않아도 괜찮아요.</p>
               </div>
+              <span class="home-h-cutoff" id="studyDateCutoffPill">새벽 04:00 마감 (KST)</span>
+            </div>
+
+            <h3 class="home-h-sec-title">오늘의 퀴즈</h3>
+            <div class="home-h-list" id="homeProblemGrid"></div>
+
+            <div class="backup-banner" id="backupBanner">
+              <span id="backupBannerText">💾 기록을 구글 드라이브에 안전하게 보관하려면 JSON 백업을 내려받아 두세요.</span>
+              <button class="btn btn-denim btn-sm" id="quickBackupBtn">지금 JSON 백업</button>
+            </div>
+          </div>
+
+          <aside class="home-h-side">
+            <div class="home-h-room room-bg-sunny" id="homeRoomPreview" title="미니언즈 방 꾸미기">
+              <div id="homeRoomPartner" style="width:108px;height:108px;display:flex;align-items:flex-end;justify-content:center;"></div>
+            </div>
+            <div style="width:100%;">
+              <div id="homeTitleBadge" style="font-size:13.5px;font-weight:800;margin-bottom:3px;color:#1f1e1a;">Lv.1 새싹 미니언</div>
+              <div id="xpLabel" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">0 / 100 XP</div>
               <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%;"></div></div>
             </div>
-          </div>
-
-          <div class="mini-room-preview room-bg-sunny" id="homeRoomPreview" title="미니언즈 방 꾸미기">
-            <div id="homeRoomPartner" style="width:130px;height:130px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.18));"></div>
-          </div>
-        </div>
-
-        <div class="section-head">
-          <h3 class="section-title">📚 오늘의 퀴즈 <span class="pill soft" id="studyDateCutoffPill" style="font-size:11.5px;color:var(--text-muted);">새벽 04:00 마감</span></h3>
-          <div class="date-strip">
-            <button class="btn btn-soft btn-sm" id="datePrevBtn">← 이전 날</button>
-            <input type="date" id="homeDatePicker" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:700;" />
-            <button class="btn btn-soft btn-sm" id="dateTodayBtn">오늘</button>
-            <button class="btn btn-soft btn-sm" id="dateNextBtn">다음 날 →</button>
-          </div>
-        </div>
-
-        <div class="problem-grid" id="homeProblemGrid"></div>
-
-        <div class="backup-banner" id="backupBanner">
-          <span id="backupBannerText">💾 기록을 구글 드라이브에 안전하게 보관하려면 JSON 백업을 내려받아 두세요.</span>
-          <button class="btn btn-denim btn-sm" id="quickBackupBtn">지금 JSON 백업</button>
+            <div class="home-h-date-wrap">
+              <input type="date" id="homeDatePicker" class="home-h-date-input" />
+              <div class="home-h-date-btns">
+                <button class="btn btn-soft btn-sm" id="datePrevBtn" aria-label="이전 날">←</button>
+                <button class="btn btn-soft btn-sm" id="dateTodayBtn" style="flex:1.4;">오늘</button>
+                <button class="btn btn-soft btn-sm" id="dateNextBtn" aria-label="다음 날">→</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -2304,7 +2474,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.3.27_20270102_0230_슬라이더확장_채점상시허용";
+      const APP_VERSION = "v1.4.0_20270102_2031_홈H2레이아웃_모서리정리";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3412,7 +3582,7 @@
         $("homeDatePicker").value = selectedDateKey;
         const needed = xpNeededFor(state.level);
         $("homeTitleBadge").textContent = `Lv.${state.level} ${getLevelTitle(state.level)}`;
-        $("xpLabel").textContent = `성장 경험치 ${state.xp} / ${needed} XP`;
+        $("xpLabel").textContent = `${state.xp} / ${needed} XP`;
         $("xpFill").style.width = `${Math.min(100, (state.xp / needed) * 100)}%`;
 
         const dayProblems = state.problems.filter((p) => p.date === selectedDateKey);
@@ -3420,7 +3590,7 @@
         $("homeQuote").textContent = pickRandom(CHEER_QUOTES.home);
 
         const bg = ROOM_BGS.find((b) => b.id === state.activeBgId) || ROOM_BGS[0];
-        $("homeRoomPreview").className = `mini-room-preview ${bg.cls}`;
+        $("homeRoomPreview").className = `home-h-room ${bg.cls}`;
         const partner = getCharacterById(state.activeCharId);
         $("homeRoomPartner").innerHTML = renderCharVisual(partner);
         $("homeRoomPreview").title = `${partner.name}의 방 꾸미기`;
@@ -3429,16 +3599,30 @@
         grid.innerHTML = "";
         if (dayProblems.length === 0) {
           grid.innerHTML = `
-            <div class="card" style="grid-column:1/-1;text-align:center;padding:34px 20px;">
-              <div style="font-size:32px;margin-bottom:8px;">🍌</div>
-              <div style="font-weight:800;margin-bottom:6px;">${selectedDateKey}에 등록된 문제가 아직 없어요.</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">[관리 · 백업] 탭에서 AI 문제 JSON을 올리거나 직접 추가할 수 있어요.</div>
+            <div style="text-align:center;padding:34px 20px;">
+              <div style="font-size:28px;margin-bottom:8px;">🍌</div>
+              <div style="font-weight:800;margin-bottom:6px;">${formatDotDateWithDay(selectedDateKey)}에 등록된 문제가 아직 없어요.</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">[관리] 탭에서 AI 문제 JSON을 올리거나 직접 추가할 수 있어요.</div>
               <button class="btn btn-primary btn-sm" id="emptyGoAdminBtn">문제 추가하러 가기</button>
             </div>
           `;
           $("emptyGoAdminBtn").addEventListener("click", () => switchView("admin"));
         } else {
-          dayProblems.forEach((p) => grid.appendChild(createProblemCard(p, false)));
+          dayProblems.forEach((p, idx) => {
+            const rec = getRecord(p.id);
+            const row = document.createElement("div");
+            row.className = "home-h-row";
+            const g = rec.grade || "";
+            const numContent = g ? gradeSvg(g) : String(idx + 1);
+            row.innerHTML = `
+              <span class="home-h-num ${g}">${numContent}</span>
+              <span class="home-h-title">${escapeHtml(p.title)}</span>
+              <span class="home-h-meta">${escapeHtml(p.subject)} · ${escapeHtml(p.type)}</span>
+              <span class="home-h-arrow">→</span>
+            `;
+            row.addEventListener("click", () => openProblem(p.id));
+            grid.appendChild(row);
+          });
         }
 
         if (state.lastBackupAt) {

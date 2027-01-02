@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H안 모서리(border-radius) 비교 샘플 · Quiz Battle K 참고</title>
+  <style>
+    :root {
+      --text: #1f1e1a;
+      --muted: #595548;
+      --subtle: #8b8679;
+      --line: rgba(31, 30, 26, 0.10);
+      --sky: #e8f1fa;
+      --sky-text: #183a5d;
+      --mint-soft: #e6f7ef;
+      --mint-text: #165f3e;
+      --amber-soft: #fef3d6;
+      --amber-text: #8c4d03;
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 72px;
+      font-family: var(--font);
+      background: #f3f4f6;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; color: inherit; }
+    button { border: none; background: none; cursor: pointer; padding: 0; }
+
+    .page-head { max-width: 1120px; margin: 0 auto 22px; }
+    .page-head h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .sample-wrap {
+      max-width: 1120px;
+      margin: 0 auto 26px;
+      background: #fff;
+      border: 1.5px solid #1f1e1a;
+      border-radius: var(--r-frame, 10px);
+      overflow: hidden;
+    }
+
+    .sample-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: #f4f5f7;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .sample-meta strong { font-size: 14px; }
+    .sample-meta .desc { font-size: 12.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .rec-badge {
+      display: inline-block; margin-left: 6px; padding: 2px 8px;
+      border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: var(--sky); color: var(--sky-text);
+    }
+
+    /* Mini Header */
+    .mini-hdr {
+      height: 42px; background: #fff; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; font-size: 12.5px;
+    }
+    .mini-hdr-l, .mini-hdr-r { display: flex; align-items: center; height: 100%; }
+    .h-home {
+      width: 44px; height: 42px; display: grid; place-items: center;
+      border-right: 1px solid var(--line); background: var(--sky); color: var(--sky-text);
+    }
+    .h-tab { height: 42px; padding: 0 13px; display: inline-flex; align-items: center; color: var(--muted); font-weight: 600; }
+    .h-stats { display: inline-flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 11.5px; font-weight: 700; }
+    .h-hide { width: 42px; height: 42px; display: grid; place-items: center; border-left: 1px solid var(--line); color: var(--muted); }
+
+    .canvas-body { padding: 20px; background: #fff; }
+
+    /* H layout */
+    .h-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 236px;
+      gap: 20px;
+      align-items: start;
+    }
+    .h-main-top {
+      padding-bottom: 13px;
+      border-bottom: 1.5px solid #1f1e1a;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .h-date { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+    .h-quote { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+    .h-cutoff { font-size: 11.5px; font-weight: 600; color: var(--subtle); }
+    .h-sec-title { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+
+    .c-list {
+      border: 1.5px solid #1f1e1a;
+      border-radius: var(--r-list, 10px);
+      overflow: hidden;
+      background: #fff;
+    }
+    .c-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border-bottom: 1px solid var(--line);
+      transition: background 0.1s;
+    }
+    .c-row:last-child { border-bottom: none; }
+    .c-row:hover { background: #e8f1fa; }
+    .c-num {
+      width: 24px; height: 24px; border-radius: var(--r-badge, 999px);
+      border: 1.5px solid #1f1e1a; display: grid; place-items: center;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .c-num svg { width: 13px; height: 13px; display: block; }
+    .c-num.ok { background: var(--mint-soft); color: var(--mint-text); }
+    .c-num.t { background: var(--amber-soft); color: var(--amber-text); }
+    .c-num.q { background: var(--sky); color: var(--sky-text); }
+    .c-title { flex: 1; font-size: 14.5px; font-weight: 700; min-width: 0; }
+    .c-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .c-arrow { font-size: 14px; color: var(--subtle); font-weight: 700; }
+
+    .h-side {
+      padding: 16px;
+      border: 1.5px solid #1f1e1a;
+      border-radius: var(--r-card, 10px);
+      background: #fff;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+    }
+    .h-room {
+      width: 100%; height: 118px;
+      border-radius: var(--r-inner, 8px);
+      border: 1.5px solid #1f1e1a;
+      background: linear-gradient(180deg, #fff3b0 0%, #ffe699 68%, #e8c97b 69%, #d9b562 100%);
+      display: grid; place-items: center; font-size: 48px;
+    }
+    .xp-bar { height: 8px; background: #eceae2; border-radius: var(--r-btn, 6px); overflow: hidden; }
+    .xp-fill { height: 100%; width: 42%; background: linear-gradient(90deg, #ffd644, #f4b718); }
+
+    .side-date-wrap {
+      width: 100%; display: flex; flex-direction: column; gap: 6px;
+      padding-top: 8px; border-top: 1px solid var(--line);
+    }
+    .side-date-input {
+      width: 100%; padding: 5px 8px;
+      border-radius: var(--r-btn, 6px);
+      border: 1.5px solid #1f1e1a;
+      font-size: 12px; font-weight: 700; text-align: center; background: #fff;
+    }
+    .date-btns { display: flex; gap: 5px; width: 100%; }
+    .d-btn {
+      flex: 1; padding: 5px 8px;
+      border-radius: var(--r-btn, 6px);
+      border: 1.5px solid #1f1e1a;
+      background: #fff; font-size: 12px; font-weight: 700;
+    }
+    .d-btn:hover { background: rgba(31, 30, 26, 0.05); }
+
+    /* Tiers */
+    .r-current { --r-frame: 18px; --r-card: 16px; --r-list: 14px; --r-inner: 12px; --r-btn: 9px; --r-badge: 999px; }
+    .r-h1 { --r-frame: 14px; --r-card: 12px; --r-list: 10px; --r-inner: 9px; --r-btn: 7px; --r-badge: 8px; }
+    .r-h2 { --r-frame: 10px; --r-card: 10px; --r-list: 8px; --r-inner: 8px; --r-btn: 6px; --r-badge: 6px; }
+    .r-h3 { --r-frame: 6px; --r-card: 6px; --r-list: 6px; --r-inner: 5px; --r-btn: 5px; --r-badge: 5px; }
+
+    @media (max-width: 820px) {
+      .h-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>H안 모서리 둥글기 비교 (Quiz Battle K 참고)</h1>
+    <p><code>Quiz Battle K</code>는 카드·박스·버튼에 <strong>5~12px</strong>의 단정한 모서리와 검정 테두리를 사용합니다. 마음에 드는 단계(<strong>H-1 ~ H-3</strong>)를 알려주시면 <code>index.html</code>의 홈 H안 레이아웃 + 전체 박스 모서리까지 함께 반영합니다.</p>
+  </div>
+
+  <div id="mount"></div>
+
+  <script>
+    const ITEMS = [
+      { cls: "r-current", title: "현재 (비교용 · 과하게 둥근 편)", rec: "", desc: "card 16 / list 14 / inner 12 / btn 9 / badge 999" },
+      { cls: "r-h1", title: "H-1 · 단정한 라운드 (부드러운 균형)", rec: "", desc: "card 12 / list 10 / inner 9 / btn 7 / badge 8" },
+      { cls: "r-h2", title: "H-2 · Quiz Battle K 표준", rec: "추천", desc: "card 10 / list 8 / inner 8 / btn 6 / badge 6" },
+      { cls: "r-h3", title: "H-3 · 샤프 미니멀 (가장 각짐)", rec: "", desc: "card 6 / list 6 / inner 5 / btn 5 / badge 5" }
+    ];
+
+    document.getElementById("mount").innerHTML = ITEMS.map((it) => `
+      <section class="sample-wrap ${it.cls}">
+        <div class="sample-meta">
+          <div><strong>${it.title}</strong>${it.rec ? `<span class="rec-badge">${it.rec}</span>` : ""}</div>
+          <div class="desc">${it.desc}</div>
+        </div>
+        <div class="mini-hdr">
+          <div class="mini-hdr-l">
+            <div class="h-home">⌂</div>
+            <div class="h-tab">목록</div>
+            <div class="h-tab">도감</div>
+            <div class="h-tab">관리</div>
+          </div>
+          <div class="mini-hdr-r">
+            <div class="h-stats"><span>3일</span><span>24</span><span>1</span></div>
+            <div class="h-hide">⌃</div>
+          </div>
+        </div>
+        <div class="canvas-body">
+          <div class="h-wrap">
+            <div>
+              <div class="h-main-top">
+                <div>
+                  <h2 class="h-date">2027.01.02.(토)</h2>
+                  <p class="h-quote">잠깐 들러서 하나만 보고 가도 좋아요.</p>
+                </div>
+                <span class="h-cutoff">새벽 04:00 마감</span>
+              </div>
+
+              <h3 class="h-sec-title">오늘의 퀴즈</h3>
+
+              <div class="c-list">
+                <div class="c-row">
+                  <span class="c-num ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="8"/></svg></span>
+                  <span class="c-title">정규화: 2NF 위반 이유와 무손실 분해 결과</span>
+                  <span class="c-meta">데이터베이스 · 서술형</span>
+                  <span class="c-arrow">→</span>
+                </div>
+                <div class="c-row">
+                  <span class="c-num t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 4.5 20.5 19.5h-17Z"/></svg></span>
+                  <span class="c-title">CIDR 서브네팅 네트워크·브로드캐스트 주소</span>
+                  <span class="c-meta">네트워크 · 계산</span>
+                  <span class="c-arrow">→</span>
+                </div>
+                <div class="c-row">
+                  <span class="c-num q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M8.2 8.8a4 4 0 0 1 7.8 1.2c0 2.6-4 3.2-4 5.2"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="c-title">LIS 동적계획법 테이블 채우기</span>
+                  <span class="c-meta">알고리즘 · 추적</span>
+                  <span class="c-arrow">→</span>
+                </div>
+                <div class="c-row">
+                  <span class="c-num">4</span>
+                  <span class="c-title">교착상태(Deadlock) 발생 필요조건 4가지</span>
+                  <span class="c-meta">운영체제 · 기입형</span>
+                  <span class="c-arrow">→</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="h-side">
+              <div class="h-room" title="열공 고글이의 방 꾸미기">🧑‍🎓</div>
+              <div style="width:100%;">
+                <div style="font-size:13.5px;font-weight:800;margin-bottom:3px;">Lv.1 새싹 미니언</div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">42 / 100 XP</div>
+                <div class="xp-bar"><div class="xp-fill"></div></div>
+              </div>
+              <div class="side-date-wrap">
+                <input class="side-date-input" type="date" value="2027-01-02" />
+                <div class="date-btns">
+                  <button class="d-btn">←</button>
+                  <button class="d-btn" style="flex:1.4;">오늘</button>
+                  <button class="d-btn">→</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    `).join("");
+  </script>
+</body>
+</html>
