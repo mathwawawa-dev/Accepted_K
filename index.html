@@ -145,8 +145,8 @@
       max-width: 540px;
       margin: auto 0;
       background: rgba(255, 255, 255, 0.94);
-      border: 2px solid var(--border);
-      border-radius: 32px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       padding: 36px 28px 32px;
       box-shadow: var(--shadow-lg);
       backdrop-filter: blur(8px);
@@ -1386,6 +1386,24 @@
       background-size: 100% 28px;
     }
 
+    .canvas-stage.eraser-mode canvas {
+      cursor: none;
+    }
+
+    .eraser-cursor-ring {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      border: 1.5px solid #1f1e1a;
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+    }
+
     .canvas-stage canvas {
       display: block;
       width: 100%;
@@ -1950,7 +1968,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.0_20270102_2031_홈H2레이아웃_모서리정리</div>
+    <div class="version-footer" id="versionFooter">v1.4.1_20270102_2040_대문각진모서리_지우개커서</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2102,7 +2120,7 @@
                 <input type="range" id="penSizeRange" min="1.5" max="10" step="0.5" value="3" style="width:120px;" title="펜 굵기" />
                 <button class="tool-chip active" id="penOnlyBtn" title="켜면 애플펜슬만 그려져 손바닥이 닿아도 안 번집니다">펜 전용</button>
                 <div class="canvas-toolbar-right">
-                  <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄있음/줄없음)">줄있음</button>
+                  <button class="tool-chip" id="paperStyleBtn" title="배경 전환 (줄 있음/줄 없음)">줄 있음</button>
                   <button class="tool-chip icon-only" id="undoStrokeBtn" title="되돌리기" aria-label="되돌리기" disabled>
                     <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.63 17.16A9 9 0 1 0 12 3a9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -2130,6 +2148,7 @@
               </div>
               <div class="canvas-stage paper-ruled" id="canvasStage">
                 <canvas id="handwritingCanvas"></canvas>
+                <div class="eraser-cursor-ring" id="eraserCursorRing"></div>
                 <div class="canvas-readonly-badge hidden" id="canvasReadonlyBadge">제출 잠금 (수정 버튼으로 편집)</div>
               </div>
             </div>
@@ -2474,7 +2493,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.0_20270102_2031_홈H2레이아웃_모서리정리";
+      const APP_VERSION = "v1.4.1_20270102_2040_대문각진모서리_지우개커서";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3642,7 +3661,7 @@
       let drawingStroke = null;
       let canvasEditable = true;
       const PAPER_CLASSES = ["paper-ruled", "paper-blank"];
-      const PAPER_LABELS = ["줄있음", "줄없음"];
+      const PAPER_LABELS = ["줄 있음", "줄 없음"];
 
       function isDrawingLocked() {
         const rec = getRecord(activeProblemId);
@@ -3960,7 +3979,7 @@
         }
         if (s.pts.length === 1) {
           ctx.beginPath();
-          ctx.arc(s.pts[0][0], s.pts[0][1], s.er ? 8 : s.w * 0.6, 0, Math.PI * 2);
+          ctx.arc(s.pts[0][0], s.pts[0][1], s.er ? Math.max(14, s.w * 4.2) / 2 : s.w * 0.6, 0, Math.PI * 2);
           ctx.fillStyle = s.er ? "#000" : (PEN_COLORS[s.c] || "#222222");
           ctx.fill();
           ctx.restore();
@@ -3981,9 +4000,38 @@
         ctx.restore();
       }
 
+      function updateEraserCursor(e) {
+        const ring = $("eraserCursorRing");
+        const stage = $("canvasStage");
+        if (!ring || !stage) return;
+        const active = isEraser && activeProblemId && !isDrawingLocked();
+        stage.classList.toggle("eraser-mode", !!active);
+        if (!active) {
+          ring.style.display = "none";
+          return;
+        }
+        const size = Math.max(14, penSize * 4.2);
+        ring.style.width = `${size}px`;
+        ring.style.height = `${size}px`;
+        if (e) {
+          const rect = stage.getBoundingClientRect();
+          ring.style.left = `${e.clientX - rect.left}px`;
+          ring.style.top = `${e.clientY - rect.top}px`;
+          ring.style.display = "block";
+        }
+      }
+
       function initCanvasEvents() {
         const canvas = $("handwritingCanvas");
         let activePointerId = null;
+
+        canvas.addEventListener("pointerenter", (e) => {
+          if (isEraser) updateEraserCursor(e);
+        });
+        canvas.addEventListener("pointerleave", () => {
+          const ring = $("eraserCursorRing");
+          if (ring) ring.style.display = "none";
+        });
 
         canvas.addEventListener("pointerdown", (e) => {
           if (!activeProblemId) return;
@@ -3993,6 +4041,7 @@
           }
           if (penOnly && e.pointerType === "touch") return; // Palm rejection on iPad!
           e.preventDefault();
+          if (isEraser) updateEraserCursor(e);
           activePointerId = e.pointerId;
           canvas.setPointerCapture(e.pointerId);
           const rect = canvas.getBoundingClientRect();
@@ -4008,6 +4057,7 @@
         });
 
         canvas.addEventListener("pointermove", (e) => {
+          if (isEraser) updateEraserCursor(e);
           if (!drawingStroke || e.pointerId !== activePointerId) return;
           e.preventDefault();
           const rect = canvas.getBoundingClientRect();
@@ -4922,13 +4972,18 @@
             isHighlighter = !!sw.dataset.hl;
             isEraser = false;
             $("toolEraserBtn").classList.remove("active");
+            updateEraserCursor();
           });
         });
         $("toolEraserBtn").addEventListener("click", () => {
           isEraser = !isEraser;
           $("toolEraserBtn").classList.toggle("active", isEraser);
+          updateEraserCursor();
         });
-        $("penSizeRange").addEventListener("input", (e) => { penSize = Number(e.target.value); });
+        $("penSizeRange").addEventListener("input", (e) => {
+          penSize = Number(e.target.value);
+          if (isEraser) updateEraserCursor();
+        });
         $("penOnlyBtn").addEventListener("click", () => {
           penOnly = !penOnly;
           $("penOnlyBtn").classList.toggle("active", penOnly);
