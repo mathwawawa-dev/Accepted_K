@@ -2075,7 +2075,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.6_20270102_2107_홈버튼메인탭통일</div>
+    <div class="version-footer" id="versionFooter">v1.4.7_20270102_2109_목록으로제거_즐겨찾기이동</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2103,11 +2103,9 @@
       </div>
 
       <div class="topbar-study-center" id="studyHeaderCenter">
-        <button class="topbar-study-btn" id="backFromStudyBtn">← 목록으로</button>
         <button class="topbar-study-btn" id="prevProblemBtn">이전 문제</button>
         <button class="topbar-study-btn" id="nextProblemBtn">다음 문제</button>
         <span class="topbar-study-status" id="studyStatusPill">미풀이</span>
-        <button class="topbar-fav-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기"></button>
       </div>
 
       <div class="topbar-right">
@@ -2173,7 +2171,10 @@
         <div class="study-grid">
           <!-- Left: Question & Answer Reveal -->
           <div class="study-panel">
-            <div class="prob-meta" id="studyMeta"></div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;">
+              <div class="prob-meta" id="studyMeta" style="margin-bottom:0;"></div>
+              <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기" style="width:34px;height:34px;flex-shrink:0;"></button>
+            </div>
             <h2 class="prob-title-main" id="studyTitle"></h2>
             <div class="rich-content" id="studyBody"></div>
             <div id="studyHintWrap" class="hidden">
@@ -2596,7 +2597,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.6_20270102_2107_홈버튼메인탭통일";
+      const APP_VERSION = "v1.4.7_20270102_2109_목록으로제거_즐겨찾기이동";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -5027,7 +5028,6 @@
         $("quickBackupBtn").addEventListener("click", () => exportBackup(true));
 
         // Study navigation
-        $("backFromStudyBtn").addEventListener("click", () => switchView("home"));
         $("prevProblemBtn").addEventListener("click", () => {
           const prob = state.problems.find((p) => p.id === activeProblemId);
           if (!prob) return;
