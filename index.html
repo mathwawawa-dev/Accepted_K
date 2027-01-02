@@ -1150,11 +1150,27 @@
     }
 
     .study-panel {
+      position: relative;
       background: #fff;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 20px 22px;
       box-shadow: var(--shadow-sm);
+    }
+
+    #studyFavBtn {
+      position: absolute;
+      top: -1.5px;
+      right: -1.5px;
+      width: 40px;
+      height: 40px;
+      border-radius: 0 10px 0 6px;
+      margin: 0;
+      z-index: 2;
+    }
+
+    #studyMeta {
+      padding-right: 32px;
     }
 
     .prob-meta {
@@ -2075,7 +2091,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.8_20270102_2110_헤더구분선선명화</div>
+    <div class="version-footer" id="versionFooter">v1.4.9_20270102_2112_즐겨찾기테두리밀착</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2171,10 +2187,8 @@
         <div class="study-grid">
           <!-- Left: Question & Answer Reveal -->
           <div class="study-panel">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;">
-              <div class="prob-meta" id="studyMeta" style="margin-bottom:0;"></div>
-              <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기" style="width:34px;height:34px;flex-shrink:0;"></button>
-            </div>
+            <button class="icon-btn" id="studyFavBtn" title="즐겨찾기 토글" aria-label="즐겨찾기"></button>
+            <div class="prob-meta" id="studyMeta"></div>
             <h2 class="prob-title-main" id="studyTitle"></h2>
             <div class="rich-content" id="studyBody"></div>
             <div id="studyHintWrap" class="hidden">
@@ -2597,7 +2611,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.8_20270102_2110_헤더구분선선명화";
+      const APP_VERSION = "v1.4.9_20270102_2112_즐겨찾기테두리밀착";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
