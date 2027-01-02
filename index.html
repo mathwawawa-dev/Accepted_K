@@ -1770,23 +1770,6 @@
       color: #183a5d;
     }
 
-    .attempt-tab .badge-sym {
-      display: inline-grid;
-      place-items: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-      background: rgba(31, 30, 26, 0.08);
-      color: var(--text);
-    }
-
-    .attempt-tab .badge-sym.O { background: var(--mint-soft); color: #196441; }
-    .attempt-tab .badge-sym.T { background: var(--amber-soft); color: #924e00; }
-    .attempt-tab .badge-sym.X { background: var(--rose-soft); color: #99283b; }
-    .attempt-tab .badge-sym.Q { background: var(--denim-soft); color: var(--denim-dark); }
-    .attempt-tab .badge-sym svg { width: 11px; height: 11px; display: block; }
     .attempt-tab .meta-date { font-size: 10.5px; font-weight: 600; opacity: 0.72; }
 
     .add-attempt-btn {
@@ -2198,7 +2181,7 @@
         아이패드 에어 5 + 애플펜슬 최적화 · 비공개 로컬 저장(JSON 백업 및 Firebase 선택 연동 지원)
       </div>
     </div>
-    <div class="version-footer" id="versionFooter">v1.4.20_20270102_2213_토글해제호버배경제거</div>
+    <div class="version-footer" id="versionFooter">v1.4.21_20270102_2219_1차시작_이모지제거_회차기호제거</div>
   </section>
 
   <!-- ================= Main App Shell ================= -->
@@ -2391,7 +2374,7 @@
 
             <div class="typing-wrap" id="typeWorkspace">
               <div class="typing-head">
-                <span id="typingLabel">⌨️ 최종 답안 / 서술형 메모</span>
+                <span id="typingLabel">최종 답안 / 서술형 메모</span>
               </div>
               <textarea id="typingAnswerInput" class="answer-textarea" placeholder="애플펜슬로 풀고 여기에 최종 답안을 적거나, 바로 타이핑으로 작성해도 좋아요."></textarea>
             </div>
@@ -2731,7 +2714,7 @@
       /* ===========================================================
          1. Constants & Subject Metadata
          =========================================================== */
-      const APP_VERSION = "v1.4.20_20270102_2213_토글해제호버배경제거";
+      const APP_VERSION = "v1.4.21_20270102_2219_1차시작_이모지제거_회차기호제거";
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw7gQ-Czt64-wDmC9zbjKTjJgoQfzGknpiwLqeWRKVCQtLFgFLswBJWVQ_bPTVXTrIlww/exec";
       const DB_NAME = "BananaInformaticsStudyDB";
       const DB_VERSION = 1;
@@ -3247,7 +3230,7 @@
       let state = createInitialState();
       let currentView = "home";
       let selectedDateKey = getStudyDateKey("04:00");
-      const MAX_REVIEWS = 4; // 최초(initial) + 최대 4차(r1~r4)
+      const MAX_REVIEWS = 4; // 1차(initial) + 추가 4회(r1~r4, 표시: 2차~5차)
       const GRADE_LABEL = { O: "○", T: "△", X: "×", Q: "?", "": "-" };
       function gradeSvg(grade) {
         if (grade === "O") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg>`;
@@ -3721,7 +3704,7 @@
           const today = rec.submittedStudyDate || getStudyDateKey(state.settings.cutoff);
           rec.attempts = [{
             key: "initial",
-            label: "최초",
+            label: "1차",
             date: today,
             text: rec.initialText || "",
             submitted: !!rec.submitted,
@@ -3731,7 +3714,7 @@
           if (rec.revisedText) {
             rec.attempts.push({
               key: "r1",
-              label: "1차",
+              label: "2차",
               date: today,
               text: rec.revisedText,
               submitted: true,
@@ -3741,10 +3724,10 @@
           }
         } else {
           rec.attempts.forEach((a, i) => {
-            if (i === 0) { a.key = "initial"; a.label = "최초"; }
+            if (i === 0) { a.key = "initial"; a.label = "1차"; }
             else {
               a.key = `r${i}`;
-              a.label = `${i}차`;
+              a.label = `${i + 1}차`;
             }
           });
         }
@@ -3940,7 +3923,7 @@
             if (decoded.length) {
               attempts.push({
                 key: "r1",
-                label: "1차",
+                label: "2차",
                 date: rec.submittedStudyDate || getStudyDateKey(state.settings.cutoff),
                 text: rec.revisedText || "",
                 submitted: true,
@@ -4048,7 +4031,7 @@
           }
         }
 
-        // Multi-attempt history trail & tabs (최초 + 최대 4차)
+        // Multi-attempt tabs (1차~5차)
         const attempts = ensureAttempts(rec);
         const curAtt = getCurrentAttempt(rec, activeAttemptTab);
         activeAttemptTab = curAtt.key;
@@ -4065,7 +4048,6 @@
           btn.innerHTML = `
             <span>${escapeHtml(a.label)}</span>
             ${compactTabs ? "" : `<span class="meta-date">${escapeHtml((a.date || "").slice(5))}</span>`}
-            <span class="badge-sym ${a.grade || ""}">${gradeSvg(a.grade || "")}</span>
           `;
           btn.addEventListener("click", () => {
             activeAttemptTab = a.key;
@@ -4080,20 +4062,21 @@
         attemptBar.appendChild(tabsScroll);
 
         const reviewCount = attempts.length - 1;
+        const nextLabelNum = attempts.length + 1;
         const addBtn = document.createElement("button");
         addBtn.className = "add-attempt-btn";
         addBtn.disabled = reviewCount >= MAX_REVIEWS;
-        addBtn.title = reviewCount >= MAX_REVIEWS ? "최대 4차까지 완료" : `${reviewCount + 1}차 다시 풀기`;
+        addBtn.title = reviewCount >= MAX_REVIEWS ? `최대 ${MAX_REVIEWS + 1}차까지 완료` : `${nextLabelNum}차 다시 풀기`;
         addBtn.textContent = reviewCount >= MAX_REVIEWS
-          ? "4차 완료"
-          : (attempts.length <= 2 ? `+ ${reviewCount + 1}차 다시 풀기` : `+ ${reviewCount + 1}차`);
+          ? `${MAX_REVIEWS + 1}차 완료`
+          : (attempts.length <= 2 ? `+ ${nextLabelNum}차 다시 풀기` : `+ ${nextLabelNum}차`);
         addBtn.addEventListener("click", async () => {
           const nextNum = attempts.length;
           if (nextNum > MAX_REVIEWS) return;
           const nextKey = `r${nextNum}`;
           const nextAtt = {
             key: nextKey,
-            label: `${nextNum}차`,
+            label: `${nextNum + 1}차`,
             date: getStudyDateKey(state.settings.cutoff),
             text: "",
             submitted: false,
@@ -4122,8 +4105,8 @@
         const locked = isDrawingLocked();
         ta.readOnly = locked;
         $("typingLabel").textContent = curAtt.key === "initial"
-          ? "⌨️ 최종 답안 / 서술형 메모"
-          : `✏️ ${curAtt.label} 답안 (최초 답안은 별도 탭에 보존됨)`;
+          ? "최종 답안 / 서술형 메모"
+          : `${curAtt.label} 답안 (1차 답안은 별도 탭에 보존됨)`;
         $("canvasReadonlyBadge").classList.toggle("hidden", !locked);
 
         // Action buttons
@@ -5434,7 +5417,7 @@
             const newKey = `r${i}`;
             const strokes = activeStrokeCache[oldKey] || [];
             attempts[i].key = newKey;
-            attempts[i].label = `${i}차`;
+            attempts[i].label = `${i + 1}차`;
             newCache[newKey] = strokes;
             await saveStrokesFor(activeProblemId, newKey, strokes);
           }

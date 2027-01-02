@@ -33,7 +33,7 @@
 | toggleDrawBtn | 필기 영역 표시/숨김 SVG 토글 버튼(기본 ON) | 버튼 | index.html |
 | toggleTypeBtn | 타이핑 영역 표시/숨김 SVG 토글 버튼(기본 ON) | 버튼 | index.html |
 | studyHistoryTrail | 다회독 채점 변화 트레일(`최초 × → 1차 △`) | 표시 요소 | index.html |
-| attemptTabGroup | 다회독 동적 탭 바(`최초`, `1차`~`4차`, `+ 다시 풀기`) | 탭 그룹 | index.html |
+| attemptTabGroup | 다회독 동적 탭 바(`1차`~`5차`, 채점 기호 미표시, `+ N차 다시 풀기`) | 탭 그룹 | index.html |
 | handwritingCanvas | 애플펜슬 벡터 필기 캔버스 | 캔버스 | index.html |
 | toolEraserBtn | 필기 지우개 SVG 아이콘 토글 버튼 | 버튼 | index.html |
 | penSizeRange | 필기 펜 굵기 슬라이더 | 입력창 | index.html |
